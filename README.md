@@ -198,13 +198,13 @@ Use this to check a flight quickly or when the PC is slow.
 
 **Expect:** a usable orthomosaic and DSM for viewing, lower detail, no survey-grade accuracy without PPK / GCPs.
 
-> **Note: GPS-PPK is in beta.**
-> The GPS-PPK screen is still being tested and may change. For now, process with the photos' own GPS (EXIF) and GCPs. Full GPS-PPK support will come in a later release.
----
-
 ## Maximum processing (best quality)
 
 Use this for final survey deliverables.
+
+> **Note: GPS-PPK is in beta.**
+> The GPS-PPK screen is still being tested and may change. For now, process with the photos' own GPS (EXIF) and GCPs. Full GPS-PPK support will come in a later release.
+---
 
 1. **Trajectory**
    - Geotag with **GPS-PPK** (base + rover logs). Add `clicks.csv` when the camera logs events.
