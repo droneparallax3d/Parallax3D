@@ -87,7 +87,7 @@ Please add your account email, the app version (for example `v1.0.0`), what happ
 - **Fly legally.** Follow the drone and aviation rules where you fly.
 - **Uninstall:** Settings → Apps → Installed apps → Parallax3D → Uninstall.
 
-<p align="center"><img src="logo.png" alt="Parallax3D" width="96"></p>
+
 
 <h1 align="center">Parallax3D</h1>
 
