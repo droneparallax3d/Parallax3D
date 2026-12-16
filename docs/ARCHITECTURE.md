@@ -10,7 +10,7 @@ flowchart TB
 
     subgraph API["backend/api - FastAPI server"]
         SRV["server.py<br/>projects, images, processing, products, viewer tiles"]
-        AUTH["auth_gate + update_check<br/>sign-in, approval, 7-day update rule"]
+        AUTH["auth_gate + update_check<br/>sign-in, approval, mandatory update rule"]
     end
 
     subgraph PREP["Before processing"]

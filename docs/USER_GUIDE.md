@@ -61,9 +61,9 @@ Every new account is checked by the Parallax3D team, **usually within 24 hours**
 
 ## Step 5 · Keep it updated
 
-- When a new version is out, the app shows **"Update available — please update within N days"**.
+- When a new version is out, the app shows **"Update required"** and asks you to install it.
 - Close Parallax3D, click **Download**, run the update file and open the app again. Your account and projects stay as they are.
-- ⚠ **Install every update within 7 days.** After that Parallax3D stops working until you update, even offline.
+- ⚠ **Install every update when it is announced.** Until you do, Parallax3D will not start new processing jobs, even offline.
 
 ---
 

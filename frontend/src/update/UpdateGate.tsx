@@ -37,8 +37,8 @@ export default function UpdateGate() {
         <div className="p3-update-card p3-glass">
           <h2>Update required</h2>
           <p>
-            Parallax3D v{status.latest_version} is available. The update
-            window has ended, so please update to keep using the app.
+            Parallax3D v{status.latest_version} is available. This update is
+            required, so please install it to keep using the app.
           </p>
           {status.release_notes ? <p className="p3-update-notes">{status.release_notes}</p> : null}
           {status.download_url ? (

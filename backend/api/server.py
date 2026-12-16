@@ -381,8 +381,8 @@ def auth_admin_free_device(req: AuthAdminFreeDeviceRequest):
 
 @app.get("/api/update/status")
 def update_status():
-    """Installed version vs latest available, and whether the 7-day
-    mandatory update grace period has expired for this machine."""
+    """Installed version vs latest available, and whether the
+    mandatory update is due for this machine (see update_check.checker)."""
     return get_update_status()
 
 

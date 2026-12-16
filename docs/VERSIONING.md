@@ -37,6 +37,12 @@ Every release has a tag `vMAJOR.MINOR.PATCH` (for example `v1.1.0`) on the exact
 6. Only now push `main` and the tag. Installed apps read `version.json` on `main`, so pushing it earlier shows "update available" with nothing to download.
 7. If the update needs the server-side rule (minimum app version), change it after the release is public.
 
+## Forced and gentle updates
+
+By default an announced update is mandatory at once: installed apps that see the new `version.json` stop starting new processing jobs until the user updates. To allow a grace period for one release, add `"grace_days": 7` (or another number) to `version.json` before pushing it.
+
+For approved users, the server-side `min_app_version` rule in the account service also blocks older apps immediately, whether or not they have seen `version.json`.
+
 ## Why the installer must match the tag
 
 Parallax3D is AGPL-3.0 software. The source in the repository at the tag must be the source of the installer people download.
