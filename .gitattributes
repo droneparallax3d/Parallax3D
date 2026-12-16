@@ -1,0 +1,17 @@
+# Line endings: Windows scripts stay CRLF, shell scripts stay LF.
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.vbs   text eol=crlf
+*.iss   text eol=crlf
+*.sh    text eol=lf
+
+# Binary files: never convert or diff as text.
+*.png   binary
+*.jpg   binary
+*.gif   binary
+*.ico   binary
+*.exe   binary
+*.dll   binary
+*.zip   binary
+*.tif   binary
+*.atx   -diff

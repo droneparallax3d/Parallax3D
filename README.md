@@ -94,6 +94,8 @@ Each step up costs a lot more time. See the [user guide](docs/USER_GUIDE.md#choo
 | [User guide](docs/USER_GUIDE.md) | Install, first project, presets, GPU / CPU, output folders, GCPs, troubleshooting |
 | [Architecture](docs/ARCHITECTURE.md) | How the interface, backend and processing engines fit together |
 | [Contributing](CONTRIBUTING.md) | Reporting problems and sending changes |
+| [Changelog](CHANGELOG.md) | What changed in each version |
+| [Versioning and releases](docs/VERSIONING.md) | Version numbers, branches, tags and the release steps |
 | [Third-party notices](licenses/THIRD_PARTY_NOTICES.txt) | Every open-source component, its license and its authors |
 
 ## What Parallax3D adds
