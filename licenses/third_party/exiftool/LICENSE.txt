@@ -1,0 +1,10 @@
+ExifTool by Phil Harvey (https://exiftool.org)
+
+Copyright 2003-2026, Phil Harvey
+
+This is free software; you can redistribute it and/or modify it under the same
+terms as Perl itself: either the GNU General Public License
+(https://dev.perl.org/licenses/gpl1.html) or the Artistic License
+(https://dev.perl.org/licenses/artistic.html).
+
+Parallax3D runs ExifTool as a separate program to read photo metadata.

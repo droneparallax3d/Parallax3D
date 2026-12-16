@@ -1,0 +1,18 @@
+Parallax3D
+Copyright (C) 2026 Parallax3D Team, IIT Roorkee
+
+Parallax3D is free software, licensed under the GNU Affero General Public
+License, version 3 or later (see LICENSE).
+
+Parallax3D is based on OpenDroneMap (https://github.com/OpenDroneMap/ODM,
+version 3.6.2), Copyright OpenDroneMap contributors, licensed under the GNU
+AGPL-3.0. Files that come from OpenDroneMap say so in their header, and files
+we changed are marked as changed. Parallax3D also uses OpenSfM, OpenMVS, COLMAP,
+RTKLIB, GDAL, PDAL, PROJ, OpenCV and many other open-source projects, which keep
+their own copyright and licenses.
+
+The full list of third-party software, its authors and its licenses is in
+licenses/THIRD_PARTY_NOTICES.txt. License texts are in licenses/third_party/.
+
+The Parallax3D name and logo are not licensed under the AGPL. Parallax3D is not
+an official product of OpenDroneMap.

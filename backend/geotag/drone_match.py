@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Drone (BFLog) geotagging algorithm for the Custom drone flow.
 
-Custom flights used a generic matcher (click order / time offset); the Ideaforge
-Q6 window pairs photos, click-log rows and GNSS camera events much more exactly.
+Custom flights used a generic matcher (click order / time offset); the Drone
+window pairs photos, click-log rows and GNSS camera events much more exactly.
 This module gives Custom the same algorithm, so both flows tag the same way:
 
     photo  <-> click   in order when counts and rhythm agree; otherwise offset
@@ -31,7 +31,7 @@ from typing import Dict, List, Optional, Sequence
 GPS_EPOCH = datetime(1980, 1, 6)
 
 
-def match_geotags_ideaforge(images: Sequence, clicks_csv: str, event_track: Sequence,
+def match_geotags_drone(images: Sequence, clicks_csv: str, event_track: Sequence,
                             trajectory_files: Sequence[str] = ()) -> Dict:
     from geotag.time_systems import gps_minus_utc_seconds
     from gnss import q6
@@ -157,7 +157,7 @@ def match_geotags_ideaforge(images: Sequence, clicks_csv: str, event_track: Sequ
             % (counts["no_click"], counts["no_event"], extra_events, len(orphans))
         )
     alignment = {
-        "algorithm": "ideaforge", "event_track": True, "event_pairing": True, "photo_click_pairing": how,
+        "algorithm": "drone_events", "event_track": True, "event_pairing": True, "photo_click_pairing": how,
         "click_shift_applied_sec": 0.0, "gps_minus_utc_sec": leap,
         "position_sources": sources, "ground_test_shots": n_ground,
         "photos_without_click": counts["no_click"], "photos_without_event": counts["no_event"],
@@ -172,6 +172,6 @@ def match_geotags_ideaforge(images: Sequence, clicks_csv: str, event_track: Sequ
             "images": len(images), "clicks": len(clicks), "track_points": len(events), "matched": len(matched),
             "unmatched_images": len(unmatched), "orphan_clicks": len(orphans),
         },
-        "match_mode": "ideaforge",
+        "match_mode": "drone_events",
         "time_alignment": alignment,
     }

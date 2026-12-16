@@ -5,6 +5,8 @@ Parallax3D is built on the work of many open-source projects. We thank their
 authors and communities. This file lists the third-party software included in
 Parallax3D, its license, and where the full license text is found.
 
+Parallax3D is developed by the Parallax3D Team, IIT Roorkee.
+
 Full license texts are in the folder  licenses\third_party\  next to this file.
 The GNU Affero General Public License v3.0 text is in  licenses\third_party\AGPL-3.0.txt.
 
@@ -15,6 +17,7 @@ distributed under the GNU Affero General Public License v3.0 (AGPL-3.0).
 The complete corresponding source code of Parallax3D, including all changes we
 made to ODM, OpenSfM, OpenMVS and the other AGPL / GPL components, is available
 at:  https://github.com/droneparallax3d/Parallax3D
+Each installer is built from the matching tagged version (for example v1.1.0).
 You may also request it by email from droneparallax3d@gmail.com.
 
 
@@ -66,7 +69,10 @@ Draco ................... Apache-2.0 .......... Google
 nanoflann ............... BSD-2-Clause ........ Marius Muja, David Lowe, Jose Luis Blanco
 gflags .................. BSD-3-Clause ........ Google Inc.
 ExifTool ................ Perl license (Artistic / GPL) - Phil Harvey
+PROJ .................... MIT ................. Frank Warmerdam, Even Rouault and contributors
 Python 3.12 ............. PSF License ......... Python Software Foundation
+License texts: licenses\third_party\gdal, proj, exiftool (and one folder per
+project above).
 
 
 3. PYTHON PACKAGES
@@ -90,6 +96,7 @@ COLMAP / pycolmap 4.2.1 . BSD-3-Clause ........ ETH Zurich, UNC Chapel Hill and 
 laspy 2.7.0 ............. BSD-2-Clause ........ laspy contributors
 lazrs 0.8.2 ............. MIT ................. Thomas Montaigu
 fast-simplification 0.2.0 MIT ................. PyVista developers
+  License texts: licenses\third_party\colmap, laspy, lazrs, fast-simplification
 RTKLIB demo5 (b34k) ..... BSD-2-Clause ........ T. Takasu; demo5 by T. Everett (rtklibexplorer)
   Used for GNSS PPK processing. Downloaded by tools\fetch_third_party.py,
   not stored in the source repository.
@@ -109,6 +116,8 @@ Camera calibration start values in backend\native_engine\camera_db.json were
 
 4. USER INTERFACE (JavaScript)
 ------------------------------
+The full list of JavaScript packages shipped in the interface, with versions and
+licenses, is in licenses\third_party\javascript_packages.tsv. Notable ones:
 React, React DOM (MIT) - three.js (MIT) - Leaflet (BSD-2-Clause)
 Radix UI (MIT) - Lucide icons (ISC) - Tabler icons (MIT) - Phosphor icons (MIT)
 Motion (MIT) - cmdk (MIT)
@@ -118,8 +127,8 @@ Interface icons (frontend\images, 512 px coloured icons and Help.gif) were made 
   The small 24 px viewer icons are Lucide icons too.
 Dashboard banner and the product illustrations (DSM, DTM, orthomosaic, point cloud,
   mesh, contours) in frontend\images are AI-generated images made for Parallax3D.
-Fonts: Inter, Montserrat (SIL Open Font License 1.1); Roboto, Roboto Mono
-(Apache-2.0 / SIL OFL 1.1) - texts in frontend\src\assets\fonts
+Fonts: Inter, Montserrat, Roboto and Roboto Mono (SIL Open Font License 1.1).
+  Texts: frontend\src\assets\fonts and licenses\third_party\inter
 
 
 5. NOTE ON THE PARALLAX3D LICENSE
@@ -132,3 +141,10 @@ above give you to use, study, modify and share this software.
 The Parallax3D name and logo are not licensed under the AGPL-3.0.
 Product names such as DJI, Sony, Apple and others are trademarks of their
 owners and are used only to describe compatibility.
+
+
+6. SOMETHING MISSING?
+---------------------
+We have tried to credit every project correctly. If you find a component that is
+missing here, or a credit or license that is wrong, please tell us at
+droneparallax3d@gmail.com or open an issue on GitHub, and we will fix it.

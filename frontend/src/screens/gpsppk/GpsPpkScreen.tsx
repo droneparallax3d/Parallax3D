@@ -6,11 +6,11 @@ import { createPortal } from "react-dom";
 import {
   ChevronDown, Drone, FolderOpen, History, MapPin, Mountain, PlaneTakeoff, Route, Settings2, Spline, Wrench,
 } from "lucide-react";
-import { DroneDataIco, IdeaforgeIco, RinexIco, type Ico } from "../../shared/icons";
+import { DroneDataIco, DroneModelIco, RinexIco, type Ico } from "../../shared/icons";
 import type { ProjectInfo } from "../../actions/types";
 import { fileName, pct, reveal, type Q6GpsResult } from "./api";
 import TrackMap, { type MapStyle } from "./TrackMap";
-import IdeaforgeWindow from "./IdeaforgeWindow";
+import DroneWindow from "./DroneWindow";
 import CustomFlow from "./CustomFlow";
 import UtilitiesDialog from "./UtilitiesDialog";
 import ModePanel from "./ModePanels";
@@ -18,7 +18,7 @@ import { addHistory, clearHistory, readHistory, type PkRun } from "./history";
 import "./gpsppk.css";
 
 type Mode = "drone" | "kinematic" | "static" | "stopgo" | "convert";
-type Model = "" | "ideaforge" | "custom";
+type Model = "" | "drone" | "custom";
 
 const MODES: { id: Mode; label: string; icon: Ico | typeof Route }[] = [
   { id: "drone", label: "Drone data", icon: DroneDataIco },
@@ -43,7 +43,7 @@ export default function GpsPpkScreen({ project, onNotice, onProject }: Props) {
   const [model, setModel] = useState<Model>(() => {
     try {
       const v = localStorage.getItem(MODEL_KEY);
-      return v === "ideaforge" || v === "custom" ? v : "";
+      return v === "drone" || v === "custom" ? v : v === "drone" ? "drone" : "";
     } catch {
       return "";
     }
@@ -98,7 +98,7 @@ export default function GpsPpkScreen({ project, onNotice, onProject }: Props) {
     } catch {
       /* optional */
     }
-    if (next === "ideaforge") setIfWin(true);
+    if (next === "drone") setIfWin(true);
   }
 
   const openOut = () => {
@@ -109,7 +109,7 @@ export default function GpsPpkScreen({ project, onNotice, onProject }: Props) {
 
   const top = (
     <>
-      <h2 className="ttl"><span className="ic"><IdeaforgeIco size={17} /></span>Drone data processing</h2>
+      <h2 className="ttl"><span className="ic"><DroneModelIco size={17} /></span>Drone data processing</h2>
       <div className="seg">
         <button type="button" className="on"><Drone size={15} />Drone Model</button>
         <button type="button" onClick={() => setUtilities(true)}><Wrench size={15} />Utilities</button>
@@ -117,12 +117,12 @@ export default function GpsPpkScreen({ project, onNotice, onProject }: Props) {
       <label className="lbl">Drone model</label>
       <div className="msel" ref={menuRef}>
         <button type="button" className={`sel ${menu ? "open" : ""} ${model ? "" : "ph"}`} onClick={() => setMenu((v) => !v)}>
-          {model === "ideaforge" ? "Drone" : model === "custom" ? "Custom" : "Select drone model"}
+          {model === "drone" ? "Drone" : model === "custom" ? "Custom" : "Select drone model"}
           <ChevronDown size={16} />
         </button>
         {menu ? (
           <div className="dd" role="listbox">
-            <button type="button" className={model === "ideaforge" ? "on" : ""} onClick={() => choose("ideaforge")}>
+            <button type="button" className={model === "drone" ? "on" : ""} onClick={() => choose("drone")}>
               <span className="oi"><PlaneTakeoff size={15} /></span>
               <div><b>Drone</b><i>Uses the drone's own UBX log and camera event marks</i></div>
             </button>
@@ -190,7 +190,7 @@ export default function GpsPpkScreen({ project, onNotice, onProject }: Props) {
         <div className="p3-pk-body">
           <aside className="p3-pk-left">
             {top}
-            {model === "ideaforge" ? (
+            {model === "drone" ? (
               <div className="scr">
                 <div className="ifcard">
                   <span className="oi"><PlaneTakeoff size={18} /></span>
@@ -204,9 +204,9 @@ export default function GpsPpkScreen({ project, onNotice, onProject }: Props) {
             ) : null}
           </aside>
           <div className="p3-pk-map">
-            <TrackMap track={model === "ideaforge" ? ifGps?.points ?? [] : []} dots={[]} base={null} selectedKey={null} style={mapStyle} />
+            <TrackMap track={model === "drone" ? ifGps?.points ?? [] : []} dots={[]} base={null} selectedKey={null} style={mapStyle} />
             {mapTools}
-            {model === "ideaforge" && ifGps?.points.length ? null : (
+            {model === "drone" && ifGps?.points.length ? null : (
               <div className="empty"><span><MapPin size={22} /></span><b>No track yet</b><i>{model ? "Open the Drone window to process a flight" : "Pick a drone model to start"}</i></div>
             )}
           </div>
@@ -215,7 +215,7 @@ export default function GpsPpkScreen({ project, onNotice, onProject }: Props) {
 
       {utilities ? <UtilitiesDialog onClose={() => setUtilities(false)} onNotice={onNotice} /> : null}
       {ifWin ? (
-        <IdeaforgeWindow
+        <DroneWindow
           project={project}
           onClose={() => setIfWin(false)}
           onNotice={onNotice}

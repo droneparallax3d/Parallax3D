@@ -2481,16 +2481,16 @@ def preview_geotag(
     continuous_ppk = n_track > max(n_click * 3, n_click + 10)
     clicks_alignment: Optional[Dict] = None
 
-    # Same pairing algorithm as the Drone window (geotag/ideaforge_match.py): photos <-> clicks
+    # Same pairing algorithm as the Drone window (geotag/drone_match.py): photos <-> clicks
     # <-> camera events, missing events estimated, ground test shots left untagged. Used whenever the
     # click log is a BFLog file and the track holds per-shutter camera events; any other input (or any
     # failure) keeps the generic matching below, exactly as before.
     result = None
     if not continuous_ppk and track and len(click_used) == 1 and images:
         try:
-            from geotag.ideaforge_match import match_geotags_ideaforge
+            from geotag.drone_match import match_geotags_drone
 
-            result = match_geotags_ideaforge(images, click_used[0], track, trajectory_files)
+            result = match_geotags_drone(images, click_used[0], track, trajectory_files)
             if result["stats"]["matched"] == 0:
                 result = None
         except Exception as exc:  # noqa: BLE001 -- the generic matcher below still runs

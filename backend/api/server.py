@@ -1745,7 +1745,7 @@ def q6_job(job_id: str):
 
     status = q6.job_status(job_id)
     if status is None:
-        raise HTTPException(404, "Unknown Q6 processing job.")
+        raise HTTPException(404, "Unknown drone processing job.")
     return status
 
 

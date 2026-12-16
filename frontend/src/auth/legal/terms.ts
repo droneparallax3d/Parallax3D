@@ -15,7 +15,7 @@ export const TERMS: LegalDoc = {
     {
       heading: "1. Who we are and what these Terms are",
       paragraphs: [
-        `1.1 "Parallax3D", "we", "us" and "Licensor" mean the owner and operator of the Parallax3D desktop software, its website, and its account and approval service. Parallax3D is developed by a Research Scholar at the Indian Institute of Technology (IIT) Roorkee, India.`,
+        `1.1 "Parallax3D", "we", "us" and "Licensor" mean the owner and operator of the Parallax3D desktop software, its website, and its account and approval service. Parallax3D is developed by the Parallax3D Team, Indian Institute of Technology (IIT) Roorkee, India.`,
         `1.2 "You" means the person who creates an account or uses the software. If you use it for an organisation, "you" also means that organisation, and you confirm you can bind it.`,
         `1.3 These Terms are a legal agreement between you and us. By ticking "I agree", creating an account, or using Parallax3D, you accept them. If you do not accept them, do not use Parallax3D.`,
       ],
@@ -59,7 +59,7 @@ export const TERMS: LegalDoc = {
       paragraphs: [
         `6.1 An account may be used on at most 2 PCs at the same time. The app records an ID and name for each PC you use.`,
         `6.2 We may release a PC from your account on request, or when we think it is needed to prevent misuse.`,
-        `6.3 You may not try to avoid the device or photo limits by any technical means.`,
+        `6.3 You may not try to avoid the device or photo limits of our account service, for example by sharing accounts or giving false account details. This does not limit your rights under the open-source licences in section 19.3.`,
       ],
     },
     {
@@ -184,7 +184,6 @@ export const TERMS: LegalDoc = {
       paragraphs: [
         `19.1 Parallax3D, its name, logo and content are protected by intellectual property laws and belong to us or our licensors.`,
         `19.2 If you send us ideas, suggestions, bug reports or feedback, you give us a free, worldwide, permanent right to use them without owing you anything. This does not apply to your project files.`,
-        `19.3 Open-source software. The Parallax3D source code is free software under the GNU Affero General Public License, version 3 (AGPL-3.0), and includes open-source components such as OpenDroneMap, OpenSfM and OpenMVS under their own licences (see licenses/THIRD_PARTY_NOTICES.txt). Nothing in these Terms limits the rights those licences give you over the software. These Terms cover your account, our sign-in and approval service, and the Parallax3D name and logo, which the AGPL-3.0 does not license.`,
         `19.3 Open-source software. The Parallax3D source code is free software under the GNU Affero General Public License, version 3 (AGPL-3.0), and includes open-source components such as OpenDroneMap, OpenSfM and OpenMVS under their own licences (see licenses/THIRD_PARTY_NOTICES.txt). Nothing in these Terms limits the rights those licences give you over the software. These Terms cover your account, our sign-in and approval service, and the Parallax3D name and logo, which the AGPL-3.0 does not license.`,
       ],
     },

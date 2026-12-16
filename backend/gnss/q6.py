@@ -13,7 +13,7 @@ The flight folder is the one Utilities -> Create folder makes, filled by hand
     PPK/ROVER/<log>.ubx        drone GNSS log (u-blox, with camera event marks)
 
 Results go to a new folder beside it (``Flight1_Post``), laid out the way
-the drone maker's own software (BlueFire MapAssist) lays out its output, so both can be compared and
+the drone maker's own software lays out its output, so both can be compared and
 used the same way::
 
     GEOTAG/IMAGES/             renamed copies of the photos, GPS in EXIF (optional)
@@ -32,7 +32,7 @@ camera clock), every click with its GNSS event mark (UTC click time vs GPST
 mark), the antenna position at the mark is interpolated from the trajectory and
 moved to the camera with the drone's attitude and the model's lever arm.
 Pre-flight test shots (leading clicks logged with click rate 0) are copied but
-not tagged, as MapAssist does. Every photo keeps its raw file name.
+not tagged, as the drone maker's software does. Every photo keeps its raw file name.
 """
 
 from __future__ import annotations
@@ -59,7 +59,7 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple
 MODELS: Dict[str, Dict] = {
     "Drone": {
         # Camera relative to the GNSS antenna, body frame (x forward, y right,
-        # z down), metres. Fitted to MapAssist's lever-arm corrected positions
+        # z down), metres. Fitted to the drone maker's lever-arm corrected positions
         # (1244 photos, residual < 1.2 mm).
         "lever_arm_frd": (0.28866, -0.00229, 0.19107),
         "make": "ideaForge Technology Ltd.",
@@ -167,7 +167,7 @@ def _find_dir(folder: str, *names: str) -> str:
 
 
 def read_base_coordinates(path: str) -> Dict:
-    """BaseCoordinates.txt (INI-like, as written by MapAssist / the Create-folder template)."""
+    """BaseCoordinates.txt (INI-like, as written by the drone maker's software / the Create-folder template)."""
     out: Dict = {}
     if not path or not os.path.isfile(path):
         return out

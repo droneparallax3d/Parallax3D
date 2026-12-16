@@ -37,7 +37,7 @@ const num = (v: string) => (v.trim() === "" ? NaN : Number(v));
 const fix = (v: number | undefined | null, d: number) => (v == null || !isFinite(v) ? "" : v.toFixed(d));
 
 /** Drone: a window of its own -- flight folder -> GPS (PPK) -> geotag. */
-export default function IdeaforgeWindow({ project, onClose, onNotice, onGps, onProject }: Props) {
+export default function DroneWindow({ project, onClose, onNotice, onGps, onProject }: Props) {
   const alive = useRef(true);
   useEffect(() => {
     alive.current = true;
@@ -63,7 +63,7 @@ export default function IdeaforgeWindow({ project, onClose, onNotice, onGps, onP
   // GPS step
   const [gps, setGps] = useState<Q6GpsResult | null>(null);
   const [setOpen, setSetOpen] = useState(false);
-  const [ppk, setPpk] = useState(() => readPpk("ideaforge"));
+  const [ppk, setPpk] = useState(() => readPpk("drone"));
   const [job, setJob] = useState<{ id: string; kind: "gps" | "geotag"; progress: Q6Progress; elapsed: number } | null>(null);
 
   // Geotag step
@@ -495,7 +495,7 @@ export default function IdeaforgeWindow({ project, onClose, onNotice, onGps, onP
             <button type="button" className="bd p" onClick={() => void runGeotag()} disabled={!check || busy || !tagTarget}>Start geotagging</button>
           )}
         </div>
-      {setOpen ? <PpkSettingsDialog scope="ideaforge" fixedOutput onClose={() => setSetOpen(false)} onSaved={(v, saved) => setPpk({ s: v, saved })} /> : null}
+      {setOpen ? <PpkSettingsDialog scope="drone" fixedOutput onClose={() => setSetOpen(false)} onSaved={(v, saved) => setPpk({ s: v, saved })} /> : null}
       </div>
     </div>,
     host,

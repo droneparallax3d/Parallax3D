@@ -1,5 +1,5 @@
-# Parallax3D - drone photogrammetry for Windows
-# Copyright (C) 2026 Parallax3D Team, IIT Roorkee
+# This file comes from OpenDroneMap (https://github.com/OpenDroneMap/ODM), file stages/odm_georeferencing.py,
+# licensed under the GNU AGPL-3.0. Changed by the Parallax3D Team, IIT Roorkee, 2026.
 # SPDX-License-Identifier: AGPL-3.0-or-later
 import os
 import shutil

@@ -22,7 +22,7 @@ M = {  # file -> (lucide icon, top colour, bottom colour)
  'Add Images.png':('image-plus','#10b981','#047857'), 'Position.png':('map-pin','#ef4444','#b91c1c'),
  'sharpen.png':('focus','#a855f7','#7e22ce'), 'camera.png':('camera','#334155','#0f172a'),
  'height.png':('mountain','#84cc16','#4d7c0f'), 'Drone data.png':('plane','#0ea5e9','#1d4ed8'),
- 'Ideaforge.png':('plane-takeoff','#f97316','#c2410c'), 'Convert to RINEX.png':('file-cog','#64748b','#334155'),
+ 'Drone model.png':('plane-takeoff','#f97316','#c2410c'), 'Convert to RINEX.png':('file-cog','#64748b','#334155'),
  'Report.png':('file-text','#ec4899','#be185d'), 'download.png':('download','#22c55e','#166534'),
 }
 def hexc(h): return tuple(int(h[i:i+2],16) for i in (1,3,5))

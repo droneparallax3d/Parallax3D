@@ -1155,8 +1155,8 @@ def run_drone_ppk(
     # Combined filter (the default) = the Drone algorithm: the same four profiles, each forward +
     # backward, the same choice of the best one and the same camera events. Forward-only / backward-only
     # (or base observations off) still do exactly what was asked.
-    ideaforge_mode = bool(use_base and (not user_settings or user_settings["filter_type"] == "combined"))
-    if ideaforge_mode:
+    drone_mode = bool(use_base and (not user_settings or user_settings["filter_type"] == "combined"))
+    if drone_mode:
         from gnss.q6 import Q6_PROFILES
         profiles = list(Q6_PROFILES)
         if user_settings:
@@ -1238,7 +1238,7 @@ def run_drone_ppk(
     work_dir = tempfile.mkdtemp(prefix=f"parallax3d_ppk_{stem}_")
     workers = max(2, min(8, (os.cpu_count() or 2)))
     try:
-        if ideaforge_mode:
+        if drone_mode:
             with ThreadPoolExecutor(max_workers=max(2, min(8, (os.cpu_count() or 2) // 2))) as pool:
                 finishers = [_solve_profile(pool, rnx2rtkp, prof, base, work_dir, stem, rover_obs, base_obs,
                                             nav_unique, timeout_sec, extra_args) for prof in profiles]
@@ -1285,7 +1285,7 @@ def run_drone_ppk(
             if os.path.isfile(stale):
                 os.remove(stale)
         shutil.copyfile(best["pos"], pos_path)
-        if ideaforge_mode:
+        if drone_mode:
             from gnss.q6 import write_event_pos
             annotate_pos(pos_path, ["profile used: %s (%s)" % (best["profile"], best["label"])] + ALGORITHM_NOTES)
             has_events = False
@@ -1335,7 +1335,7 @@ def run_drone_ppk(
             "time_trim": time_trim,
             "output_format": output_format,
             "target_fix_percent": PPK_TARGET_FIX_PERCENT,
-            "algorithm": (["Drone algorithm (4 profiles)"] if ideaforge_mode else ["single profile, as set"]) + ALGORITHM_NOTES,
+            "algorithm": (["Drone algorithm (4 profiles)"] if drone_mode else ["single profile, as set"]) + ALGORITHM_NOTES,
             "chosen_profile": best["profile"],
             "chosen_label": best["label"],
             "trajectory": best["trajectory"],

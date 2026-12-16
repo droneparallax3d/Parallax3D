@@ -1,17 +1,15 @@
 # Parallax3D - drone photogrammetry for Windows
 # Copyright (C) 2026 Parallax3D Team, IIT Roorkee
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Start Parallax3D from an IMPORT instead of a file path.
+r"""Start Parallax3D from an IMPORT instead of a file path.
 
-Why: in the protected (Nuitka) build the app's own packages (api, native_engine, ...) are
-compiled .pyd modules, so files like backend\api\desktop_app.py or
-backend\native_engine\run_native.py do not exist there. This small file is the only plain
-Python that ships; it holds no program logic.
+Why: one stable entry point for the desktop app and the processing engine, whether the
+packages are run from source or from a compiled build. It holds no program logic.
 
     python backend\p3d_entry.py desktop  [args]     the desktop app (Parallax3D.bat)
     python backend\p3d_entry.py native   [args]     the processing engine (one run)
 
-It works the same for the source tree (development) and for the protected build.
+It works the same for the source tree and for a compiled build.
 """
 
 from __future__ import annotations

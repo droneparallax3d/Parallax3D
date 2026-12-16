@@ -12,7 +12,7 @@ export const PRIVACY: LegalDoc = {
   updated: "Effective date: 16 December 2026",
   contact: "droneparallax3d@gmail.com",
   intro: [
-    `This Privacy Policy explains what personal data Parallax3D collects, why, who sees it and what choices you have. Parallax3D is developed by a Research Scholar at the Indian Institute of Technology (IIT) Roorkee, India. It is read together with the Terms and Conditions.`,
+    `This Privacy Policy explains what personal data Parallax3D collects, why, who sees it and what choices you have. Parallax3D is developed by the Parallax3D Team, Indian Institute of Technology (IIT) Roorkee, India. It is read together with the Terms and Conditions.`,
   ],
   sections: [
     {
