@@ -130,5 +130,5 @@ Conditions limits the rights that the AGPL-3.0 and the other licenses
 above give you to use, study, modify and share this software.
 
 The Parallax3D name and logo are not licensed under the AGPL-3.0.
-Product names such as DJI, Sony, Apple, Ideaforge and others are trademarks of their
+Product names such as DJI, Sony, Apple and others are trademarks of their
 owners and are used only to describe compatibility.

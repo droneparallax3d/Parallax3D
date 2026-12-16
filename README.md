@@ -167,7 +167,7 @@ Parallax3D is distributed in the hope that it will be useful, but WITHOUT ANY WA
 
 Third-party components keep their own licenses (see [licenses/](licenses/)).
 
-The Parallax3D name and logo are not licensed under the AGPL. Product names such as DJI, Sony, Apple and Ideaforge are trademarks of their owners and are used only to describe compatibility.
+The Parallax3D name and logo are not licensed under the AGPL. Product names such as DJI, Sony and Apple are trademarks of their owners and are used only to describe compatibility.
 
 ## Important notes
 

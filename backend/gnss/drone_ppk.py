@@ -669,7 +669,7 @@ def check_base_against_average(base: Dict, average: Optional[Dict]) -> Dict:
             base["description"] += "; agrees with the base's own averaged position (%.1f m horizontally, %+.1f m vertically)" % (
                 horizontal, vertical)
             return base
-        # The header is the base's recorded coordinate (what standard GNSS post-processing tools and the Ideaforge Q6
+        # The header is the base's recorded coordinate (what standard GNSS post-processing tools and the Drone
         # flow use). The base's own single-point average can be tens of metres off in
         # height (a code bias), so it never replaces a header position -- it only warns.
         base["description"] += "; %.1f m horizontally / %+.1f m vertically from the base's own averaged fixes (header kept)" % (
@@ -1094,7 +1094,7 @@ def annotate_pos(path: Optional[str], lines: Sequence[str]) -> None:
 
 
 def choose_best_profile(results: List[Dict]):
-    """The Ideaforge selection, shared with Custom: the usable profiles ranked by camera-event
+    """The Drone selection, shared with Custom: the usable profiles ranked by camera-event
     fix rate, then trajectory fix rate; the best one that agrees with another profile's fixes wins.
     Returns (best, usable)."""
     usable = [r for r in results if (r.get("trajectory") or {}).get("epochs")]
@@ -1152,7 +1152,7 @@ def run_drone_ppk(
     output_dir = os.path.abspath(output_dir)
     os.makedirs(output_dir, exist_ok=True)
 
-    # Combined filter (the default) = the Ideaforge algorithm: the same four profiles, each forward +
+    # Combined filter (the default) = the Drone algorithm: the same four profiles, each forward +
     # backward, the same choice of the best one and the same camera events. Forward-only / backward-only
     # (or base observations off) still do exactly what was asked.
     ideaforge_mode = bool(use_base and (not user_settings or user_settings["filter_type"] == "combined"))
@@ -1335,7 +1335,7 @@ def run_drone_ppk(
             "time_trim": time_trim,
             "output_format": output_format,
             "target_fix_percent": PPK_TARGET_FIX_PERCENT,
-            "algorithm": (["Ideaforge algorithm (4 profiles)"] if ideaforge_mode else ["single profile, as set"]) + ALGORITHM_NOTES,
+            "algorithm": (["Drone algorithm (4 profiles)"] if ideaforge_mode else ["single profile, as set"]) + ALGORITHM_NOTES,
             "chosen_profile": best["profile"],
             "chosen_label": best["label"],
             "trajectory": best["trajectory"],

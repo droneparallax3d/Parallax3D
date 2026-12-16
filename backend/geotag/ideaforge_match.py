@@ -1,7 +1,7 @@
 # Parallax3D - drone photogrammetry for Windows
 # Copyright (C) 2026 Parallax3D Team, IIT Roorkee
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Ideaforge (BFLog) geotagging algorithm for the Custom drone flow.
+"""Drone (BFLog) geotagging algorithm for the Custom drone flow.
 
 Custom flights used a generic matcher (click order / time offset); the Ideaforge
 Q6 window pairs photos, click-log rows and GNSS camera events much more exactly.

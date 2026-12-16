@@ -37,7 +37,7 @@ type Props = {
 
 const MODEL_KEY = "p3.gpsppk.model";
 
-/** GPS-PPK: Drone data (Ideaforge Q6 V2 window / Custom), with the other GNSS modes beside it. */
+/** GPS-PPK: Drone data (Drone window / Custom), with the other GNSS modes beside it. */
 export default function GpsPpkScreen({ project, onNotice, onProject }: Props) {
   const [mode, setMode] = useState<Mode>("drone");
   const [model, setModel] = useState<Model>(() => {
@@ -80,7 +80,7 @@ export default function GpsPpkScreen({ project, onNotice, onProject }: Props) {
   };
   const onIfGps = (g: Q6GpsResult | null) => {
     setIfGps(g);
-    if (g) addHistory({ mode: "Drone data · Ideaforge Q6 V2", file: g.pos_file, dir: g.output_dir, summary: `${fileName(g.folder)} · event fix ${pct(g.events_fix_percent)}` });
+    if (g) addHistory({ mode: "Drone data · Drone", file: g.pos_file, dir: g.output_dir, summary: `${fileName(g.folder)} · event fix ${pct(g.events_fix_percent)}` });
   };
 
   useEffect(() => {
@@ -117,14 +117,14 @@ export default function GpsPpkScreen({ project, onNotice, onProject }: Props) {
       <label className="lbl">Drone model</label>
       <div className="msel" ref={menuRef}>
         <button type="button" className={`sel ${menu ? "open" : ""} ${model ? "" : "ph"}`} onClick={() => setMenu((v) => !v)}>
-          {model === "ideaforge" ? "Ideaforge Q6 V2" : model === "custom" ? "Custom" : "Select drone model"}
+          {model === "ideaforge" ? "Drone" : model === "custom" ? "Custom" : "Select drone model"}
           <ChevronDown size={16} />
         </button>
         {menu ? (
           <div className="dd" role="listbox">
             <button type="button" className={model === "ideaforge" ? "on" : ""} onClick={() => choose("ideaforge")}>
               <span className="oi"><PlaneTakeoff size={15} /></span>
-              <div><b>Ideaforge Q6 V2</b><i>Uses the drone's own UBX log and camera event marks</i></div>
+              <div><b>Drone</b><i>Uses the drone's own UBX log and camera event marks</i></div>
             </button>
             <button type="button" className={model === "custom" ? "on" : ""} onClick={() => choose("custom")}>
               <span className="oi"><Settings2 size={15} /></span>
@@ -195,11 +195,11 @@ export default function GpsPpkScreen({ project, onNotice, onProject }: Props) {
                 <div className="ifcard">
                   <span className="oi"><PlaneTakeoff size={18} /></span>
                   <div>
-                    <b>Ideaforge Q6 V2</b>
+                    <b>Drone</b>
                     <i>{ifGps ? `${fileName(ifGps.folder)} · event fix ${pct(ifGps.events_fix_percent)}` : "Flight folder → GPS → Geotag, in its own window"}</i>
                   </div>
                 </div>
-                <button type="button" className="bt p wide" onClick={() => setIfWin(true)}>Open Ideaforge window</button>
+                <button type="button" className="bt p wide" onClick={() => setIfWin(true)}>Open Drone window</button>
               </div>
             ) : null}
           </aside>
@@ -207,7 +207,7 @@ export default function GpsPpkScreen({ project, onNotice, onProject }: Props) {
             <TrackMap track={model === "ideaforge" ? ifGps?.points ?? [] : []} dots={[]} base={null} selectedKey={null} style={mapStyle} />
             {mapTools}
             {model === "ideaforge" && ifGps?.points.length ? null : (
-              <div className="empty"><span><MapPin size={22} /></span><b>No track yet</b><i>{model ? "Open the Ideaforge window to process a flight" : "Pick a drone model to start"}</i></div>
+              <div className="empty"><span><MapPin size={22} /></span><b>No track yet</b><i>{model ? "Open the Drone window to process a flight" : "Pick a drone model to start"}</i></div>
             )}
           </div>
         </div>

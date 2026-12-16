@@ -906,7 +906,7 @@ html body .dash-shell.p3-pdf .gps-map .gpm-host .leaflet-bottom.leaflet-left { l
 html body .dash-shell.p3-pdf .gps-map .gpm-host .leaflet-control-attribution,
 html body .dash-shell.p3-pdf .ggt-canvas .gpm-host .leaflet-control-attribution { display: none !important; }
 
-/* ---------- Ideaforge Q6 window (p31-p36) ----------------------------- */
+/* ---------- Drone window (p31-p36) ----------------------------- */
 html body .dash-shell.p3-pdf .ggt-panel:has(.fw),
 html body .dash-shell.p3-pdf .gps-panel:has(.fw) { z-index: 2600 !important; }
 html body .fw.fw-q6 { border-radius: 0 !important; background: #eef1f5 !important; }

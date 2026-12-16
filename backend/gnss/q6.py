@@ -1,7 +1,7 @@
 # Parallax3D - drone photogrammetry for Windows
 # Copyright (C) 2026 Parallax3D Team, IIT Roorkee
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Ideaforge Q6 V2 -- drone GPS processing (PPK) and geotagging.
+"""Drone -- drone GPS processing (PPK) and geotagging.
 
 The flight folder is the one Utilities -> Create folder makes, filled by hand
 (for example ``Flight1_Pre``)::
@@ -13,7 +13,7 @@ The flight folder is the one Utilities -> Create folder makes, filled by hand
     PPK/ROVER/<log>.ubx        drone GNSS log (u-blox, with camera event marks)
 
 Results go to a new folder beside it (``Flight1_Post``), laid out the way
-Ideaforge BlueFire MapAssist lays out its output, so both can be compared and
+the drone maker's own software (BlueFire MapAssist) lays out its output, so both can be compared and
 used the same way::
 
     GEOTAG/IMAGES/             renamed copies of the photos, GPS in EXIF (optional)
@@ -57,7 +57,7 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple
 # --------------------------------------------------------------------------
 
 MODELS: Dict[str, Dict] = {
-    "Ideaforge Q6 V2": {
+    "Drone": {
         # Camera relative to the GNSS antenna, body frame (x forward, y right,
         # z down), metres. Fitted to MapAssist's lever-arm corrected positions
         # (1244 photos, residual < 1.2 mm).
@@ -66,7 +66,7 @@ MODELS: Dict[str, Dict] = {
         "uav_type": "Q6-V2",
     },
 }
-DEFAULT_MODEL = "Ideaforge Q6 V2"
+DEFAULT_MODEL = "Drone"
 
 IMAGE_EXTS = (".jpg", ".jpeg")
 GPS_EPOCH = datetime(1980, 1, 6)
@@ -792,7 +792,7 @@ def _fmt_gpst(t: float) -> str:
 
 def write_event_pos(pos_path: str, events_path: str, rover_obs: str):
     """Camera events at the shutter marks of the rover log, interpolated on the trajectory
-    (the Ideaforge way; Custom uses it too). Returns (events, fixed count, float count)."""
+    (the Drone way; Custom uses it too). Returns (events, fixed count, float count)."""
     header, keys, rows = _read_pos(pos_path)
     marks = read_event_marks(rover_obs)
     events = []
@@ -1736,7 +1736,7 @@ def _write_outputs(out, scan, gps, meta, clicks, marks, leap, images, records, t
         ("Rover Observation End Time", gps.get("end_gpst", "")),
         ("Photo / Click Pairing", how),
         ("Leap Seconds (GPST - UTC)", leap),
-        # Shown the way Ideaforge gives them (y positive = left); used internally as
+        # Shown the way the drone gives them (y positive = left); used internally as
         # x forward, y right, z down, so y changes sign there.
         ("xOffset", "%.5f   (m, camera forward of the GPS antenna)" % lever[0]),
         ("yOffset", "%.5f   (m, camera left of the antenna; used as %.5f in x-forward / y-right / z-down axes)"

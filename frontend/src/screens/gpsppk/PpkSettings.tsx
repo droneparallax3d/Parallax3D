@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { browseDirectoryNative } from "../../shared/api/client";
 
-/** "Kinematic processing settings" for Drone data (Custom and Ideaforge). Saved per mode in this browser. */
+/** "Kinematic processing settings" for Drone data (Custom and Drone). Saved per mode in this browser. */
 export type PpkSettings = {
   fileName: string;
   folderMode: "input" | "selected";
@@ -112,7 +112,7 @@ export function toBackend(s: PpkSettings, saved: boolean): Record<string, unknow
 
 type Props = {
   scope: string;
-  /** Ideaforge: the flight folder decides the file names and folder, the drone needs its base. */
+  /** Drone: the flight folder decides the file names and folder, the drone needs its base. */
   fixedOutput?: boolean;
   defaultName?: string;
   inputFolder?: string;

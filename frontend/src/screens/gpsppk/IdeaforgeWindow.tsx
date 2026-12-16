@@ -36,7 +36,7 @@ const TAGGED = "#2563eb";
 const num = (v: string) => (v.trim() === "" ? NaN : Number(v));
 const fix = (v: number | undefined | null, d: number) => (v == null || !isFinite(v) ? "" : v.toFixed(d));
 
-/** Ideaforge Q6 V2: a window of its own -- flight folder -> GPS (PPK) -> geotag. */
+/** Drone: a window of its own -- flight folder -> GPS (PPK) -> geotag. */
 export default function IdeaforgeWindow({ project, onClose, onNotice, onGps, onProject }: Props) {
   const alive = useRef(true);
   useEffect(() => {
@@ -289,10 +289,10 @@ export default function IdeaforgeWindow({ project, onClose, onNotice, onGps, onP
   const host = document.querySelector(".p3-app") ?? document.body;
   return createPortal(
     <div className="p3-pk-mbg win">
-      <div className="p3-pk-win" role="dialog" aria-label="Ideaforge Q6 V2">
+      <div className="p3-pk-win" role="dialog" aria-label="Drone">
         <div className="wt">
           <span className="wl"><Camera size={20} /></span>
-          <b>Ideaforge Q6 V2</b>
+          <b>Drone</b>
           <div className="stp">
             <button type="button" className={step === "gps" ? (gps ? "on dn" : "on") : gps ? "dn" : ""} onClick={() => !busy && setStep("gps")}>
               <i>{gps ? <Check size={13} /> : 1}</i>GPS

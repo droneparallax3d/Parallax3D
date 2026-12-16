@@ -1,7 +1,7 @@
 // Parallax3D - drone photogrammetry for Windows
 // Copyright (C) 2026 Parallax3D Team, IIT Roorkee
 // SPDX-License-Identifier: AGPL-3.0-or-later
-/** GPS-PPK -> Drone data: Ideaforge Q6 V2 window, Utilities and the photo viewer (backend gnss/q6.py, api/utilities.py). */
+/** GPS-PPK -> Drone data: Drone window, Utilities and the photo viewer (backend gnss/q6.py, api/utilities.py). */
 
 import { readError } from "../../shared/api/client";
 import type { ProjectInfo } from "../../actions/types";

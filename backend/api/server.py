@@ -1637,7 +1637,7 @@ def utilities_configure_sd(req: Dict[str, Any]):
 
 @app.post("/api/q6/scan")
 def q6_scan(req: Dict[str, Any]):
-    """Drone data -> Ideaforge Q6 V2: what the flight folder holds."""
+    """Drone data -> Drone: what the flight folder holds."""
     import gnss.q6 as q6
 
     try:
@@ -1655,7 +1655,7 @@ def _q6_number(req: Dict[str, Any], key: str, label: str) -> float:
 
 @app.post("/api/q6/gps/start")
 def q6_gps_start(req: Dict[str, Any]):
-    """Ideaforge Q6 V2 step 1 in the background: rover .ubx -> RINEX -> PPK. Poll /api/q6/job/{id}."""
+    """Drone step 1 in the background: rover .ubx -> RINEX -> PPK. Poll /api/q6/job/{id}."""
     import gnss.q6 as q6
 
     folder = str(req.get("folder") or "").strip()
@@ -1674,7 +1674,7 @@ def q6_gps_start(req: Dict[str, Any]):
 
 @app.post("/api/q6/geotag/estimate")
 def q6_geotag_estimate(req: Dict[str, Any]):
-    """Ideaforge Q6 V2 step 2: time to geotag, measured on this PC."""
+    """Drone step 2: time to geotag, measured on this PC."""
     import gnss.q6 as q6
 
     try:
@@ -1685,7 +1685,7 @@ def q6_geotag_estimate(req: Dict[str, Any]):
 
 @app.post("/api/q6/geotag/start")
 def q6_geotag_start(req: Dict[str, Any]):
-    """Ideaforge Q6 V2 step 2 in the background: photos -> <flight>_Post/GEOTAG. Poll /api/q6/job/{id}."""
+    """Drone step 2 in the background: photos -> <flight>_Post/GEOTAG. Poll /api/q6/job/{id}."""
     import gnss.q6 as q6
 
     folder = str(req.get("folder") or "").strip()
@@ -1715,7 +1715,7 @@ def q6_photo(path: str, size: str = "view"):
 
 @app.post("/api/q6/geotag/check")
 def q6_geotag_check(req: Dict[str, Any]):
-    """Ideaforge Q6 V2 step 2, before geotagging: do photos, clicks and GNSS events match?"""
+    """Drone step 2, before geotagging: do photos, clicks and GNSS events match?"""
     import gnss.q6 as q6
 
     try:
@@ -1726,7 +1726,7 @@ def q6_geotag_check(req: Dict[str, Any]):
 
 @app.post("/api/q6/to-project")
 def q6_to_project(req: Dict[str, Any]):
-    """Ideaforge Q6 V2, after geotagging: the geotagged photos into the open project (or a new
+    """Drone, after geotagging: the geotagged photos into the open project (or a new
     one) without copying them, for the Images screen."""
     import gnss.q6 as q6
 

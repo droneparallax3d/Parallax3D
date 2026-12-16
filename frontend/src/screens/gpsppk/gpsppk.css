@@ -123,7 +123,7 @@
 .p3-pk-left .ifcard b { display: block; font: 700 14.5px Inter, sans-serif; }
 .p3-pk-left .ifcard i { display: block; font: 500 13px Inter, sans-serif; color: #6b7383; font-style: normal; margin-top: 2px; }
 
-/* photo tree (Custom panel and Ideaforge window) */
+/* photo tree (Custom panel and Drone window) */
 .p3-pk-tree { margin-top: 6px; border-top: 1px solid #eef1f6; padding-top: 4px; }
 .p3-app .p3-pk-tree .row, .p3-pk-win .p3-pk-tree .row {
   width: 100%; display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 4px; border: 0; border-radius: 9px; background: none; cursor: pointer;
@@ -253,7 +253,7 @@
 .p3-pk-util .mf { display: flex; justify-content: flex-end; padding: 0 24px 20px; }
 .p3-pk-util .bt2 { height: 38px; padding: 0 22px; border-radius: 99px; border: 0; background: #151a22; color: #fff; font: 700 14px Inter, sans-serif; cursor: pointer; }
 
-/* Ideaforge window */
+/* Drone window */
 .p3-pk-win { position: relative; width: calc(100% - 72px); height: calc(100% - 80px); max-width: 1900px; background: #eef1f6; border-radius: 28px; box-shadow: 0 40px 100px rgba(10, 20, 40, 0.4); overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.8); }
 .p3-pk-win .wt { position: absolute; left: 0; right: 0; top: 0; height: 68px; display: flex; align-items: center; gap: 14px; padding: 0 20px; background: #fff; border-bottom: 1px solid #e8ecf2; }
 .p3-pk-win .wl { width: 40px; height: 40px; border-radius: 13px; background: var(--p3-blue); color: #fff; display: grid; place-items: center; }
