@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+backend/venv/
+backend/python312/
+
+# Native build output and downloads
+backend/SuperBuild/build/
+backend/SuperBuild/install/
+backend/SuperBuild/download/
+backend/SuperBuild/src/
+backend/vcpkg/
+backend/innosetup/
+backend_protected/
+
+# Third-party files fetched by tools/fetch_third_party.py
+backend/gnss/bin/
+backend/gnss/antex/*.atx
+backend/data/geoid/us_nga_egm08_25.tif
+backend/native_engine/_vendor/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Build results, logs and local state
+dist/
+exports/
+*.log
+backend/api/logs/
+backend/.parallax3d_*.json
+backend/presets_backup_*.json
+*.bak*
+*.tmp
+*.tmpx
+
+# Editors, OS and assistant notes
+.idea/
+.vscode/
+.claude/
+_claude_sync/
+CLAUDE.md
+context.md
+*.lnk
+Thumbs.db
+.DS_Store
+
+# Private: never commit
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+packaging/supabase*/
+packaging/supabase_setup*.sql
+license_server/

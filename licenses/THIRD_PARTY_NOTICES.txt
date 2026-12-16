@@ -1,0 +1,134 @@
+PARALLAX3D - THIRD-PARTY SOFTWARE NOTICES AND CREDITS
+=====================================================
+
+Parallax3D is built on the work of many open-source projects. We thank their
+authors and communities. This file lists the third-party software included in
+Parallax3D, its license, and where the full license text is found.
+
+Full license texts are in the folder  licenses\third_party\  next to this file.
+The GNU Affero General Public License v3.0 text is in  licenses\third_party\AGPL-3.0.txt.
+
+Source code
+-----------
+The processing engine of Parallax3D is based on OpenDroneMap (ODM) and is
+distributed under the GNU Affero General Public License v3.0 (AGPL-3.0).
+The complete corresponding source code of Parallax3D, including all changes we
+made to ODM, OpenSfM, OpenMVS and the other AGPL / GPL components, is available
+at:  https://github.com/droneparallax3d/Parallax3D
+You may also request it by email from droneparallax3d@gmail.com.
+
+
+1. CORE PHOTOGRAMMETRY ENGINE
+-----------------------------
+OpenDroneMap (ODM)
+  Copyright (c) OpenDroneMap contributors - https://github.com/OpenDroneMap/ODM
+  License: AGPL-3.0
+  Used for: the processing pipeline (backend\opendm, backend\stages, backend\run.py).
+  Parallax3D modifies this code.
+
+OpenSfM (OpenDroneMap fork)
+  Original OpenSfM: Copyright (c) Mapillary / Meta, BSD-2-Clause
+  ODM fork changes: AGPL-3.0 - https://github.com/OpenDroneMap/OpenSfM
+  Used for: feature extraction, matching, structure from motion, bundle adjustment.
+
+OpenMVS
+  Copyright (c) OpenMVS authors - https://github.com/cdcseacave/openMVS
+  License: AGPL-3.0
+  Used for: dense point cloud, mesh reconstruction and refinement
+  (DensifyPointCloud, ReconstructMesh, RefineMesh).
+
+OpenDroneMap tools (each AGPL-3.0, https://github.com/OpenDroneMap)
+  odm_orthophoto, FastRasterFilter, RenderDEM, OpenPointClass (pcclassify), Obj2Tiles
+
+OpenDroneMap tools (GPL-3.0)
+  dem2mesh, dem2points, FPCFilter
+
+
+2. OTHER NATIVE LIBRARIES AND TOOLS
+-----------------------------------
+Ceres Solver ............ BSD-3-Clause ........ Google Inc. and contributors
+OpenCV .................. Apache-2.0 .......... OpenCV team
+Eigen ................... MPL-2.0 (with BSD / Apache parts) - eigen.tuxfamily.org
+PDAL / PDAL-Python ...... BSD-3-Clause ........ Hobu, Inc.
+Hexer ................... LGPL-2.1 / BSD ...... Hobu, Inc.
+Entwine ................. LGPL-2.1 ............ Connor Manning, Hobu, Inc.
+Untwine ................. GPL-3.0 ............. Hobu, Inc.
+LASzip .................. LGPL-2.1 ............ rapidlasso GmbH
+LAStools (lasmerge only, open-source LGPL-2.1 part) - rapidlasso GmbH
+GDAL / OGR .............. MIT ................. Frank Warmerdam, Even Rouault and contributors
+Rasterio ................ BSD-3-Clause ........ Mapbox
+Fiona ................... BSD-3-Clause ........ Sean C. Gillies
+MVE ..................... BSD-3-Clause ........ Simon Fuhrmann and contributors
+mvs-texturing (texrecon)  BSD-3-Clause ........ Michael Waechter and contributors
+PoissonRecon ............ MIT ................. Michael Kazhdan
+VCGlib .................. GPL-3.0 ............. Visual Computing Lab, ISTI-CNR
+Draco ................... Apache-2.0 .......... Google
+nanoflann ............... BSD-2-Clause ........ Marius Muja, David Lowe, Jose Luis Blanco
+gflags .................. BSD-3-Clause ........ Google Inc.
+ExifTool ................ Perl license (Artistic / GPL) - Phil Harvey
+Python 3.12 ............. PSF License ......... Python Software Foundation
+
+
+3. PYTHON PACKAGES
+-----------------
+The full list of Python packages, versions and licenses is in
+licenses\third_party\python_packages.tsv. Notable ones:
+  NumPy, SciPy (BSD) - pyproj, Shapely (MIT / BSD) - FastAPI (MIT)
+  pywebview (BSD-3-Clause) - pythonnet (MIT) - Numba (BSD) - PyOpenCL (MIT)
+  onnxruntime (MIT) - trimesh (MIT) - requests (Apache-2.0)
+  fpdf2 (LGPL-3.0-or-later) - edt (LGPL-3.0-or-later) - pysolar (GPL) - vmem (GPL-3.0-or-later)
+  NVIDIA CUDA runtime packages (NVIDIA proprietary license, redistributed under
+  the NVIDIA CUDA EULA).
+
+
+3b. CODE AND LIBRARIES USED BY PARALLAX3D'S OWN MODULES
+--------------------------------------------------------
+COLMAP / pycolmap 4.2.1 . BSD-3-Clause ........ ETH Zurich, UNC Chapel Hill and contributors
+  (native engine structure from motion; the pycolmap wheel bundles Ceres Solver,
+  SuiteSparse, OpenImageIO, OpenEXR, OpenColorIO, libgfortran, OpenSSL and others
+  under their own licenses, listed inside the wheel)
+laspy 2.7.0 ............. BSD-2-Clause ........ laspy contributors
+lazrs 0.8.2 ............. MIT ................. Thomas Montaigu
+fast-simplification 0.2.0 MIT ................. PyVista developers
+RTKLIB demo5 (b34k) ..... BSD-2-Clause ........ T. Takasu; demo5 by T. Everett (rtklibexplorer)
+  Used for GNSS PPK processing. Downloaded by tools\fetch_third_party.py,
+  not stored in the source repository.
+IGS20 antenna file (igs20_2425.atx) - International GNSS Service, free use with credit
+EGM96 / EGM2008 geoid grids - US National Geospatial-Intelligence Agency (public domain),
+  distributed through the PROJ data CDN (cdn.proj.org)
+gdal2tiles.py, gdal_fillnodata.py (MIT, GDAL project) - inside backend\opendm (from ODM)
+rio-merge-rgba logic (MIT, Mapbox) - backend\opendm\dem\merge.py, opendm\orthophoto.py
+rembg logic (MIT, Daniel Gatis) - backend\opendm\bgfilter.py
+MicaSense image processing (MIT, MicaSense) - backend\opendm\multispectral.py
+thermal_base (MIT, Detect Technologies) - backend\opendm\thermal_tools\thermal_utils.py
+ODM AI models: SkyRemoval (OpenDroneMap) and U^2-Net background removal (Apache-2.0),
+  downloaded at run time from github.com/OpenDroneMap
+Camera calibration start values in backend\native_engine\camera_db.json were
+  solved on the public OpenDroneMap test datasets (github.com/OpenDroneMap/ODMdata).
+
+
+4. USER INTERFACE (JavaScript)
+------------------------------
+React, React DOM (MIT) - three.js (MIT) - Leaflet (BSD-2-Clause)
+Radix UI (MIT) - Lucide icons (ISC) - Tabler icons (MIT) - Phosphor icons (MIT)
+Motion (MIT) - cmdk (MIT)
+Interface icons (frontend\images, 512 px coloured icons and Help.gif) were made by the
+  Parallax3D team from Lucide icon shapes (ISC License, Lucide Icons and Contributors,
+  https://lucide.dev) with tools\make_icons.py. License text: licenses\third_party\lucide.
+  The small 24 px viewer icons are Lucide icons too.
+Dashboard banner and the product illustrations (DSM, DTM, orthomosaic, point cloud,
+  mesh, contours) in frontend\images are AI-generated images made for Parallax3D.
+Fonts: Inter, Montserrat (SIL Open Font License 1.1); Roboto, Roboto Mono
+(Apache-2.0 / SIL OFL 1.1) - texts in frontend\src\assets\fonts
+
+
+5. NOTE ON THE PARALLAX3D LICENSE
+---------------------------------
+Because Parallax3D includes and modifies AGPL-3.0 software, Parallax3D as a
+whole is distributed under the AGPL-3.0. Nothing in the Parallax3D Terms and
+Conditions limits the rights that the AGPL-3.0 and the other licenses
+above give you to use, study, modify and share this software.
+
+The Parallax3D name and logo are not licensed under the AGPL-3.0.
+Product names such as DJI, Sony, Apple, Ideaforge and others are trademarks of their
+owners and are used only to describe compatibility.

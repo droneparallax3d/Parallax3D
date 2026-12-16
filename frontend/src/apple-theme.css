@@ -1,0 +1,1402 @@
+/* ==========================================================================
+   Parallax3D — Apple / DJI / UgCS theme ("Pearl")
+   Approved demo: Parallax3D_UI_Apple_DJI_UgCS_demo.pdf + Ideaforge Q6 demo.
+   Loaded LAST (main.tsx) so it restyles every screen — including screens that
+   were not in the demo — without touching any component logic.
+   Look: pearl off-white canvas, frosted floating panels, pill tabs/buttons,
+   one blue accent, green = done, red = pending / stop.
+   ========================================================================== */
+
+@font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap; src: url("./assets/fonts/inter/Inter-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-style: normal; font-display: swap; src: url("./assets/fonts/inter/Inter-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-style: normal; font-display: swap; src: url("./assets/fonts/inter/Inter-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; font-style: normal; font-display: swap; src: url("./assets/fonts/inter/Inter-Bold.woff2") format("woff2"); }
+
+:root {
+  --pa-bg1: #eef1f5;
+  --pa-bg2: #d6dbe4;
+  --pa-glass: rgba(243, 246, 250, 0.82);
+  --pa-glass-strong: rgba(246, 248, 251, 0.94);
+  --pa-glass-border: rgba(252, 253, 255, 0.9);
+  --pa-ring: rgba(30, 45, 75, 0.1);
+  --pa-ring-strong: rgba(30, 45, 75, 0.16);
+  --pa-ink: #1a2029;
+  --pa-ink-2: #3c4555;
+  --pa-mut: #667085;
+  --pa-mut-2: #9aa3b5;
+  --pa-acc: #0a66e8;
+  --pa-acc-hover: #0852ba;
+  --pa-acc-soft: rgba(10, 102, 232, 0.12);
+  --pa-ok: #22a06b;
+  --pa-ok-soft: rgba(34, 160, 107, 0.14);
+  --pa-bad: #e5484d;
+  --pa-bad-soft: rgba(229, 72, 77, 0.12);
+  --pa-warn: #b7791f;
+  --pa-warn-soft: rgba(237, 176, 40, 0.2);
+  --pa-chip: rgba(30, 45, 75, 0.07);
+  --pa-track: rgba(30, 45, 75, 0.11);
+  --pa-shadow: 0 18px 50px rgba(30, 45, 80, 0.14);
+  --pa-shadow-sm: 0 6px 20px rgba(30, 45, 80, 0.1);
+  --pa-r-sm: 10px;
+  --pa-r-md: 14px;
+  --pa-r-lg: 18px;
+  --pa-r-xl: 22px;
+  --pa-font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* re-point the app's existing tokens */
+  --px-font: var(--pa-font);
+  --px-text: var(--pa-ink);
+  --px-text-secondary: var(--pa-ink-2);
+  --px-text-tertiary: var(--pa-mut);
+  --px-accent: var(--pa-acc);
+  --px-accent-pressed: var(--pa-acc-hover);
+  --px-accent-soft: var(--pa-acc-soft);
+  --px-separator: var(--pa-ring);
+  --px-separator-strong: var(--pa-ring-strong);
+  --px-radius-sm: var(--pa-r-sm);
+  --px-radius-md: var(--pa-r-md);
+  --px-radius-lg: var(--pa-r-lg);
+  --px-radius-xl: var(--pa-r-xl);
+  --p3-btn: var(--pa-acc);
+  --p3-btn-hover: var(--pa-acc-hover);
+  --text: var(--pa-ink);
+  --muted: var(--pa-mut);
+  --faint: var(--pa-mut-2);
+  --line: var(--pa-ring);
+  --line-strong: var(--pa-ring-strong);
+  --blue: var(--pa-acc);
+  --blue-hover: var(--pa-acc-hover);
+  --blue-soft: var(--pa-acc-soft);
+  --green: var(--pa-ok);
+  --green-soft: var(--pa-ok-soft);
+  --red: var(--pa-bad);
+  --red-soft: var(--pa-bad-soft);
+  --shadow: var(--pa-shadow);
+  --dt-kelly: var(--pa-ok);
+  --dt-kelly-hover: #1b8458;
+  --dt-kelly-soft: var(--pa-ok-soft);
+}
+
+/* GPS - PPK / Ideaforge Q6 / geotagging tokens */
+html body .gpx,
+html body .fw,
+html body .q6-back,
+html body .ggt-panel,
+html body .gps-sheet {
+  --gx-bg: transparent;
+  --gx-card: rgba(255, 255, 255, 0.62);
+  --gx-line: var(--pa-ring);
+  --gx-line-2: var(--pa-ring-strong);
+  --gx-ink: var(--pa-ink);
+  --gx-ink-2: var(--pa-ink-2);
+  --gx-muted: var(--pa-mut);
+  --gx-faint: var(--pa-mut-2);
+  --gx-accent: var(--pa-acc);
+  --gx-accent-2: var(--pa-acc-hover);
+  --gx-accent-soft: var(--pa-acc-soft);
+  --gx-fix: var(--pa-ok);
+  --gx-single: var(--pa-bad);
+  --gx-radius: var(--pa-r-md);
+  --gx-shadow: var(--pa-shadow-sm);
+  --gx-font: var(--pa-font);
+}
+
+/* ---------- canvas ---------------------------------------------------------- */
+html body {
+  background: var(--pa-bg2);
+  font-family: var(--pa-font);
+  font-feature-settings: "tnum" 1, "cv11" 1;
+  -webkit-font-smoothing: antialiased;
+}
+html body .dash-shell {
+  font-family: var(--pa-font);
+  color: var(--pa-ink);
+  background:
+    radial-gradient(1400px 900px at 50% 30%, var(--pa-bg1), var(--pa-bg2)) fixed;
+  grid-template-rows: 54px 58px minmax(0, 1fr) 50px;
+}
+html body .dash-shell * { font-family: inherit; }
+html body .dash-shell code,
+html body .dash-shell pre,
+html body .dash-shell .dash-log-body,
+html body .dash-shell [class*="mono"] { font-family: "Roboto Mono", Consolas, ui-monospace, monospace; }
+
+/* ---------- glass building blocks --------------------------------------------- */
+html body .dash-shell .dash-header,
+html body .dash-shell .p3-topnav,
+html body .dash-shell .dash-statusbar,
+html body .dash-shell .dash-right,
+html body .dash-shell .dash-card,
+html body .dash-shell .dash-log-console,
+html body .dash-shell .dash-hero-card,
+html body .dash-shell .p3-dash-stats,
+html body .dash-shell .dash-processing-map-card,
+html body .dash-shell .dash-pipeline-stepper,
+html body .dash-shell .dash-results-flow,
+html body .dash-shell .dash-output-card,
+html body .dash-shell .p3-traj-stats,
+html body .dash-shell .p3-traj-tools,
+html body .dash-shell .p3-mega,
+html body .dash-shell .dash-toast,
+html body .dash-shell .dash-dsm-viewer {
+  background: var(--pa-glass) !important;
+  backdrop-filter: blur(28px) saturate(1.6);
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  border: 1px solid var(--pa-glass-border) !important;
+  box-shadow: var(--pa-shadow), 0 0 0 1px var(--pa-ring) !important;
+  border-radius: var(--pa-r-xl) !important;
+}
+
+/* header: plain, transparent strip above the floating nav */
+html body .dash-shell .dash-header {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  backdrop-filter: none;
+  padding: 0 18px;
+}
+html body .dash-shell .dash-brand strong { font-weight: 700; letter-spacing: -0.3px; font-size: 17px; }
+html body .dash-shell .compute-select {
+  border-radius: 999px;
+  background: var(--pa-glass) !important;
+  border: 1px solid var(--pa-glass-border);
+  box-shadow: var(--pa-shadow-sm), 0 0 0 1px var(--pa-ring);
+  padding-left: 14px;
+}
+html body .dash-shell .compute-select select { border-radius: 999px; border: 0; background: var(--pa-chip); }
+
+/* floating nav bar with pill tabs */
+html body .dash-shell .p3-topnav {
+  margin: 4px 14px 8px;
+  border-radius: 999px !important;
+  padding: 4px 6px;
+  gap: 2px;
+  align-items: center;
+  min-height: 0;
+}
+html body .dash-shell .p3-topnav-item {
+  height: 38px !important;
+  border-radius: 999px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--pa-mut) !important;
+  font-weight: 600 !important;
+  font-size: 13.5px;
+  padding: 0 16px !important;
+  box-shadow: none !important;
+}
+html body .dash-shell .p3-topnav-item:hover { background: var(--pa-chip) !important; color: var(--pa-ink) !important; }
+html body .dash-shell .p3-topnav-item.active,
+html body .dash-shell .p3-topnav-dd.active > .p3-topnav-item,
+html body .dash-shell .p3-topnav-dd.open > .p3-topnav-item {
+  background: #fff !important;
+  color: var(--pa-acc) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14) !important;
+}
+html body .dash-shell .p3-topnav-item svg { color: inherit; }
+html body .dash-shell .p3-topnav-ppk { color: var(--pa-bad) !important; margin-left: 8px; }
+html body .dash-shell .p3-topnav-ppk.active { color: var(--pa-bad) !important; background: #fff !important; }
+html body .dash-shell .p3-topnav-system { align-self: center; }
+html body .dash-shell .dash-system-card {
+  border-radius: 999px !important;
+  background: var(--pa-chip) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 14px !important;
+  height: 36px;
+}
+html body .dash-shell .dash-system-toggle { border-radius: 999px !important; }
+
+/* mega menu (Results / Outputs) */
+html body .dash-shell .p3-mega {
+  background: var(--pa-glass-strong) !important;
+  overflow: hidden;
+  margin-top: 8px;
+}
+html body .dash-shell .p3-mega-overview { background: var(--pa-acc) !important; }
+html body .dash-shell .p3-mega-item { background: transparent !important; border-radius: var(--pa-r-md) !important; }
+html body .dash-shell .p3-mega-item:hover { background: var(--pa-acc-soft) !important; }
+
+/* main area: floating gaps */
+html body .dash-shell .dash-main {
+  gap: 14px !important;
+  padding: 0 14px 10px !important;
+}
+html body .dash-shell .dash-content { gap: 14px; background: transparent !important; }
+html body .dash-shell .dash-screen { gap: 14px; background: transparent !important; }
+html body .dash-shell .dash-right {
+  padding: 4px 0;
+  overflow: auto;
+}
+html body .dash-shell .dash-right > section {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+html body .dash-shell .dash-right > section + section { border-top: 1px solid var(--pa-ring) !important; }
+
+/* status bar */
+html body .dash-shell .dash-statusbar {
+  margin: 4px 14px 10px;
+  border-radius: 999px !important;
+  padding: 0 20px !important;
+  font-size: 12.5px;
+}
+
+/* hero / dashboard */
+html body .dash-shell .dash-hero-card { overflow: hidden; }
+html body .dash-shell .dash-hero-copy h1 { font-weight: 700; letter-spacing: -1.2px; }
+html body .dash-shell .p3-dash-stats { overflow: hidden; }
+html body .dash-shell .p3-dash-stats > div { background: transparent !important; border-color: var(--pa-ring) !important; }
+html body .dash-shell .dash-project-grid { background: transparent !important; border: 0 !important; gap: 14px; }
+html body .dash-shell .dash-project-card,
+html body .dash-shell .dash-project-slot-empty {
+  border-radius: var(--pa-r-lg) !important;
+  background: rgba(255, 255, 255, 0.62) !important;
+  box-shadow: 0 0 0 1px var(--pa-ring) !important;
+  border: 0 !important;
+  overflow: hidden;
+}
+html body .dash-shell .dash-project-slot-empty { background: rgba(255, 255, 255, 0.28) !important; box-shadow: inset 0 0 0 1.5px var(--pa-ring) !important; }
+
+/* ---------- buttons --------------------------------------------------------- */
+html body .dash-shell .dash-primary,
+html body .dash-shell .dash-primary.large,
+html body .dash-shell .dash-primary.wide,
+html body .fw .dash-primary {
+  border-radius: 999px !important;
+  background: var(--pa-acc) !important;
+  border-color: var(--pa-acc) !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  box-shadow: 0 6px 16px rgba(10, 102, 232, 0.28) !important;
+}
+html body .dash-shell .dash-primary:hover:not(:disabled),
+html body .fw .dash-primary:hover:not(:disabled) { background: var(--pa-acc-hover) !important; }
+html body .dash-shell .dash-primary:disabled,
+html body .fw .dash-primary:disabled {
+  background: rgba(10, 102, 232, 0.35) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html body .dash-shell .dash-secondary,
+html body .fw .dash-secondary,
+html body .dash-shell .dash-header-btn,
+html body .dash-shell .dash-model3d-layer-btn,
+html body .dash-shell .dash-model3d-export-btn {
+  border-radius: 999px !important;
+  background: #f8fafd !important;
+  border: 0 !important;
+  color: var(--pa-ink) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 0 0 1px var(--pa-ring), 0 1px 3px rgba(30, 45, 75, 0.08) !important;
+}
+html body .dash-shell .dash-secondary:hover:not(:disabled),
+html body .dash-shell .dash-model3d-layer-btn:hover { background: #fff !important; }
+html body .dash-shell .dash-model3d-layer-btn.active { background: var(--pa-acc-soft) !important; color: var(--pa-acc) !important; }
+html body .dash-shell .dash-model3d-layer-btn.p3-add-gcp,
+html body .dash-shell .dash-model3d-layer-btn.p3-add-gcp:hover,
+html body .dash-shell .dash-model3d-layer-btn.p3-add-gcp.active {
+  background: var(--pa-ok) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 16px rgba(34, 160, 107, 0.28) !important;
+}
+html body .dash-shell .dash-stop-processing {
+  border-radius: 999px !important;
+  background: var(--pa-bad-soft) !important;
+  color: var(--pa-bad) !important;
+  border: 0 !important;
+  box-shadow: inset 0 0 0 1.5px var(--pa-bad) !important;
+  font-weight: 600 !important;
+}
+/* every other button gets soft rounded corners (maps keep their own) */
+html body .dash-shell button:not(.leaflet-container *):not(.p3-topnav-item),
+html body .fw button:not(.leaflet-container *) { border-radius: var(--pa-r-sm); }
+
+/* segmented toggles: pill track + white/blue pill */
+html body .dash-shell .dash-quality-toggle,
+html body .dash-shell .dash-processing-view-toggle,
+html body .dash-shell .p3-traj-viewtoggle,
+html body .gpx .gpx-modes,
+html body .gpx .gps-seg,
+html body .gpx .dt-tabs,
+html body .dash-shell .gpm-seg,
+html body .fw .gpm-seg {
+  border-radius: 999px !important;
+  background: var(--pa-chip) !important;
+  border: 0 !important;
+  padding: 3px !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+html body .dash-shell .dash-quality-toggle button,
+html body .dash-shell .dash-processing-view-toggle button,
+html body .dash-shell .p3-traj-viewtoggle button,
+html body .gpx .gpx-modes button,
+html body .gpx .gps-seg button,
+html body .gpx .dt-tabs button,
+html body .gpm-seg button {
+  border-radius: 999px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--pa-mut) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+html body .dash-shell .dash-quality-toggle button.active,
+html body .dash-shell .dash-processing-view-toggle button.active {
+  background: var(--pa-acc) !important;
+  color: #fff !important;
+  box-shadow: 0 3px 10px rgba(10, 102, 232, 0.35) !important;
+}
+html body .dash-shell .p3-traj-viewtoggle button.active,
+html body .dash-shell .p3-traj-viewtoggle button.on,
+html body .gpx .gpx-modes button.on,
+html body .gpx .gps-seg button.on,
+html body .gpx .dt-tabs button.on,
+html body .gpm-seg button.on,
+html body .gpm-seg button.active {
+  background: #fff !important;
+  color: var(--pa-ink) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14) !important;
+}
+html body .gpx .gpx-modes button.on { color: var(--pa-acc) !important; }
+
+/* ---------- form controls ---------------------------------------------------- */
+html body .dash-shell input[type="text"],
+html body .dash-shell input[type="search"],
+html body .dash-shell input[type="number"],
+html body .dash-shell input:not([type]),
+html body .dash-shell select,
+html body .dash-shell textarea,
+html body .fw input[type="text"],
+html body .fw input[type="number"],
+html body .fw input:not([type]),
+html body .fw select,
+html body .fw textarea {
+  border-radius: var(--pa-r-sm) !important;
+  border-color: var(--pa-ring-strong) !important;
+  background-color: rgba(255, 255, 255, 0.8);
+}
+html body .dash-shell input:focus,
+html body .dash-shell select:focus,
+html body .fw input:focus,
+html body .fw select:focus {
+  outline: none;
+  border-color: var(--pa-acc) !important;
+  box-shadow: 0 0 0 3px var(--pa-acc-soft) !important;
+}
+html body .dash-shell input[type="checkbox"],
+html body .fw input[type="checkbox"] { accent-color: var(--pa-acc); }
+html body .dash-shell input[type="range"],
+html body .fw input[type="range"] { accent-color: var(--pa-acc); }
+html body .dash-shell .dash-log-search {
+  border-radius: 999px !important;
+  border: 0 !important;
+  background: rgba(255, 255, 255, 0.8) !important;
+  box-shadow: inset 0 0 0 1px var(--pa-ring) !important;
+}
+html body .dash-shell .dash-log-search input { border: 0 !important; background: transparent !important; box-shadow: none !important; }
+
+/* ---------- generic: anything not explicitly listed (screens added later) --- */
+html body .dash-shell [class*="-card"]:not(.dash-card):not(.dash-hero-card):not(.dash-system-card):not(.dash-processing-map-card):not(.dash-output-card),
+html body .dash-shell [class*="-panel"],
+html body .dash-shell [class*="-tile"],
+html body .dash-shell [class*="-box"]:not(svg *),
+html body .fw [class*="-card"],
+html body .fw [class*="-panel"] {
+  border-radius: var(--pa-r-md);
+}
+html body .dash-shell [class*="badge"],
+html body .dash-shell [class*="-chip"],
+html body .dash-shell [class*="-pill"],
+html body .dash-shell [class*="-tag"]:not(svg *),
+html body .dash-shell .ok,
+html body .dash-shell .warn,
+html body .dash-shell .bad { border-radius: 999px; }
+
+/* ---------- Processing Pipeline ---------------------------------------------- */
+html body .dash-shell .dash-pipeline-stepper { border-radius: 999px !important; padding: 4px 8px; overflow: hidden; }
+html body .dash-shell .dash-pipeline-stepper > * { background: transparent !important; border: 0 !important; border-radius: 999px !important; }
+html body .dash-shell .dash-pipeline-stepper [class*="active"],
+html body .dash-shell .dash-pipeline-stepper [class*="current"],
+html body .dash-shell .dash-pipeline-stepper [class*="running"] { background: var(--pa-acc-soft) !important; color: var(--pa-acc) !important; }
+html body .dash-shell .dash-processing-map-card { overflow: hidden; }
+html body .dash-shell .dash-processing-map-card .scene-wrap,
+html body .dash-shell .dash-processing-map-card .gpm-host { border-radius: calc(var(--pa-r-xl) - 2px); overflow: hidden; }
+html body .dash-shell .dash-map-footer,
+html body .dash-shell .gpm-tag,
+html body .dash-shell .p3-pipe-legend {
+  border-radius: 999px !important;
+  background: var(--pa-glass-strong) !important;
+  border: 0 !important;
+  box-shadow: var(--pa-shadow-sm), 0 0 0 1px var(--pa-ring) !important;
+  backdrop-filter: blur(18px);
+}
+html body .dash-shell .p3-pipe-bars [class*="track"],
+html body .dash-shell .p3-pipe-bars [class*="bar"]:not(.p3-pipe-bars) { border-radius: 999px !important; }
+html body .dash-shell .dash-output-select-all,
+html body .dash-shell .dash-output-select-row { border-radius: var(--pa-r-sm) !important; background: transparent !important; border-color: var(--pa-ring) !important; }
+html body .dash-shell .dash-output-select-all { background: var(--pa-acc-soft) !important; }
+html body .dash-shell .dash-output-select-foot { border-radius: var(--pa-r-md) !important; background: var(--pa-ok-soft) !important; }
+
+/* ---------- log console (stays floating over the main window) ---------------- */
+html body .dash-shell .dash-content.with-console .dash-log-console {
+  background: var(--pa-glass-strong) !important;
+  border-radius: var(--pa-r-xl) !important;
+  left: 0; right: 0; bottom: 0;
+  overflow: hidden;
+}
+html body .dash-shell .dash-log-body {
+  background: #0e1a2e !important;
+  border-radius: var(--pa-r-md) !important;
+  border: 0 !important;
+}
+html body .dash-shell .dash-log-status { border-radius: 999px !important; }
+
+/* ---------- Results / viewers -------------------------------------------- */
+html body .dash-shell .dash-output-card { border-radius: 24px !important; overflow: hidden; }
+html body .dash-shell .dash-output-card img,
+html body .dash-shell .dash-output-card canvas,
+html body .dash-shell .dash-output-card [class*="thumb"],
+html body .dash-shell .dash-output-card [class*="preview"] { border-radius: var(--pa-r-md); }
+html body .dash-shell .dash-results-flow { border-radius: var(--pa-r-xl) !important; }
+html body .dash-shell .dash-results-flow-thumb { border-radius: var(--pa-r-sm) !important; overflow: hidden; }
+html body .dash-shell .dash-model3d-canvas,
+html body .dash-shell .scene-wrap { border-radius: calc(var(--pa-r-xl) - 2px); overflow: hidden; }
+html body .dash-shell .dash-screen > .dash-card { overflow: hidden; }
+html body .dash-shell .scene-pointsize-ctrl,
+html body .dash-shell .dash-model3d-coords,
+html body .dash-shell .p3-coordbar {
+  border-radius: 999px !important;
+  background: var(--pa-glass-strong) !important;
+  color: var(--pa-ink) !important;
+  border: 0 !important;
+  box-shadow: var(--pa-shadow-sm), 0 0 0 1px var(--pa-ring) !important;
+  backdrop-filter: blur(18px);
+}
+html body .dash-shell .dash-model3d-coords,
+html body .dash-shell .p3-coordbar { margin: 8px; width: auto !important; }
+html body .dash-shell .scene-pointsize-ctrl * { color: var(--pa-ink) !important; }
+html body .dash-shell .dash-model3d-props-table { border-radius: var(--pa-r-md) !important; overflow: hidden; border-color: var(--pa-ring) !important; }
+html body .dash-shell .dash-model3d-props-head { background: var(--pa-acc-soft) !important; }
+html body .dash-shell .dash-model3d-props-group { background: var(--pa-chip) !important; }
+html body .dash-shell .dash-dsm-viewer { overflow: hidden; }
+html body .dash-shell .dash-dsm-ortho { border-radius: 0 !important; }
+
+/* report viewer */
+html body .p3-report-backdrop { background: rgba(26, 32, 41, 0.34) !important; backdrop-filter: blur(6px); }
+html body .p3-report-popup { border-radius: var(--pa-r-xl) !important; overflow: hidden; box-shadow: var(--pa-shadow) !important; }
+html body .p3-report-body { background: #e3e8ef !important; }
+
+/* trajectory */
+html body .dash-shell .p3-traj-tile {
+  border-radius: var(--pa-r-lg) !important;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.7) !important;
+  border-color: transparent !important;
+  box-shadow: 0 0 0 1px var(--pa-ring) !important;
+}
+html body .dash-shell .p3-traj-tile.selected,
+html body .dash-shell .p3-traj-tile.active { box-shadow: 0 0 0 2px var(--pa-acc) !important; }
+html body .dash-shell .p3-traj-thumb { border-radius: var(--pa-r-sm) !important; margin: 4px; width: calc(100% - 8px) !important; }
+html body .dash-shell .p3-traj-map-body,
+html body .dash-shell .dash-image-coords { border-radius: var(--pa-r-lg) !important; overflow: hidden; border-color: var(--pa-ring) !important; }
+html body .dash-shell .dash-image-coords { background: rgba(255, 255, 255, 0.55) !important; }
+html body .dash-shell .dash-image-preview-photo { border-radius: var(--pa-r-lg) !important; }
+
+/* ---------- GPS - PPK section ----------------------------------------------- */
+html body .gpx {
+  background: transparent !important;
+  border: 0 !important;
+  font-family: var(--pa-font);
+}
+html body .gpx .gpx-top {
+  background: var(--pa-glass) !important;
+  backdrop-filter: blur(28px) saturate(1.6);
+  border-radius: var(--pa-r-xl);
+  margin: 0 0 10px;
+  box-shadow: var(--pa-shadow-sm), 0 0 0 1px var(--pa-ring);
+  border: 0 !important;
+}
+html body .gpx .gps-card,
+html body .gpx .ggt-panel,
+html body .gpx aside,
+html body .gpx .gps-dock {
+  background: var(--pa-glass) !important;
+  backdrop-filter: blur(28px) saturate(1.6);
+  border-radius: var(--pa-r-xl) !important;
+  box-shadow: var(--pa-shadow-sm), 0 0 0 1px var(--pa-ring) !important;
+  border: 0 !important;
+}
+html body .gpx .gps-dock { border-radius: 0 0 var(--pa-r-xl) var(--pa-r-xl) !important; box-shadow: none !important; }
+html body .gpx .gps-drop,
+html body .gpx .q6-open,
+html body .gpx .gps-folder {
+  border-radius: var(--pa-r-md) !important;
+  border-style: dashed !important;
+  border-color: var(--pa-mut-2) !important;
+  background: rgba(255, 255, 255, 0.45) !important;
+}
+html body .gpx .q6-open { border-style: dashed !important; }
+html body .gpx .gps-field-box,
+html body .gpx .dt-select { border-radius: var(--pa-r-sm) !important; background: rgba(255, 255, 255, 0.8) !important; border-color: var(--pa-ring-strong) !important; }
+html body .gpx .gps-btn { border-radius: 999px !important; }
+html body .gpx .ggt-canvas,
+html body .gpx .gpm-host { border-radius: var(--pa-r-xl); overflow: hidden; background: #e7ebf1 !important; }
+html body .gpx .ggt-status {
+  border-radius: 999px !important;
+  margin: 8px;
+  width: auto !important;
+  background: var(--pa-glass-strong) !important;
+  border: 0 !important;
+  box-shadow: var(--pa-shadow-sm), 0 0 0 1px var(--pa-ring) !important;
+}
+
+/* map overlays (all maps) */
+html body .gpm-empty,
+html body .gpm-offline,
+html body .gpm-tag,
+html body [class*="gpm-stat"],
+html body [class*="gpm-legend"],
+html body [class*="gpm-fix"] {
+  border-radius: var(--pa-r-lg) !important;
+  background: var(--pa-glass-strong) !important;
+  backdrop-filter: blur(18px);
+  box-shadow: var(--pa-shadow-sm), 0 0 0 1px var(--pa-ring) !important;
+  border: 0 !important;
+}
+html body .gpm-empty,
+html body .gpm-offline,
+html body .gpm-tag { border-radius: 999px !important; }
+html body .gpm-host .leaflet-control-zoom,
+html body .gpm-host .leaflet-bar {
+  border-radius: var(--pa-r-lg) !important;
+  overflow: hidden;
+  border: 0 !important;
+  box-shadow: var(--pa-shadow-sm), 0 0 0 1px var(--pa-ring) !important;
+}
+html body .gpm-host .leaflet-control-scale-line {
+  border-radius: 8px;
+  background: var(--pa-glass-strong);
+  border-color: var(--pa-ink);
+}
+html body .gpm-host [class*="gpm-btn"],
+html body .gpm-host [class*="gpm-tool"] { border-radius: var(--pa-r-md) !important; }
+
+/* ---------- floating windows (New Project wizard, Ideaforge Q6, dialogs) ---- */
+html body .fw {
+  border-radius: var(--pa-r-xl) !important;
+  background: var(--pa-glass-strong) !important;
+  backdrop-filter: blur(30px) saturate(1.6);
+  border: 1px solid var(--pa-glass-border) !important;
+  box-shadow: 0 30px 80px rgba(20, 30, 60, 0.28), 0 0 0 1px var(--pa-ring) !important;
+  overflow: hidden;
+  font-family: var(--pa-font);
+}
+html body .fw .wiz,
+html body .fw .wiz-footer { background: transparent !important; }
+html body .fw .wiz-footer { border-top-color: var(--pa-ring) !important; }
+html body .fw .wiz-check { border-radius: var(--pa-r-md) !important; }
+
+/* Ideaforge Q6 V2 window */
+html body .fw .q6-back {
+  background: radial-gradient(1200px 800px at 50% 30%, var(--pa-bg1), var(--pa-bg2)) !important;
+}
+html body .fw .q6-top,
+html body .fw .q6-foot {
+  background: var(--pa-glass) !important;
+  backdrop-filter: blur(28px) saturate(1.6);
+  border: 0 !important;
+  margin: 10px;
+  border-radius: 999px;
+  box-shadow: var(--pa-shadow-sm), 0 0 0 1px var(--pa-ring) !important;
+}
+html body .fw .q6-top li,
+html body .fw .q6-top [class*="step"] { border-radius: 999px !important; }
+html body .fw .q6-top li.on {
+  background: #fff !important;
+  color: var(--pa-acc) !important;
+  border-color: transparent !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14) !important;
+}
+html body .fw .q6-card {
+  background: rgba(255, 255, 255, 0.62) !important;
+  border: 0 !important;
+  border-radius: var(--pa-r-lg) !important;
+  box-shadow: 0 0 0 1px var(--pa-ring) !important;
+}
+html body .fw [class*="q6-left"],
+html body .fw [class*="q6-side"],
+html body .fw [class*="q6-panel"],
+html body .fw aside {
+  background: var(--pa-glass) !important;
+  backdrop-filter: blur(28px) saturate(1.6);
+  border-radius: var(--pa-r-xl) !important;
+  box-shadow: var(--pa-shadow-sm), 0 0 0 1px var(--pa-ring) !important;
+  border: 0 !important;
+}
+html body .fw .q6-path,
+html body .fw .q6-input,
+html body .fw .q6-mode {
+  border-radius: var(--pa-r-sm) !important;
+  border-color: var(--pa-ring-strong) !important;
+  background: rgba(255, 255, 255, 0.8) !important;
+}
+html body .fw .q6-btn {
+  border-radius: 999px !important;
+  background: #f8fafd !important;
+  border: 0 !important;
+  box-shadow: 0 0 0 1px var(--pa-ring), 0 1px 3px rgba(30, 45, 75, 0.08) !important;
+  color: var(--pa-acc) !important;
+  font-weight: 600 !important;
+}
+html body .fw [class*="q6-primary"],
+html body .fw .q6-btn.primary,
+html body .fw .q6-btn.pri,
+html body .fw .q6-btn.blue {
+  background: var(--pa-acc) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 16px rgba(10, 102, 232, 0.28) !important;
+}
+html body .fw .gpm-host { border-radius: var(--pa-r-xl); overflow: hidden; }
+
+/* scrollbars: thin, rounded */
+html body ::-webkit-scrollbar { width: 10px; height: 10px; }
+html body ::-webkit-scrollbar-thumb { background: rgba(30, 45, 75, 0.18); border-radius: 999px; border: 3px solid transparent; background-clip: content-box; }
+html body ::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Review fixes (CSS-safe) ---------------------------------------- */
+/* 1. GPS-PPK = tool on the right, neutral (not a step tab) */
+html body .dash-shell .p3-topnav-spacer { order: 5; }
+html body .dash-shell .p3-topnav-ppk {
+  order: 6;
+  color: var(--pa-ink) !important;
+  background: var(--pa-chip) !important;
+  margin-left: 0;
+}
+html body .dash-shell .p3-topnav-ppk.active { background: #fff !important; color: var(--pa-ink) !important; box-shadow: 0 1px 4px rgba(0,0,0,.14), 0 0 0 1.5px var(--pa-ink) !important; }
+html body .dash-shell .p3-topnav-ppk [class*="tag"], html body .dash-shell .p3-topnav-ppk span:last-child:not(:first-child) { border-color: var(--pa-ring-strong) !important; color: var(--pa-mut) !important; }
+html body .dash-shell .p3-topnav-system { order: 7; }
+/* 6. "Ready" only in the status bar: hide the duplicate note in the nav */
+html body .dash-shell .p3-topnav-system .dash-system-note.compact { display: none; }
+/* 15. caption legibility */
+html body .dash-shell { --fs-2xs: 12px; --fs-xs: 12.5px; }
+html body .dash-shell .dash-statusbar,
+html body .dash-shell [class*="-sub"],
+html body .dash-shell [class*="caption"],
+html body .dash-shell small { color: #525b6a; }
+/* 10. red only for stop / errors / pending */
+html body .dash-shell .dash-image-coords { background: rgba(255,255,255,.55) !important; }
+/* 9. viewer overlays read as one family */
+html body .dash-shell .scene-pointsize-ctrl { background: var(--pa-glass-strong) !important; }
+/* 5. output tiles: unselected rows clearly off */
+html body .dash-shell .dash-output-select-row:has(input:not(:checked)) { opacity: .55; }
+html body .dash-shell .dash-output-select-row:has(input:checked) { background: var(--pa-acc-soft) !important; box-shadow: inset 0 0 0 1px rgba(10,102,232,.35); }
+/* 16. Stop button prominence */
+html body .dash-shell .dash-stop-processing { height: 44px; }
+/* Floating windows (Ideaforge Q6, wizard) live inside panels: a backdrop-filter
+   on an ancestor would trap their fixed position. Keep panels solid instead. */
+html body .gpx .ggt-panel,
+html body .gpx aside,
+html body .gpx .gps-card,
+html body .gpx .gps-dock,
+html body .gpx .gpx-top,
+html body .dash-shell .dash-right,
+html body .dash-shell .dash-card,
+html body .dash-shell .dash-content,
+html body .dash-shell .dash-screen,
+html body .dash-shell .p3-topnav,
+html body .dash-shell .dash-header {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html body .gpx .ggt-panel,
+html body .gpx aside,
+html body .gpx .gps-card,
+html body .gpx .gpx-top { background: rgba(244,247,250,.96) !important; }
+html body .dash-shell .p3-topnav-ppk svg { color: var(--pa-ink) !important; stroke: currentColor; }
+
+/* ---------- Dashboard v4: slim hero, icon projects, detail card ----------- */
+html body .dash-shell .dash-screen-dashboard { display: flex; flex-direction: column; gap: 14px; }
+html body .dash-shell .p3-hero-slim { min-height: 0 !important; height: 96px !important; flex: none; display: flex; align-items: center; position: relative; }
+html body .dash-shell .p3-hero-slim .dash-hero-copy { position: relative; z-index: 2; display: flex; align-items: center; gap: 24px; padding: 0 32px !important; height: 100%; width: auto !important; }
+html body .dash-shell .p3-hero-slim .dash-hero-copy h1 { margin: 0 !important; font-size: 24px !important; white-space: nowrap; }
+html body .dash-shell .p3-hero-slim .dash-hero-actions { margin: 0 !important; }
+html body .dash-shell .p3-hero-slim .dash-hero-art { position: absolute !important; inset: 0 0 0 auto !important; width: 45% !important; height: 100% !important; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%); mask-image: linear-gradient(90deg, transparent, #000 40%); }
+html body .dash-shell .p3-hero-slim .dash-hero-art img { width: 100% !important; height: 100% !important; object-fit: cover; left: auto !important; }
+
+html body .dash-shell .p3-recent-icons { flex: none; padding: 20px 24px 18px !important; }
+html body .dash-shell .p3-recent-icons h2 { display: flex; align-items: center; gap: 10px; }
+html body .dash-shell .p3-count { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--pa-chip); color: var(--pa-mut); }
+html body .dash-shell .p3-icon-grid { display: flex; gap: 10px; overflow-x: auto; padding: 14px 2px 4px; }
+html body .dash-shell .p3-icon-tile {
+  flex: none; width: 146px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 12px 8px; border: 0 !important; border-radius: 18px !important; background: transparent !important;
+  box-shadow: none !important; cursor: pointer; color: var(--pa-ink); font: inherit;
+}
+html body .dash-shell .p3-icon-tile:hover { background: rgba(255,255,255,.6) !important; }
+html body .dash-shell .p3-icon-tile.selected { background: var(--pa-acc-soft) !important; box-shadow: inset 0 0 0 1.5px var(--pa-acc) !important; }
+html body .dash-shell .p3-icon-thumb {
+  width: 92px; height: 92px; border-radius: 22px; overflow: hidden; margin-bottom: 6px;
+  display: grid; place-items: center; background: #e3eaf4; color: var(--pa-acc);
+  box-shadow: 0 6px 16px rgba(25,40,75,.16);
+}
+html body .dash-shell .p3-icon-thumb img { width: 100%; height: 100%; object-fit: cover; }
+html body .dash-shell .p3-icon-thumb svg { width: 28px; height: 28px; }
+html body .dash-shell .p3-icon-new .p3-icon-thumb { background: transparent; border: 2px dashed var(--pa-mut-2); box-shadow: none; color: var(--pa-mut); }
+html body .dash-shell .p3-icon-tile b { font-size: 13.5px; font-weight: 620; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body .dash-shell .p3-icon-tile small { font-size: 12px; color: var(--pa-mut); white-space: nowrap; }
+
+html body .dash-shell .p3-project-detail { flex: 1 1 auto; min-height: 260px; display: flex; padding: 0 !important; overflow: hidden; }
+html body .dash-shell .p3-detail-img { width: 46%; min-width: 320px; background: #e3eaf4; display: grid; place-items: center; color: var(--pa-mut); }
+html body .dash-shell .p3-detail-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+html body .dash-shell .p3-detail-body { flex: 1; padding: 28px 32px; min-width: 0; }
+html body .dash-shell .p3-detail-head { display: flex; align-items: center; gap: 12px; }
+html body .dash-shell .p3-detail-head h2 { margin: 0; font-size: 24px; font-weight: 650; letter-spacing: -.6px; }
+html body .dash-shell .p3-detail-tag { font-size: 12px; font-weight: 620; padding: 3px 10px; border-radius: 999px; background: var(--pa-chip); color: var(--pa-mut); }
+html body .dash-shell .p3-detail-tag.ok { background: var(--pa-ok-soft); color: var(--pa-ok); }
+html body .dash-shell .p3-detail-actions { margin-left: auto; display: flex; gap: 8px; }
+html body .dash-shell .p3-detail-actions button { height: 40px; padding: 0 18px; display: inline-flex; align-items: center; gap: 6px; }
+html body .dash-shell .p3-detail-path { margin: 6px 0 22px; font-size: 12.5px; color: var(--pa-mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body .dash-shell .p3-detail-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+html body .dash-shell .p3-detail-stats > div { padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.66); box-shadow: 0 0 0 1px var(--pa-ring); min-width: 0; }
+html body .dash-shell .p3-detail-stats b { display: block; font-size: 20px; font-weight: 620; letter-spacing: -.4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body .dash-shell .p3-detail-stats small { font-size: 12px; color: var(--pa-mut); }
+html body .dash-shell .p3-detail-outs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+html body .dash-shell .p3-detail-outs span { height: 32px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; background: var(--pa-chip); font-size: 13px; font-weight: 550; }
+html body .dash-shell .p3-detail-outs span.muted { color: var(--pa-mut); }
+
+/* ---------- Pipeline v3: inline quality, tiles, ring --------------------- */
+html body .dash-shell .dash-screen-processing_pipeline > h1,
+html body .dash-shell .dash-processing-head h1 { font-size: 24px !important; letter-spacing: -.6px; }
+html body .dash-shell .p3-pipe-side { display: flex; flex-direction: column; gap: 14px; padding: 22px !important; height: 100%; box-sizing: border-box; }
+html body .dash-shell .p3-side-head { display: flex; align-items: center; }
+html body .dash-shell .p3-side-head h2 { margin: 0 !important; font-size: 15px !important; font-weight: 620 !important; }
+html body .dash-shell .p3-side-head > span:last-child { margin-left: auto; }
+html body .dash-shell .p3-side-info { color: var(--pa-mut); display: inline-flex; }
+html body .dash-shell .p3-side-tag { font-size: 12px; font-weight: 620; padding: 3px 10px; border-radius: 999px; background: var(--pa-acc-soft); color: var(--pa-acc); }
+html body .dash-shell .p3-side-tag.ok, html body .dash-shell .p3-side-tag.finished { background: var(--pa-ok-soft); color: var(--pa-ok); }
+html body .dash-shell .p3-side-tag.failed { background: var(--pa-bad-soft); color: var(--pa-bad); }
+html body .dash-shell .p3-seg-wide { display: flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--pa-chip); }
+html body .dash-shell .p3-seg-wide button { flex: 1; height: 34px; border: 0 !important; border-radius: 999px !important; background: transparent !important; color: var(--pa-mut) !important; font-weight: 600 !important; box-shadow: none !important; cursor: pointer; }
+html body .dash-shell .p3-seg-wide button.active { background: var(--pa-acc) !important; color: #fff !important; box-shadow: 0 3px 10px rgba(10,102,232,.32) !important; }
+html body .dash-shell .p3-quality-card { padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.66); box-shadow: 0 0 0 1px var(--pa-ring); }
+html body .dash-shell .p3-quality-title { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+html body .dash-shell .p3-quality-title b { font-weight: 620; }
+html body .dash-shell .p3-quality-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+html body .dash-shell .p3-quality-grid small { display: block; font-size: 12px; color: var(--pa-mut); }
+html body .dash-shell .p3-quality-grid b { font-weight: 600; font-size: 13.5px; }
+html body .dash-shell .p3-quality-est { display: flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 12.5px; color: var(--pa-mut); }
+html body .dash-shell .p3-quality-est svg { width: 14px; height: 14px; }
+html body .dash-shell .p3-already p { font-size: 12.5px; color: var(--pa-mut); margin: 0 0 8px; }
+html body .dash-shell .p3-start-btn { margin-top: auto !important; height: 52px !important; font-size: 15px !important; }
+/* outputs as tiles */
+html body .dash-shell .p3-pipe-side .dash-output-select { background: transparent !important; border: 0 !important; padding: 0 !important; }
+html body .dash-shell .p3-pipe-side .dash-output-select-head svg,
+html body .dash-shell .p3-pipe-side .dash-output-select-sub,
+html body .dash-shell .p3-pipe-side .dash-output-select-foot { display: none !important; }
+html body .dash-shell .p3-pipe-side .dash-output-select-head h3 { font-size: 15px !important; font-weight: 620 !important; margin: 0 0 10px !important; }
+html body .dash-shell .p3-pipe-side .dash-output-select-all { background: transparent !important; border: 0 !important; height: 28px; padding: 0 !important; font-size: 12.5px; color: var(--pa-acc); }
+html body .dash-shell .p3-pipe-side .dash-output-select-list { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; }
+html body .dash-shell .p3-pipe-side .dash-output-select-row {
+  position: relative; height: 48px !important; padding: 0 12px !important; border-radius: 14px !important; border: 0 !important;
+  display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; cursor: pointer;
+  background: rgba(255,255,255,.4) !important; box-shadow: inset 0 0 0 1px var(--pa-ring) !important; color: var(--pa-mut-2); opacity: 1 !important;
+}
+html body .dash-shell .p3-pipe-side .dash-output-select-row.on { background: var(--pa-acc-soft) !important; box-shadow: inset 0 0 0 1.5px var(--pa-acc) !important; color: var(--pa-acc); }
+html body .dash-shell .p3-pipe-side .dash-output-select-row input { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); margin: 0; width: 16px; height: 16px; accent-color: var(--pa-acc); }
+html body .dash-shell .p3-pipe-side .dash-output-select-row span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 20px; }
+/* ring + time */
+html body .dash-shell .p3-ring { display: flex; align-items: center; gap: 18px; }
+html body .dash-shell .p3-ring b { display: block; font-weight: 620; font-size: 15px; }
+html body .dash-shell .p3-ring small { font-size: 12.5px; color: var(--pa-mut); }
+html body .dash-shell .p3-time3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); padding: 12px 0; border-radius: 16px; background: rgba(255,255,255,.66); box-shadow: 0 0 0 1px var(--pa-ring); }
+html body .dash-shell .p3-time3 > div { padding: 0 14px; min-width: 0; }
+html body .dash-shell .p3-time3 small { display: block; font-size: 12px; color: var(--pa-mut); }
+html body .dash-shell .p3-time3 b { font-weight: 620; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+html body .dash-shell .p3-pipe-side .dash-progress-card { background: transparent !important; border: 0 !important; padding: 0 !important; }
+html body .dash-shell .p3-pipe-side .dash-progress-head span { border-radius: 999px; }
+html body .dash-shell .p3-pipe-side .dash-output-select,
+html body .dash-shell .p3-pipe-side .dash-output-select-list { width: 100% !important; min-width: 0; box-sizing: border-box; }
+html body .dash-shell .p3-pipe-side .dash-output-select-list { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+html body .dash-shell .p3-pipe-side .dash-output-select-row { width: auto !important; min-width: 0; margin: 0 !important; }
+html body .dash-shell .p3-pipe-side .dash-output-select-row svg { flex: none; }
+html body .dash-shell .p3-pipe-side .dash-output-select-list { grid-template-columns: minmax(0, 1fr) !important; gap: 6px; }
+html body .dash-shell .p3-pipe-side .dash-output-select-row { height: 40px !important; }
+
+/* ---------- Results: orthomosaic first and larger; neutral empty viewers -- */
+html body .dash-shell .dash-results-grid .p3-card-orthophoto,
+html body .dash-shell .dash-results-grid .p3-card-ortho { order: -1; grid-column: span 2; }
+html body .dash-shell .scene-wrap:has(.scene-empty) { background: #E9EDF2 !important; }
+html body .dash-shell .scene-wrap .scene-empty { background: radial-gradient(900px 600px at 50% 40%, #F2F5F8, #E1E6ED) !important; color: var(--pa-mut) !important; }
+
+/* ---------- Trajectory: map first, photo strip ----------------------------- */
+html body .dash-shell .p3-traj { border-radius: var(--pa-r-xl); background: var(--pa-glass) !important; box-shadow: var(--pa-shadow), 0 0 0 1px var(--pa-ring); padding: 20px 24px 12px !important; box-sizing: border-box; }
+html body .dash-shell .p3-traj h1 { font-size: 24px !important; letter-spacing: -.6px; margin: 0; }
+html body .dash-shell .p3-traj-stats { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+html body .dash-shell .p3-traj-stats > div { background: transparent !important; border: 0 !important; }
+html body .dash-shell .p3-traj-tools { background: transparent !important; border: 0 !important; box-shadow: none !important; gap: 8px; flex-wrap: wrap; }
+html body .dash-shell .p3-traj-tools > button,
+html body .dash-shell .p3-traj-filter > button { border-radius: 999px !important; height: 36px; padding: 0 16px !important; background: #F9FAFC !important; border: 0 !important; box-shadow: 0 0 0 1px var(--pa-ring) !important; font-weight: 600; color: var(--pa-ink); }
+html body .dash-shell .p3-traj-folders > div { border-radius: 999px !important; background: var(--pa-chip) !important; border: 0 !important; padding: 0 14px !important; height: 36px; display: flex; align-items: center; gap: 8px; }
+html body .dash-shell .p3-traj-folders > div > span { max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body .dash-shell .p3-traj-folders button { border: 0 !important; background: transparent !important; color: var(--pa-acc) !important; font-weight: 620; padding: 0 !important; box-shadow: none !important; }
+
+html body .dash-shell .p3-mapfirst { display: flex !important; flex-direction: column; }
+html body .dash-shell .p3-mapfirst .p3-traj-top { display: flex !important; flex-direction: column; gap: 12px; flex: 1 1 auto; min-height: 0; }
+html body .dash-shell .p3-mapfirst .p3-traj-left { width: 100% !important; display: flex; flex-direction: column; gap: 10px; }
+html body .dash-shell .p3-mapfirst .p3-traj-left > h1 { display: inline-block; }
+html body .dash-shell .p3-mapfirst .p3-traj-stats { display: flex !important; gap: 24px; }
+html body .dash-shell .p3-mapfirst .p3-traj-stats > div { display: flex !important; align-items: center; gap: 8px; padding: 0 !important; }
+html body .dash-shell .p3-mapfirst .p3-traj-ico { width: auto !important; height: auto !important; background: transparent !important; color: var(--pa-mut); }
+html body .dash-shell .p3-mapfirst .p3-traj-folders { display: flex; gap: 8px; }
+html body .dash-shell .p3-mapfirst .p3-traj-map { flex: 1 1 auto; min-height: 320px !important; width: 100% !important; border-radius: 20px !important; overflow: hidden; border: 0 !important; box-shadow: 0 0 0 1px var(--pa-ring); position: relative; }
+html body .dash-shell .p3-mapfirst .p3-traj-map-head { position: absolute; left: 14px; top: 14px; z-index: 500; height: 34px; padding: 0 14px; border-radius: 999px; background: var(--pa-glass-strong); box-shadow: var(--pa-shadow-sm); display: flex; align-items: center; gap: 8px; border: 0 !important; }
+html body .dash-shell .p3-mapfirst .p3-traj-map-body { height: 100% !important; border: 0 !important; }
+html body .dash-shell .p3-mapfirst .p3-traj-grid {
+  display: flex !important; flex: none; gap: 12px; overflow-x: auto; overflow-y: hidden;
+  height: 150px; padding: 12px 2px 4px !important; position: relative;
+}
+html body .dash-shell .p3-mapfirst .p3-traj-tile { flex: none; width: 160px !important; border-radius: 16px !important; }
+html body .dash-shell .p3-mapfirst .p3-traj-thumb { height: 104px !important; }
+html body .dash-shell .p3-strip-all { order: 99; flex: none; align-self: center; height: 40px; padding: 0 18px; border-radius: 999px !important; border: 0 !important; background: #F9FAFC !important; box-shadow: 0 0 0 1px var(--pa-ring) !important; font-weight: 620; cursor: pointer; position: sticky; right: 0; }
+html body .dash-shell .p3-mf-toggle button { min-width: 56px; }
+html body .dash-shell .p3-mapfirst { overflow: hidden; }
+html body .dash-shell .p3-mapfirst .p3-traj-top { flex: 1 1 0 !important; min-height: 0 !important; overflow: hidden; }
+html body .dash-shell .p3-mapfirst .p3-traj-map { flex: 1 1 0 !important; min-height: 200px !important; max-height: none !important; height: auto !important; }
+html body .dash-shell .p3-mapfirst .p3-traj-grid { flex: none !important; height: 140px !important; }
+html body .dash-shell .p3-mapfirst .p3-traj-thumb { height: 92px !important; }
+html body .dash-shell .p3-traj-folders { display: flex !important; flex-wrap: wrap; gap: 8px; grid-template-columns: none !important; background: transparent !important; border: 0 !important; padding: 0 !important; }
+html body .dash-shell .p3-traj-folders > div { flex: 0 1 auto; flex-direction: row !important; text-align: left !important; }
+html body .dash-shell .p3-traj-folders > div > small { font-size: 12px; color: var(--pa-mut); text-transform: none !important; letter-spacing: 0 !important; white-space: nowrap; }
+html body .dash-shell .p3-traj-folders > div > span { font-weight: 600; font-size: 13px; }
+html body .dash-shell .p3-traj:not(.p3-mapfirst) .p3-traj-thumb { aspect-ratio: 3 / 2; height: auto !important; min-height: 90px; }
+html body .dash-shell .p3-traj:not(.p3-mapfirst) .p3-traj-thumb img { width: 100%; height: 100%; object-fit: cover; }
+html body .dash-shell .p3-traj-grid { align-content: start; }
+html body .dash-shell .p3-traj-tile { overflow: visible !important; }
+html body .dash-shell .p3-traj-tile > * { flex-shrink: 0; }
+html body .dash-shell .p3-traj-thumb { border-radius: 12px; overflow: hidden; }
+
+/* ---------- Viewers: full-bleed canvas, floating head, one bottom bar ----- */
+html body .dash-shell .dash-model3d-card { position: relative !important; padding: 0 !important; overflow: hidden; display: block !important; }
+html body .dash-shell .dash-model3d-card > .dash-model3d-canvas { position: absolute !important; inset: 0 !important; height: auto !important; width: auto !important; border-radius: inherit; }
+html body .dash-shell .dash-model3d-card > .dash-model3d-canvas .scene-wrap { border-radius: inherit; }
+html body .dash-shell .dash-model3d-layers {
+  position: absolute !important; left: 14px; right: 14px; top: 14px; z-index: 30; height: 52px !important;
+  background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; pointer-events: none;
+  display: flex; align-items: center; gap: 8px;
+}
+html body .dash-shell .dash-model3d-layers > * { pointer-events: auto; }
+html body .dash-shell .dash-model3d-layers .dash-model3d-layer-btn,
+html body .dash-shell .dash-model3d-layers .dash-model3d-export-btn {
+  height: 40px !important; padding: 0 18px !important; background: var(--pa-glass-strong) !important;
+  box-shadow: var(--pa-shadow-sm), 0 0 0 1px var(--pa-ring) !important; backdrop-filter: blur(18px);
+}
+html body .dash-shell .dash-model3d-layers .dash-model3d-layer-btn.active { background: #fff !important; color: var(--pa-acc) !important; }
+html body .dash-shell .dash-model3d-card > .dash-model3d-coords,
+html body .dash-shell .dash-model3d-card > .p3-coordbar,
+html body .dash-shell .dash-dsm-viewer > .p3-coordbar {
+  position: absolute !important; left: 14px !important; right: 14px !important; bottom: 14px !important; top: auto !important;
+  width: auto !important; height: 52px !important; margin: 0 !important; z-index: 30; border-radius: 26px !important;
+  padding: 0 20px 0 170px !important; display: flex; align-items: center;
+}
+html body .dash-shell .dash-model3d-card > .p3-coordbar,
+html body .dash-shell .dash-dsm-viewer > .p3-coordbar { padding-left: 20px !important; }
+html body .dash-shell .dash-model3d-card .scene-pointsize-ctrl {
+  top: auto !important; bottom: 24px !important; left: 28px !important; z-index: 40 !important;
+  background: transparent !important; box-shadow: none !important; border: 0 !important; height: 32px;
+}
+html body .dash-shell .dash-model3d-card .scene-chrome-corner { bottom: 80px !important; right: 18px !important; }
+html body .dash-shell .dash-model3d-card .scene-hint { bottom: 80px !important; }
+html body .dash-shell .dash-model3d-card .scene-reset { top: 80px !important; right: 18px !important; border-radius: 999px !important; background: var(--pa-glass-strong) !important; color: var(--pa-ink) !important; border: 0 !important; box-shadow: var(--pa-shadow-sm), 0 0 0 1px var(--pa-ring) !important; height: 36px; padding: 0 14px; }
+/* DSM / DEM */
+html body .dash-shell .dash-dsm-viewer { position: relative; padding: 0 !important; }
+html body .dash-shell .dash-dsm-stage { position: absolute !important; inset: 0 !important; height: auto !important; }
+html body .dash-shell .dash-dsm-mapbar { position: absolute !important; z-index: 30; left: 14px !important; top: 14px !important; right: auto !important; border-radius: 999px !important; background: var(--pa-glass-strong) !important; box-shadow: var(--pa-shadow-sm), 0 0 0 1px var(--pa-ring) !important; border: 0 !important; padding: 0 10px !important; }
+html body .dash-shell .dash-dsm-sidebar .dash-card { border-radius: var(--pa-r-lg) !important; }
+html body .dash-shell .dash-dsm-title { padding: 0 4px; }
+html body .dash-shell .dash-model3d-layers .p3-add-gcp,
+html body .dash-shell .dash-model3d-layers .p3-add-gcp:hover { background: var(--pa-ok) !important; color: #fff !important; }
+
+/* ---------- Top bar: logo, tabs and tools in ONE floating bar ------------- */
+html body .dash-shell { grid-template-rows: 76px minmax(0, 1fr) 50px !important; position: relative; }
+html body .dash-shell .dash-header {
+  margin: 10px 14px 6px !important; height: 60px; border-radius: 30px !important;
+  background: var(--pa-glass) !important; box-shadow: var(--pa-shadow-sm), 0 0 0 1px var(--pa-ring) !important;
+  border: 1px solid var(--pa-glass-border) !important; padding: 0 12px 0 20px !important; box-sizing: border-box;
+}
+html body .dash-shell .p3-topnav {
+  position: absolute !important; z-index: 60; top: 16px; left: 240px; right: 330px; height: 48px;
+  margin: 0 !important; padding: 0 !important; background: transparent !important; box-shadow: none !important; border: 0 !important;
+  display: flex; align-items: center; gap: 2px; overflow: visible;
+}
+html body .dash-shell .p3-topnav > .p3-topnav-item:not(.p3-topnav-ppk),
+html body .dash-shell .p3-topnav > .p3-topnav-dd { background: var(--pa-chip); }
+html body .dash-shell .p3-topnav > .p3-topnav-item:first-child { border-radius: 999px 0 0 999px !important; padding-left: 20px !important; }
+html body .dash-shell .p3-topnav > .p3-topnav-dd > .p3-topnav-item { border-radius: 999px !important; }
+html body .dash-shell .p3-topnav > .p3-topnav-dd { border-radius: 0 999px 999px 0; padding-right: 4px; }
+html body .dash-shell .p3-topnav > .p3-topnav-item:not(.p3-topnav-ppk):not(:first-child) { border-radius: 0 !important; }
+html body .dash-shell .p3-topnav > .p3-topnav-item.active:not(.p3-topnav-ppk) { border-radius: 999px !important; }
+html body .dash-shell .p3-topnav-ppk { margin-right: 6px !important; }
+html body .dash-shell .dash-main { padding-top: 6px !important; }
+@media (max-width: 1500px) {
+  html body .dash-shell .p3-topnav { left: 220px; right: 300px; }
+  html body .dash-shell .p3-topnav-item { padding: 0 11px !important; font-size: 13px; }
+}
+
+/* ---------- Ideaforge Q6: approximate-base action, photo summary bar ------- */
+html body .fw .p3-warn-box { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 14px !important; border-radius: 14px; background: #fff !important; color: var(--pa-ink) !important; box-shadow: inset 0 0 0 1.5px var(--pa-ink); border: 0 !important; }
+html body .fw .p3-warn-box strong { font-weight: 620; }
+html body .fw .p3-enter-base { background: var(--pa-acc) !important; color: #fff !important; height: 34px; padding: 0 16px; box-shadow: 0 6px 16px rgba(10,102,232,.28) !important; }
+html body .fw .p3-sumbar { padding: 10px 0 12px; }
+html body .fw .p3-sumbar-track { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--pa-track); }
+html body .fw .p3-sumbar-track i { display: block; height: 100%; }
+html body .fw .p3-sumbar-legend { display: flex; gap: 14px; margin-top: 8px; font-size: 12.5px; flex-wrap: wrap; }
+html body .fw .p3-sumbar-legend span { display: inline-flex; align-items: center; gap: 6px; }
+html body .fw .p3-sumbar-legend b { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+html body .fw .q6-foot .q6-btn.primary.ok { background: transparent !important; color: var(--pa-ok) !important; box-shadow: none !important; opacity: 1 !important; cursor: default; }
+html body .fw .q6-foot .q6-btn.next:not(:disabled) { background: var(--pa-acc) !important; color: #fff !important; box-shadow: 0 6px 16px rgba(10,102,232,.28) !important; }
+html body .fw .q6-foot .q6-btn.primary:not(.ok):not(:disabled) { background: var(--pa-acc) !important; color: #fff !important; }
+html body .fw .q6-foot .q6-btn:disabled:not(.ok) { opacity: .45; }
+/* GPS-PPK: the mode is already selected in the tabs above; drop the repeated title */
+html body .gpx .ggt-panel-head { display: none !important; }
+html body .gpx .ggt-panel { padding-top: 18px !important; }
+html body .gpx .gpx-top { min-height: 0; }
+
+/* ---------- Same-as-demo pass ------------------------------------------- */
+/* Dashboard right panel */
+html body .dash-shell .p3-dash-side { display: flex; flex-direction: column; gap: 10px; padding: 22px !important; }
+html body .dash-shell .p3-continue { padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.66); box-shadow: 0 0 0 1px var(--pa-ring); margin-bottom: 10px; }
+html body .dash-shell .p3-continue small { font-size: 12px; color: var(--pa-mut); }
+html body .dash-shell .p3-continue > div { display: flex; align-items: center; margin-top: 6px; }
+html body .dash-shell .p3-continue b { font-weight: 620; font-size: 15px; }
+html body .dash-shell .p3-continue button { margin-left: auto; height: 34px !important; padding: 0 14px !important; display: inline-flex; align-items: center; gap: 4px; }
+html body .dash-shell .p3-side-note { margin: 2px 0 4px; font-size: 12.5px; color: var(--pa-mut); }
+html body .dash-shell .p3-side-label { font-size: 12px; color: var(--pa-mut); margin-top: 8px; }
+html body .dash-shell .p3-needs > div { display: flex; align-items: center; gap: 10px; height: 34px; font-size: 13.5px; }
+html body .dash-shell .p3-needs svg { width: 17px; height: 17px; color: var(--pa-mut); flex: none; }
+html body .dash-shell .p3-needs span { color: var(--pa-mut); width: 44px; }
+html body .dash-shell .p3-needs b { font-weight: 560; margin-left: auto; text-align: right; }
+html body .dash-shell .p3-meter > div { display: flex; font-size: 13px; }
+html body .dash-shell .p3-meter span { color: var(--pa-mut); }
+html body .dash-shell .p3-meter b { margin-left: auto; font-weight: 600; }
+html body .dash-shell .p3-meter > i { display: block; height: 4px; border-radius: 2px; background: var(--pa-track); margin-top: 6px; overflow: hidden; }
+html body .dash-shell .p3-meter > i em { display: block; height: 100%; background: var(--pa-acc); }
+html body .dash-shell .p3-side-gpu { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--pa-mut); margin: 4px 0 0; }
+html body .dash-shell .p3-side-gpu svg { width: 15px; height: 15px; }
+/* Pipeline: outputs back to two columns with short labels */
+html body .dash-shell .p3-pipe-side .dash-output-select-list { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+html body .dash-shell .p3-pipe-side .dash-output-select-row { height: 44px !important; }
+html body .dash-shell .p3-pipe-side .dash-output-select-head h3 { display: flex; align-items: center; width: 100%; }
+html body .dash-shell .p3-out-count { margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--pa-acc); }
+html body .dash-shell .p3-pipe-side .dash-output-select-head { display: flex; }
+/* Pipeline: no page title, stepper floats over a full-bleed map */
+html body .dash-shell .dash-processing-title { display: none !important; }
+html body .dash-shell .dash-processing-screen { position: relative; padding: 0 !important; }
+html body .dash-shell .dash-processing-screen > .dash-pipeline-stepper { position: absolute !important; z-index: 40; top: 14px; left: 14px; width: auto !important; max-width: calc(100% - 28px); background: var(--pa-glass-strong) !important; }
+html body .dash-shell .dash-processing-screen > .dash-processing-map-card { height: 100% !important; flex: 1 1 auto; margin: 0 !important; }
+/* Log console: hidden by default, reopened from a pill */
+html body .dash-shell .dash-log-reopen-btn { border-radius: 999px !important; background: var(--pa-glass-strong) !important; box-shadow: var(--pa-shadow-sm), 0 0 0 1px var(--pa-ring) !important; border: 0 !important; }
+html body .dash-shell .dash-content.with-console.console-hidden > .dash-screen { padding-bottom: 0 !important; }
+html body .dash-shell .dash-processing-screen > .p3-pipe-bars { display: none !important; }
+html body .dash-shell .dash-processing-screen { display: flex; flex-direction: column; height: 100%; }
+html body .dash-shell .dash-processing-map-card .dash-map-footer { top: auto !important; bottom: 14px !important; left: 14px !important; }
+html body .dash-shell .p3-pipe-side .dash-output-select-row input { opacity: 0; position: absolute; inset: 0; width: 100% !important; height: 100% !important; transform: none !important; right: auto !important; top: 0 !important; cursor: pointer; }
+html body .dash-shell .p3-pipe-side .dash-output-select-row span { padding-right: 18px; }
+html body .dash-shell .p3-pipe-side .dash-output-select-row.on::after {
+  content: ""; position: absolute; right: 10px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%;
+  border: 1.6px solid var(--pa-acc); box-sizing: border-box;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A66E8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 12 3.5 3.5L17 9'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+
+/* ========== STRICT PDF PASS (v2 demo) ========== */
+/* Top bar: logo left · tabs centred · GPS-PPK + GPU + window buttons right */
+html body .dash-shell .p3-topnav { left: 0 !important; right: 0 !important; justify-content: center; pointer-events: none; }
+html body .dash-shell .p3-topnav > * { pointer-events: auto; }
+html body .dash-shell .p3-topnav-spacer,
+html body .dash-shell .p3-topnav-system { display: none !important; }
+html body .dash-shell .p3-topnav > .p3-topnav-item:not(.p3-topnav-ppk),
+html body .dash-shell .p3-topnav > .p3-topnav-dd { background: var(--pa-chip); height: 46px; display: flex; align-items: center; }
+html body .dash-shell .p3-topnav > .p3-topnav-item:first-child { padding-left: 4px !important; border-radius: 999px 0 0 999px !important; }
+html body .dash-shell .p3-topnav > .p3-topnav-dd { padding-right: 4px !important; }
+html body .dash-shell .p3-topnav-item { height: 38px !important; }
+html body .dash-shell .p3-topnav > .p3-topnav-item:first-child.active { border-radius: 999px !important; }
+html body .dash-shell .p3-topnav-ppk {
+  position: absolute !important; right: 270px; top: 4px; height: 40px !important; padding: 0 16px !important;
+  border-radius: 999px !important; background: var(--pa-chip) !important; margin: 0 !important;
+}
+html body .dash-shell .p3-topnav-ppk > span:last-child:not(:only-child),
+html body .dash-shell .p3-topnav-ppk em,
+html body .dash-shell .p3-topnav-ppk i,
+html body .dash-shell .p3-topnav-ppk small { display: none !important; }
+html body .dash-shell .dash-header-actions { gap: 6px !important; }
+html body .dash-shell .dash-header-actions .dash-divider { display: none; }
+html body .dash-shell .compute-select { height: 40px; padding: 0 6px 0 12px !important; display: inline-flex; align-items: center; gap: 0; }
+html body .dash-shell .compute-select > span { display: none !important; }
+html body .dash-shell .compute-select select { height: 32px; padding: 0 26px 0 12px !important; font-weight: 600; background-color: transparent !important; box-shadow: none !important; }
+html body .dash-shell .dash-brand > span { display: none; }
+/* No breadcrumbs / page subtitles (not in the design) */
+html body .dash-shell .dash-breadcrumb { display: none !important; }
+/* Status bar: short chips */
+html body .dash-shell .p3-statusbar { display: flex !important; align-items: center; gap: 24px !important; font-size: 13px; }
+html body .dash-shell .p3-statusbar > span { display: inline-flex; align-items: center; gap: 7px; font-weight: 550; white-space: nowrap; }
+html body .dash-shell .p3-statusbar > span svg { width: 15px; height: 15px; color: var(--pa-mut); }
+html body .dash-shell .p3-statusbar .p3-sb-state { font-weight: 620; }
+html body .dash-shell .p3-statusbar .p3-sb-muted { color: var(--pa-mut); font-weight: 500; }
+html body .dash-shell .p3-statusbar .spacer { flex: 1; }
+html body .dash-shell .dash-status-light.run { background: var(--pa-acc) !important; }
+/* Log console reopen pill sits inside the status bar line, right side */
+html body .dash-shell .dash-log-reopen-btn { z-index: 80; }
+/* Trajectory: keep the photo-height system selector visible and tidy */
+html body .dash-shell .p3-traj .dash-image-coords { display: flex !important; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 14px !important; border-radius: 16px !important; }
+/* Results: tidy card grid like the demo */
+html body .dash-shell .dash-results-grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 14px !important; align-items: start; grid-auto-rows: auto !important; }
+html body .dash-shell .dash-results-grid .p3-card-orthophoto { grid-column: span 2; }
+html body .dash-shell .dash-output-card { padding: 10px !important; display: flex !important; flex-direction: column; gap: 8px; height: auto !important; min-height: 0 !important; }
+html body .dash-shell .dash-output-preview { height: 200px !important; min-height: 0 !important; flex: none !important; border-radius: 16px !important; overflow: hidden; cursor: pointer; display: grid; place-items: center; background: #e3e9f1 !important; }
+html body .dash-shell .dash-output-preview img { width: 100%; height: 100%; object-fit: cover; }
+html body .dash-shell .dash-output-head { display: flex; align-items: center; gap: 8px; padding: 4px 8px 0; }
+html body .dash-shell .dash-output-head > span { display: none; }
+html body .dash-shell .dash-output-head h2 { font-size: 15px !important; margin: 0 !important; }
+html body .dash-shell .dash-output-head em { font-style: normal; font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--pa-ok-soft); color: var(--pa-ok); margin-left: auto; }
+html body .dash-shell .dash-output-card.missing .dash-output-head em { background: var(--pa-chip); color: var(--pa-mut); }
+html body .dash-shell .dash-output-desc { display: none !important; }
+html body .dash-shell .dash-output-file { padding: 0 8px; font-size: 12px; color: var(--pa-mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body .dash-shell .dash-output-card dl { margin: 0 !important; padding: 8px 10px !important; border-radius: 12px; background: rgba(255,255,255,.6); box-shadow: 0 0 0 1px var(--pa-ring); display: grid; gap: 8px; }
+html body .dash-shell .dash-output-card dl dt { font-size: 11.5px; color: var(--pa-mut); }
+html body .dash-shell .dash-output-card dl dd { margin: 0; font-weight: 620; font-size: 13.5px; }
+html body .dash-shell .dash-output-actions { display: flex !important; gap: 6px; }
+html body .dash-shell .dash-output-actions button { flex: 1; height: 34px !important; border-radius: 999px !important; border: 0 !important; background: #F9FAFC !important; box-shadow: 0 0 0 1px var(--pa-ring) !important; font-weight: 600; font-size: 12.5px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+html body .dash-shell .dash-results-flow { height: 52px !important; border-radius: 26px !important; padding: 0 16px !important; display: flex !important; align-items: center; gap: 14px; }
+html body .dash-shell .dash-results-flow-thumb { width: 34px !important; height: 26px !important; }
+html body .dash-shell .dash-results-flow small,
+html body .dash-shell .dash-results-flow-step small { display: none !important; }
+/* Trajectory folder chip: inline Change */
+html body .dash-shell .p3-traj-folders > div { position: relative; }
+html body .dash-shell .p3-traj-folders > div > button { position: static !important; order: 9; }
+/* GPS-PPK: no title bar; mode pills float centred (as in the design) */
+html body .gpx .gpx-title { display: none !important; }
+html body .gpx .gpx-top { background: transparent !important; box-shadow: none !important; backdrop-filter: none !important; justify-content: center; height: 52px !important; padding: 0 !important; margin: 0 0 6px !important; }
+html body .gpx .gpx-modes { background: var(--pa-glass-strong) !important; box-shadow: var(--pa-shadow-sm), 0 0 0 1px var(--pa-ring) !important; height: 46px; }
+html body .gpx .gpx-modes button { height: 38px !important; padding: 0 16px !important; }
+html body .gpx .gpx-top { display: flex !important; align-items: center; } html body .gpx .gpx-top > *:not(.gpx-modes):not(:empty) { position: absolute; right: 14px; } html body .gpx .gpx-modes { width: auto !important; flex: none !important; margin: 0 auto !important; display: inline-flex !important; }
+
+/* ---------- Trajectory v2: one header row + one toolbar row (as image 1) --- */
+html body .dash-shell .p3-traj-headrow { display: flex; align-items: center; gap: 26px; }
+html body .dash-shell .p3-traj-headrow h1 { font-size: 24px !important; font-weight: 650; letter-spacing: -.6px; margin: 0 14px 0 0 !important; }
+html body .dash-shell .p3-hstat { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--pa-mut); }
+html body .dash-shell .p3-hstat b { color: var(--pa-ink); font-weight: 620; font-size: 14px; }
+html body .dash-shell .p3-hstat svg { color: var(--pa-mut); }
+html body .dash-shell .p3-traj-tools { display: flex !important; align-items: center; gap: 8px !important; flex-wrap: wrap; padding: 0 !important; }
+html body .dash-shell .p3-traj-tools > button.p3-tb-text,
+html body .dash-shell .p3-traj-tools .p3-tb-icon {
+  height: 38px !important; border-radius: 999px !important; border: 0 !important; background: #F9FAFC !important;
+  box-shadow: 0 0 0 1px var(--pa-ring), 0 1px 3px rgba(25,40,75,.06) !important; color: var(--pa-ink) !important;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 13.5px; cursor: pointer;
+}
+html body .dash-shell .p3-traj-tools > button.p3-tb-text { padding: 0 16px 0 12px !important; }
+html body .dash-shell .p3-traj-tools .p3-tb-icon { width: 38px; padding: 0 !important; position: relative; }
+html body .dash-shell .p3-traj-tools .p3-tb-icon:disabled { opacity: .4; }
+html body .dash-shell .p3-traj-tools .p3-tb-icon.on { background: var(--pa-acc-soft) !important; color: var(--pa-acc) !important; }
+html body .dash-shell .p3-traj-tools .p3-tb-icon em { position: absolute; top: -4px; right: -4px; min-width: 16px; height: 16px; border-radius: 8px; background: var(--pa-bad); color: #fff; font-style: normal; font-size: 10px; display: grid; place-items: center; padding: 0 4px; }
+html body .dash-shell .p3-chip { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 12px; border-radius: 999px; background: var(--pa-chip); font-size: 13.5px; font-weight: 600; color: var(--pa-ink); border: 0; white-space: nowrap; max-width: 320px; }
+html body .dash-shell .p3-chip svg { color: var(--pa-mut); flex: none; }
+html body .dash-shell .p3-chip-text { overflow: hidden; text-overflow: ellipsis; }
+html body .dash-shell .p3-chip > button { border: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--pa-acc) !important; font-weight: 620; padding: 0 2px !important; cursor: pointer; height: auto !important; }
+html body .dash-shell .p3-chip-select select { border: 0 !important; background-color: transparent !important; box-shadow: none !important; font-weight: 600; font-size: 13.5px; color: var(--pa-ink); padding: 0 22px 0 0 !important; height: 34px; cursor: pointer; max-width: 210px; }
+html body .dash-shell .p3-chip-select.warn { box-shadow: inset 0 0 0 1.5px var(--pa-bad); }
+html body .dash-shell .p3-chip-warn { cursor: pointer; color: var(--pa-bad) !important; background: var(--pa-bad-soft) !important; }
+html body .dash-shell .p3-chip-warn svg { color: var(--pa-bad); }
+html body .dash-shell .p3-traj-tools .dash-image-coords.warn,
+html body .dash-shell .p3-traj-tools .dash-image-coords.loading { height: 38px; border-radius: 999px !important; padding: 0 6px 0 14px !important; display: inline-flex !important; align-items: center; gap: 8px; font-size: 12.5px; max-width: 640px; flex-wrap: nowrap !important; }
+html body .dash-shell .p3-traj-tools .dash-image-coords.warn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body .dash-shell .p3-traj-tools .dash-image-coords.warn button { height: 30px; border-radius: 999px !important; white-space: nowrap; }
+html body .dash-shell .p3-mf-toggle button { display: inline-flex; align-items: center; gap: 6px; }
+html body .dash-shell .p3-traj-folders { display: none !important; }
+/* map + strip get the room */
+html body .dash-shell .p3-mapfirst .p3-traj-left { gap: 14px !important; }
+html body .dash-shell .p3-mapfirst .p3-traj-grid { height: 150px !important; }
+html body .dash-shell .p3-mapfirst .p3-traj-thumb { height: 100px !important; }
+html body .dash-shell .p3-mapfirst .p3-traj-tile { width: 150px !important; background: transparent !important; box-shadow: none !important; }
+html body .dash-shell .p3-mapfirst .p3-traj-tile .p3-traj-thumb { border-radius: 14px; }
+html body .dash-shell .p3-mapfirst .p3-traj-tile.sel .p3-traj-thumb { box-shadow: 0 0 0 3px var(--pa-acc); }
+html body .dash-shell .p3-mapfirst .p3-traj-tile > span { padding: 6px 2px 0 !important; font-size: 12.5px; }
+html body .dash-shell .p3-mapfirst .p3-traj-tile.sel > span { color: var(--pa-acc); font-weight: 620; }
+html body .dash-shell .p3-mapfirst .p3-traj-tile input,
+html body .dash-shell .p3-mapfirst .p3-traj-tile i { opacity: 0; transition: opacity .15s; }
+html body .dash-shell .p3-mapfirst .p3-traj-tile:hover input,
+html body .dash-shell .p3-mapfirst .p3-traj-tile.picked input { opacity: 1; }
+html body .dash-shell .p3-traj-foot { display: none !important; }
+html body .dash-shell .p3-mf-toggle button::before, html body .dash-shell .p3-mf-toggle button::after { display: none !important; content: none !important; }
+
+/* ===== HOME (Dashboard) — reference layout: full-width hero behind the nav ===== */
+html body .dash-shell.p3-home { grid-template-rows: 76px minmax(0, 1fr) 12px !important; }
+html body .dash-shell.p3-home .dash-statusbar { display: none !important; }
+html body .dash-shell.p3-home .dash-header { background: transparent !important; box-shadow: none !important; border-color: transparent !important; position: relative; z-index: 55; }
+html body .dash-shell.p3-home .dash-brand { visibility: hidden; }
+html body .dash-shell.p3-home .dash-main { padding-top: 168px !important; position: relative; z-index: 2; }
+html body .dash-shell.p3-home .p3-hero-slim {
+  position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; height: 248px !important;
+  border-radius: 0 !important; border: 0 !important; box-shadow: none !important; background: transparent !important;
+  z-index: 1 !important; overflow: hidden; display: block !important; margin: 0 !important;
+}
+html body .dash-shell.p3-home .p3-hero-slim .dash-hero-art {
+  position: absolute !important; inset: 0 0 0 auto !important; width: 74% !important; height: 100% !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 32%), linear-gradient(180deg, #000 70%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, #000 32%); mask-composite: intersect;
+}
+html body .dash-shell.p3-home .p3-hero-slim .dash-hero-art img { width: 100% !important; height: 100% !important; object-fit: cover; object-position: center 40%; }
+html body .dash-shell.p3-home .p3-hero-slim::after { content: ""; position: absolute; left: 0; right: 0; top: auto !important; bottom: 0 !important; height: 70px; background: linear-gradient(180deg, transparent, var(--pa-bg1)); pointer-events: none; }
+html body .dash-shell.p3-home .p3-hero-slim .dash-hero-copy {
+  position: absolute !important; left: 24px !important; top: 84px !important; display: block !important; padding: 0 !important; height: auto !important; z-index: 3;
+}
+html body .dash-shell.p3-home .p3-hero-slim h1 { font-size: 32px !important; font-weight: 700 !important; letter-spacing: -1px; margin: 0 !important; color: var(--pa-ink); }
+html body .dash-shell.p3-home .p3-hero-slim h1 span { color: var(--pa-acc); }
+html body .dash-shell.p3-home .p3-hero-sub { margin: 6px 0 22px !important; font-size: 17px; color: var(--pa-ink-2); }
+html body .dash-shell.p3-home .p3-hero-slim .dash-hero-actions { display: flex; gap: 10px; }
+html body .dash-shell.p3-home .p3-hero-slim .dash-hero-actions button { height: 52px !important; padding: 0 26px !important; font-size: 15px !important; }
+html body .dash-shell .p3-hero-sub { display: none; }
+html body .dash-shell.p3-home .p3-hero-sub { display: block; }
+html body .dash-shell.p3-home .dash-right { margin-top: 0; }
+
+/* Recent projects */
+html body .dash-shell.p3-home .p3-recent-icons { padding: 20px 22px 14px !important; }
+html body .dash-shell.p3-home .p3-recent-icons h2 { font-size: 17px !important; font-weight: 650 !important; gap: 10px; }
+html body .dash-shell.p3-home .p3-recent-icons h2 > svg { width: 22px; height: 22px; color: var(--pa-acc); }
+html body .dash-shell.p3-home .p3-count { background: transparent !important; padding: 0 !important; font-size: 15px !important; color: var(--pa-mut) !important; }
+html body .dash-shell .p3-icon-wrap { position: relative; }
+html body .dash-shell.p3-home .p3-icon-grid { gap: 12px !important; padding: 14px 60px 14px 2px !important; scrollbar-width: thin; }
+html body .dash-shell.p3-home .p3-icon-tile {
+  width: 160px !important; padding: 10px !important; gap: 4px !important; border-radius: 18px !important;
+  background: rgba(255,255,255,.7) !important; box-shadow: 0 0 0 1px var(--pa-ring) !important;
+}
+html body .dash-shell.p3-home .p3-icon-tile.selected { background: var(--pa-acc-soft) !important; box-shadow: inset 0 0 0 1.5px var(--pa-acc) !important; }
+html body .dash-shell.p3-home .p3-icon-thumb { width: 140px !important; height: 94px !important; border-radius: 12px !important; margin-bottom: 10px !important; position: relative; box-shadow: none !important; }
+html body .dash-shell.p3-home .p3-icon-new .p3-icon-thumb { border: 2px dashed var(--pa-ring-strong) !important; background: rgba(255,255,255,.4) !important; color: var(--pa-acc); }
+html body .dash-shell.p3-home .p3-icon-new { padding-bottom: 26px !important; }
+html body .dash-shell .p3-tile-check { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 50%; background: var(--pa-acc); color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff; }
+html body .dash-shell .p3-tile-check svg { width: 14px !important; height: 14px !important; stroke-width: 3; color: #fff; }
+html body .dash-shell .p3-icon-next {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50% !important;
+  background: #fff !important; border: 0 !important; box-shadow: 0 6px 18px rgba(25,40,75,.18), 0 0 0 1px var(--pa-ring) !important;
+  display: grid; place-items: center; cursor: pointer; color: var(--pa-ink); z-index: 3;
+}
+
+/* Bottom row: Project Preview + details */
+html body .dash-shell .p3-home-bottom { flex: 1 1 auto; min-height: 260px; display: grid; grid-template-columns: minmax(0, 0.81fr) minmax(0, 1fr); gap: 14px; }
+html body .dash-shell .p3-preview-card { display: flex; flex-direction: column; padding: 18px !important; min-height: 0; }
+html body .dash-shell .p3-preview-card h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px !important; font-size: 17px !important; font-weight: 650 !important; }
+html body .dash-shell .p3-preview-card h2 svg { width: 22px; height: 22px; color: var(--pa-acc); }
+html body .dash-shell .p3-preview-img { position: relative; flex: 1 1 auto; min-height: 0; border-radius: 16px; overflow: hidden; background: #dfe6ee; display: grid; place-items: center; }
+html body .dash-shell .p3-preview-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .2s; }
+html body .dash-shell .p3-preview-empty { display: flex; align-items: center; gap: 8px; color: var(--pa-mut); }
+html body .dash-shell .p3-view3d,
+html body .dash-shell .p3-preview-chip,
+html body .dash-shell .p3-zoom button {
+  position: absolute; background: rgba(20,26,38,.72) !important; color: #fff !important; border: 0 !important; box-shadow: none !important; backdrop-filter: blur(10px);
+}
+html body .dash-shell .p3-view3d { top: 14px; right: 14px; height: 40px; padding: 0 16px !important; border-radius: 12px !important; display: inline-flex; align-items: center; gap: 8px; font-weight: 620; cursor: pointer; }
+html body .dash-shell .p3-preview-chip { left: 14px; bottom: 14px; height: 34px; padding: 0 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+html body .dash-shell .p3-view3d svg, html body .dash-shell .p3-preview-chip svg { width: 16px; height: 16px; color: #fff; }
+html body .dash-shell .p3-zoom { position: absolute; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
+html body .dash-shell .p3-zoom button { position: static; width: 34px; height: 34px; border-radius: 10px !important; display: grid; place-items: center; cursor: pointer; }
+html body .dash-shell .p3-zoom svg { width: 17px; height: 17px; color: #fff; }
+html body .dash-shell.p3-home .p3-project-detail { display: block !important; padding: 22px 24px !important; min-height: 0; }
+html body .dash-shell .p3-detail-name { font-size: 20px !important; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body .dash-shell .p3-detail-actions button svg { width: 16px; height: 16px; }
+html body .dash-shell.p3-home .p3-detail-stats > div { text-align: center; padding: 18px 10px !important; }
+html body .dash-shell .p3-stat-ic { width: 44px; height: 44px; border-radius: 50%; background: var(--pa-acc-soft); color: var(--pa-acc); display: grid; place-items: center; margin: 0 auto 10px; }
+html body .dash-shell .p3-stat-ic svg { width: 21px; height: 21px; }
+html body .dash-shell.p3-home .p3-detail-stats b { font-size: 22px !important; }
+html body .dash-shell .p3-noout { width: 100%; height: 48px !important; border-radius: 14px !important; padding: 0 18px !important; gap: 12px; display: flex !important; align-items: center; background: rgba(25,40,70,.05) !important; }
+html body .dash-shell .p3-noout svg { width: 22px; height: 22px; }
+html body .dash-shell .p3-detail-outs span svg { width: 14px; height: 14px; margin-right: 6px; color: var(--pa-ok); }
+
+/* Right panel headings */
+html body .dash-shell .p3-continue-h { display: flex; align-items: center; gap: 8px; font-size: 14px !important; font-weight: 620; color: var(--pa-ink) !important; }
+html body .dash-shell .p3-continue-h svg { width: 22px; height: 22px; color: #fff; fill: var(--pa-acc); stroke: #fff; }
+html body .dash-shell .p3-side-h { display: flex; align-items: center; gap: 8px; margin: 14px 0 2px; font-size: 14px; font-weight: 620; }
+html body .dash-shell .p3-side-h svg { width: 18px; height: 18px; }
+html body .dash-shell.p3-home .p3-topnav > .p3-topnav-item:not(.p3-topnav-ppk),
+html body .dash-shell.p3-home .p3-topnav > .p3-topnav-dd { background: rgba(255,255,255,.86) !important; backdrop-filter: blur(16px); }
+html body .dash-shell.p3-home .p3-topnav > .p3-topnav-item.active:not(.p3-topnav-ppk) { background: var(--pa-acc) !important; color: #fff !important; }
+html body .dash-shell.p3-home .p3-topnav-ppk,
+html body .dash-shell.p3-home .compute-select { background: rgba(255,255,255,.88) !important; box-shadow: 0 4px 14px rgba(25,40,75,.12) !important; }
+html body .dash-shell.p3-home .dash-window-btn { background: rgba(255,255,255,.7) !important; border-radius: 10px !important; }
+html body .dash-shell.p3-home .p3-topnav { gap: 0 !important; } html body .dash-shell.p3-home .p3-topnav > .p3-topnav-dd { border-radius: 0 999px 999px 0 !important; } html body .dash-shell.p3-home .dash-header { background: linear-gradient(180deg, rgba(238,241,245,.0), rgba(238,241,245,0)) !important; }
+
+/* ===== Nav as one floating pill group (reference) · no in-app window buttons ===== */
+html body .dash-shell .dash-window-btn { display: none !important; }
+html body .dash-shell .p3-topnav-group {
+  display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; pointer-events: auto;
+  background: rgba(255,255,255,.82); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 6px 20px rgba(25,40,75,.12), 0 0 0 1px rgba(255,255,255,.7);
+}
+html body .dash-shell .p3-topnav-group > .p3-topnav-item,
+html body .dash-shell .p3-topnav-group > .p3-topnav-dd,
+html body .dash-shell.p3-home .p3-topnav-group > .p3-topnav-item,
+html body .dash-shell.p3-home .p3-topnav-group > .p3-topnav-dd { background: transparent !important; backdrop-filter: none !important; border-radius: 999px !important; height: auto !important; padding: 0 !important; }
+html body .dash-shell .p3-topnav-group .p3-topnav-item { height: 40px !important; padding: 0 18px !important; border-radius: 999px !important; gap: 8px; font-weight: 600 !important; color: var(--pa-ink-2) !important; background: transparent !important; box-shadow: none !important; }
+html body .dash-shell .p3-topnav-group .p3-topnav-item.active { background: var(--pa-acc) !important; color: #fff !important; box-shadow: 0 4px 12px rgba(10,102,232,.35) !important; }
+html body .dash-shell .p3-topnav-group .p3-topnav-item svg { width: 17px; height: 17px; }
+html body .dash-shell .p3-topnav-ppk { right: 150px !important; top: 2px !important; height: 44px !important; padding: 0 20px !important; background: rgba(255,255,255,.88) !important; box-shadow: 0 6px 20px rgba(25,40,75,.12) !important; font-weight: 620 !important; color: var(--pa-ink) !important; }
+html body .dash-shell .compute-select { height: 44px !important; border-radius: 999px !important; padding: 0 10px 0 16px !important; background: rgba(255,255,255,.88) !important; box-shadow: 0 6px 20px rgba(25,40,75,.12) !important; border: 0 !important; }
+html body .dash-shell .compute-select select { font-size: 14px; font-weight: 620 !important; color: var(--pa-ink); }
+html body .dash-shell .dash-header-actions { margin-right: 10px; }
+html body .dash-shell.p3-home .p3-topnav-group .p3-topnav-item,
+html body .dash-shell .p3-topnav-group .p3-topnav-item:first-child { padding: 0 18px !important; border-radius: 999px !important; height: 40px !important; }
+html body .dash-shell.p3-home .p3-topnav-group .p3-topnav-item.active { background: var(--pa-acc) !important; color: #fff !important; }
+html body .dash-shell .p3-topnav-ppk { right: 166px !important; }
+
+/* Home hero: no glass layer over the photo (removes pale band under header) */
+html body .dash-shell.p3-home .dash-hero-card.p3-hero-slim,
+html body .dash-shell.p3-home .dash-hero-card.p3-hero-slim::before {
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  background: transparent !important; box-shadow: none !important; border: 0 !important;
+}
+html body .dash-shell.p3-home .p3-hero-slim .dash-hero-art img { filter: none !important; }
+
+/* Dashboard: project preview removed, details card full width */
+html body .dash-shell .p3-home-bottom { grid-template-columns: minmax(0, 1fr) !important; }
+
+/* Dashboard: details card removed, recent projects fills the column */
+html body .dash-shell.p3-home .p3-recent-icons { flex: none !important; }
+
+/* Recent projects: taller layout, bigger tiles */
+html body .dash-shell.p3-home .p3-recent-icons { flex: 1 1 auto !important; }
+html body .dash-shell.p3-home .p3-icon-grid { align-items: flex-start; padding-top: 22px !important; }
+html body .dash-shell.p3-home .p3-icon-tile { width: 220px !important; padding: 14px !important; gap: 6px !important; border-radius: 22px !important; }
+html body .dash-shell.p3-home .p3-icon-thumb { width: 190px !important; height: 190px !important; border-radius: 16px !important; margin-bottom: 14px !important; }
+html body .dash-shell.p3-home .p3-icon-tile b { font-size: 15px; max-width: 190px; }
+html body .dash-shell.p3-home .p3-icon-tile small { font-size: 12.5px; }
+html body .dash-shell.p3-home .p3-icon-new { padding-bottom: 30px !important; }
+html body .dash-shell.p3-home .p3-icon-next { top: 140px; transform: none; }
+html body .dash-shell.p3-home .p3-icon-grid { flex-wrap: wrap !important; overflow-x: hidden !important; overflow-y: auto !important; padding-right: 2px !important; align-content: flex-start; }
+html body .dash-shell.p3-home .p3-icon-next { display: none !important; }
+html body .dash-shell.p3-home .p3-icon-tile { flex: none; }
+
+/* Height check (Geotagging step 3): compact */
+html body .dash-shell .p3-hcheck { display: flex; flex-direction: column; gap: 0; }
+html body .dash-shell .p3-hrow { display: flex; align-items: center; justify-content: space-between; height: 38px; font-size: 13px; color: var(--pa-mut); border-bottom: 1px solid var(--pa-ring); }
+html body .dash-shell .p3-hval { display: inline-flex; align-items: center; gap: 8px; color: var(--pa-ink); }
+html body .dash-shell .p3-hval b { font-weight: 620; font-size: 13.5px; }
+html body .dash-shell .p3-hval i.tag { font-style: normal; height: 22px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 11px; font-weight: 650; }
+html body .dash-shell .p3-hval i.tag.ok { background: rgba(23,132,90,.12); color: var(--pa-ok); }
+html body .dash-shell .p3-hval i.tag.warn { background: rgba(214,140,20,.15); color: #A8650A; }
+html body .dash-shell .p3-hval i.tag.ac { background: rgba(10,102,232,.12); color: var(--pa-acc); }
+html body .dash-shell .p3-hwarn { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 8px; padding: 9px 11px; border-radius: 12px; background: rgba(214,140,20,.1); color: #7A4A08; font-size: 12px; line-height: 1.4; }
+html body .dash-shell .p3-hwarn svg { width: 15px; height: 15px; flex: none; margin-top: 1px; }
+html body .dash-shell .p3-hq { font-size: 12.5px; color: var(--pa-mut); margin: 2px 0 6px; }
+html body .dash-shell .p3-hseg { display: flex; padding: 3px; gap: 2px; border-radius: 999px; background: rgba(21,26,34,.06); margin-bottom: 6px; }
+html body .dash-shell .p3-hseg button { flex: 1; height: 32px; border: 0 !important; border-radius: 999px !important; background: transparent !important; color: var(--pa-ink-2); font-size: 12.5px; font-weight: 600; cursor: pointer; box-shadow: none !important; }
+html body .dash-shell .p3-hseg button.on { background: var(--pa-acc) !important; color: #fff !important; }
+html body .dash-shell .p3-hseg.small button { height: 28px; font-size: 12px; }
+html body .dash-shell .p3-hseg small { opacity: .7; font-size: 10.5px; }
+
+/* Pipeline map: no overlaps, readable controls */
+html body .dash-shell .dash-processing-screen > .dash-pipeline-stepper {
+  display: flex !important; align-items: center; gap: 4px; width: fit-content !important; padding: 6px 8px !important; margin: 0 !important;
+}
+html body .dash-shell .dash-processing-screen > .dash-pipeline-stepper .dash-pipeline-step {
+  display: flex !important; flex-direction: row; align-items: center; justify-items: unset; gap: 8px !important;
+  padding: 4px 14px 4px 4px; border-radius: 999px !important; font-size: 13px; font-weight: 620; color: var(--pa-ink-2); text-align: left;
+}
+html body .dash-shell .dash-processing-screen > .dash-pipeline-stepper .dash-pipeline-step::before { display: none !important; }
+html body .dash-shell .dash-processing-screen > .dash-pipeline-stepper .dash-pipeline-step strong { font-weight: 620; line-height: 1; white-space: nowrap; }
+html body .dash-shell .dash-processing-screen > .dash-pipeline-stepper .dash-pipeline-step span {
+  width: 28px !important; height: 28px !important; border-radius: 50% !important; flex: none;
+  background: #fff !important; color: var(--pa-mut) !important; border: 1px solid var(--pa-ring-strong) !important; box-shadow: none !important;
+}
+html body .dash-shell .dash-processing-screen > .dash-pipeline-stepper .dash-pipeline-step span .dash-icon { width: 15px; height: 15px; }
+html body .dash-shell .dash-processing-screen > .dash-pipeline-stepper .dash-pipeline-step.completed span { background: var(--pa-ok) !important; color: #fff !important; border-color: transparent !important; }
+html body .dash-shell .dash-processing-screen > .dash-pipeline-stepper .dash-pipeline-step.active span,
+html body .dash-shell .dash-processing-screen > .dash-pipeline-stepper .dash-pipeline-step.running span { background: var(--pa-acc) !important; color: #fff !important; border-color: transparent !important; }
+html body .dash-shell .dash-processing-screen > .dash-pipeline-stepper .dash-pipeline-step.failed span { background: var(--pa-bad) !important; color: #fff !important; border-color: transparent !important; }
+/* scale bar moves next to the zoom buttons, away from the status pill */
+html body .dash-shell .dash-processing-map-card .gpm-host .leaflet-bottom.leaflet-left { left: auto !important; right: 62px; }
+html body .dash-shell .dash-processing-map-card .gpm-host .leaflet-bottom.leaflet-left .leaflet-control { margin: 0 8px 18px 0; }
+/* Map / Satellite switch stays readable over imagery */
+html body .dash-shell .dash-processing-map-card .gpm-seg { background: rgba(255,255,255,.9) !important; backdrop-filter: blur(14px); box-shadow: 0 4px 14px rgba(25,40,75,.16) !important; }
+html body .dash-shell .dash-processing-map-card .gpm-seg button { color: var(--pa-ink-2) !important; }
+html body .dash-shell .dash-processing-map-card .gpm-seg button.on { background: var(--pa-acc) !important; color: #fff !important; box-shadow: none !important; }
+/* disabled Start: grey, not washed-out blue */
+html body .dash-shell .p3-pipe-side .dash-primary:disabled,
+html body .dash-shell .p3-start-btn:disabled,
+html body .dash-shell .p3-pipe-side button.dash-primary[disabled] { background: #D6DBE3 !important; color: #7D8696 !important; box-shadow: none !important; opacity: 1 !important; cursor: not-allowed; }
+html body .dash-shell .dash-processing-screen > .dash-pipeline-stepper .dash-pipeline-step { flex: none !important; min-width: 0; overflow: visible !important; width: auto !important; }
+html body .dash-shell .dash-processing-screen > .dash-pipeline-stepper .dash-pipeline-step strong { overflow: visible !important; text-overflow: clip !important; max-width: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; }
+
+/* Pipeline right panel: constant project info */
+html body .dash-shell .p3-projinfo { flex: none; padding: 14px; border-radius: 18px; background: rgba(255,255,255,.7); box-shadow: 0 0 0 1px var(--pa-ring); }
+html body .dash-shell .p3-pi-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+html body .dash-shell .p3-pi-ico { width: 36px; height: 36px; border-radius: 12px; background: var(--pa-acc-soft); color: var(--pa-acc); display: grid; place-items: center; flex: none; }
+html body .dash-shell .p3-pi-ico svg { width: 18px; height: 18px; }
+html body .dash-shell .p3-pi-name { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+html body .dash-shell .p3-pi-name b { font-size: 15px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body .dash-shell .p3-pi-name small { font-size: 11.5px; color: var(--pa-mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; }
+html body .dash-shell .p3-pi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+html body .dash-shell .p3-pi-grid > div { display: grid; grid-template-columns: 18px 1fr; column-gap: 8px; align-items: center; padding: 8px 10px; border-radius: 12px; background: rgba(21,26,34,.04); }
+html body .dash-shell .p3-pi-grid svg { width: 16px; height: 16px; color: var(--pa-acc); grid-row: span 2; }
+html body .dash-shell .p3-pi-grid b { font-size: 14px; font-weight: 650; line-height: 1.2; white-space: nowrap; }
+html body .dash-shell .p3-pi-grid small { font-size: 11px; color: var(--pa-mut); line-height: 1.2; }
+/* legend sits under the step bar, never behind it */
+html body .dash-shell .dash-processing-map-card .p3-pipe-legend { top: 72px !important; left: 14px !important; bottom: auto !important; right: auto !important; z-index: 30; }
+html body .dash-shell .dash-processing-screen > .dash-pipeline-stepper .dash-pipeline-step strong { display: inline-flex !important; align-items: center; height: 28px; line-height: 28px !important; align-self: center; }
+html body .dash-shell .p3-pi-q { display: flex; align-items: center; gap: 8px; margin: -2px 0 10px; padding: 7px 10px; border-radius: 12px; background: var(--pa-acc-soft); color: var(--pa-acc); font-size: 12.5px; font-weight: 600; }
+html body .dash-shell .p3-pi-q svg { width: 15px; height: 15px; }
+html body .dash-shell .p3-pi-q b { margin-left: auto; color: var(--pa-ink); font-weight: 650; }
+
+/* Quality popup (Start processing) */
+html body .p3-modal-backdrop { background: rgba(21,26,34,.38) !important; backdrop-filter: blur(6px); }
+html body .p3-quality-popup { width: 640px !important; border-radius: 28px !important; background: rgba(250,251,253,.97) !important; box-shadow: 0 30px 80px rgba(20,30,55,.35), 0 0 0 1px rgba(255,255,255,.7) !important; overflow: hidden; border: 0 !important; }
+html body .p3-quality-popup header { padding: 20px 24px 8px !important; border: 0 !important; background: transparent !important; }
+html body .p3-quality-popup header h2 { font-size: 20px !important; font-weight: 700 !important; letter-spacing: -.3px; }
+html body .p3-quality-popup .p3-modal-x { width: 34px; height: 34px; border-radius: 50% !important; background: rgba(21,26,34,.06) !important; border: 0 !important; color: var(--pa-ink-2); font-size: 20px; }
+html body .p3-quality-popup .p3-quality-body { padding: 8px 24px 6px !important; display: flex; flex-direction: column; gap: 14px; }
+html body .p3-quality-popup .p3-quality-toggle { display: flex !important; padding: 4px; gap: 2px; border-radius: 999px !important; background: rgba(21,26,34,.06) !important; border: 0 !important; }
+html body .p3-quality-popup .p3-quality-toggle button { flex: 1; height: 38px; border: 0 !important; border-radius: 999px !important; background: transparent !important; color: var(--pa-ink-2) !important; font-weight: 620; font-size: 14px; box-shadow: none !important; }
+html body .p3-quality-popup .p3-quality-toggle button.active { background: var(--pa-acc) !important; color: #fff !important; box-shadow: 0 4px 12px rgba(10,102,232,.35) !important; }
+html body .p3-quality-popup .p3-quality-detail { border: 0 !important; border-radius: 20px !important; background: #fff !important; box-shadow: 0 0 0 1px var(--pa-ring) !important; padding: 16px 18px !important; }
+html body .p3-quality-popup .p3-quality-detail h3 { font-size: 16px; font-weight: 650; margin: 0 0 4px; }
+html body .p3-quality-popup .p3-quality-detail p { font-size: 13px; color: var(--pa-mut); margin: 0 0 10px; }
+html body .p3-quality-popup .p3-quality-strip { border: 0 !important; border-radius: 16px !important; background: rgba(21,26,34,.04) !important; overflow: hidden; }
+html body .p3-quality-popup .p3-strip-title { background: transparent !important; color: var(--pa-acc) !important; font-weight: 650; }
+html body .p3-quality-popup footer { padding: 14px 24px 22px !important; border: 0 !important; background: transparent !important; gap: 10px; }
+html body .p3-quality-popup footer button { height: 44px !important; border-radius: 999px !important; padding: 0 22px !important; font-weight: 620; }
+html body .p3-quality-popup footer .dash-primary { background: var(--pa-acc) !important; color: #fff !important; box-shadow: 0 6px 16px rgba(10,102,232,.35) !important; }
+html body .dash-shell .p3-pi-rows { margin-top: 10px; display: flex; flex-direction: column; }
+html body .dash-shell .p3-pi-rows > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 32px; font-size: 12.5px; border-top: 1px solid var(--pa-ring); }
+html body .dash-shell .p3-pi-rows span { color: var(--pa-mut); flex: none; }
+html body .dash-shell .p3-pi-rows b { font-weight: 620; color: var(--pa-ink); text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body .dash-shell .p3-pi-rows b.ok { color: var(--pa-ok); }
+html body .dash-shell .p3-pi-rows .path { height: auto; padding: 8px 0 2px; flex-direction: column; align-items: flex-start; gap: 2px; }
+html body .dash-shell .p3-pi-rows .path b { max-width: 100%; direction: rtl; text-align: left; font-weight: 500; font-size: 12px; }
+html body .dash-shell .p3-projinfo-min .p3-pi-head { margin-bottom: 0; }
+html body .dash-shell .p3-projinfo-min .p3-pi-name small { direction: ltr; font-size: 13px; color: var(--pa-mut); }
+
+/* New project window: clean, only Close */
+html body .fw.fw-simple { border-radius: 28px !important; box-shadow: 0 30px 80px rgba(20,30,55,.35), 0 0 0 1px rgba(255,255,255,.7) !important; overflow: hidden; }
+html body .fw.fw-simple .fw-buttons > button:not(.fw-close) { display: none !important; }
+html body .fw.fw-simple .fw-grip { display: none !important; }
+html body .fw.fw-simple .fw-title { height: 60px !important; padding: 0 20px !important; background: transparent !important; border: 0 !important; }
+html body .fw.fw-simple .fw-name { font-size: 18px !important; font-weight: 700 !important; letter-spacing: -.3px; }
+html body .fw.fw-simple .fw-icon { width: 34px; height: 34px; border-radius: 12px; background: var(--pa-acc-soft); color: var(--pa-acc); display: grid; place-items: center; margin-right: 10px; }
+html body .fw.fw-simple .fw-icon svg { width: 18px; height: 18px; }
+html body .fw.fw-simple .fw-close { width: 34px; height: 34px; border-radius: 50% !important; background: rgba(21,26,34,.06) !important; }
+html body .fw.fw-simple .wiz-body { padding: 4px 22px 8px !important; }
+html body .fw.fw-simple .wiz-section h3 { font-size: 14px; font-weight: 600; color: var(--pa-mut); margin: 0 0 14px; }
+html body .fw.fw-simple .wiz-field > span { font-size: 12.5px; font-weight: 600; color: var(--pa-ink-2); }
+html body .fw.fw-simple .wiz input { height: 44px !important; border-radius: 14px !important; background: #fff !important; box-shadow: 0 0 0 1px var(--pa-ring-strong) !important; border: 0 !important; padding: 0 14px !important; font-size: 14px; }
+html body .fw.fw-simple .wiz input:focus { box-shadow: 0 0 0 2px var(--pa-acc) !important; outline: 0; }
+html body .fw.fw-simple .wiz-row button { height: 44px !important; border-radius: 999px !important; padding: 0 20px !important; }
+html body .fw.fw-simple .wiz-footer { display: flex; flex-direction: row-reverse; justify-content: flex-start; gap: 10px; padding: 14px 22px 20px !important; border: 0 !important; }
+html body .fw.fw-simple .wiz-footer button { height: 44px !important; border-radius: 999px !important; padding: 0 24px !important; font-weight: 620; }
+
+/* Running state: tidy side panel */
+html body .dash-shell .p3-pipe-side .p3-time3 > div { padding: 0 12px; }
+html body .dash-shell .p3-pipe-side .p3-time3 b { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.25; }
+html body .dash-shell .p3-pipe-side .dash-progress-card > small { display: none !important; }
+html body .dash-shell .p3-pipe-side .dash-progress-card { flex: 1 1 auto; min-height: 0; overflow-y: auto; }

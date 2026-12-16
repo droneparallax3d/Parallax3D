@@ -1,0 +1,388 @@
+@font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/inter/Inter-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-style: normal; font-display: swap; src: url("../assets/fonts/inter/Inter-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-style: normal; font-display: swap; src: url("../assets/fonts/inter/Inter-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/inter/Inter-Bold.woff2") format("woff2"); }
+
+html, body, #root { margin: 0; height: 100%; background: #e8edf5; }
+
+.p3-app {
+  --p3-blue: #0a64e8;
+  --p3-ink: #1d1d1f;
+  --p3-mute: #6b7280;
+  --p3-line: #e6e9ef;
+  --p3-ok: #22c55e;
+  --p3-bad: #d23a40;
+  /* Whole UI is drawn a little smaller: one knob scales every font and layout. */
+  --p3-zoom: 0.85;
+  zoom: var(--p3-zoom);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #e8edf5;
+  color: var(--p3-ink);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  padding: 16px;
+  display: grid;
+  grid-template-rows: 62px minmax(0, 1fr) 50px;
+  gap: 14px;
+}
+.p3-app *, .p3-app *::before, .p3-app *::after { box-sizing: border-box; }
+.p3-app button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+.p3-app svg { flex: none; }
+
+/* Blurred colour field behind everything (Apple style) */
+.p3-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.p3-bg i { position: absolute; border-radius: 50%; filter: blur(110px); opacity: 0.75; }
+.p3-bg i:nth-child(1) { width: 700px; height: 700px; left: -150px; top: -200px; background: #7db4ff; }
+.p3-bg i:nth-child(2) { width: 640px; height: 640px; right: -120px; top: -160px; background: #c7a4ff; }
+.p3-bg i:nth-child(3) { width: 600px; height: 600px; left: 35%; bottom: -260px; background: #8fe3d0; }
+.p3-bg i:nth-child(4) { width: 520px; height: 520px; right: 8%; bottom: -120px; background: #ffc29a; }
+
+.p3-app > .p3-top, .p3-app > .p3-main, .p3-app > .p3-foot { position: relative; z-index: 1; }
+.p3-app > .p3-top { z-index: 5; }
+
+.p3-glass {
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(40px) saturate(1.8);
+  backdrop-filter: blur(40px) saturate(1.8);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 28px;
+  box-shadow: 0 8px 30px rgba(30, 40, 70, 0.08);
+}
+
+/* Top bar */
+.p3-top { display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+.p3-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; flex: 1; }
+.p3-logo i { width: 22px; height: 22px; border-radius: 7px; background: var(--p3-blue); display: block; }
+.p3-logo img { width: 26px; height: 26px; border-radius: 7px; display: block; flex: none; }
+.p3-nav { display: flex; gap: 12px; }
+.p3-nav button {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 22px; border-radius: 99px;
+  font-weight: 600; font-size: 15px; color: var(--p3-mute);
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 14px rgba(30, 40, 70, 0.08);
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+.p3-nav button:hover { background: rgba(255, 255, 255, 0.9); color: var(--p3-ink); }
+.p3-nav button.on { background: var(--p3-blue); color: #fff; border-color: var(--p3-blue); box-shadow: 0 8px 20px rgba(10, 100, 232, 0.35); }
+.p3-pills { display: flex; gap: 8px; justify-content: flex-end; flex: 1; }
+.p3-pills > button, .p3-sysbtn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 16px; border-radius: 99px; font-weight: 600; font-size: 14px;
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+.p3-pills > button:hover { background: #fff; }
+.p3-sysbtn { color: var(--p3-blue); background: rgba(255, 255, 255, 0.9); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); }
+.p3-sys-wrap { position: relative; }
+
+/* System panel */
+.p3-syspop {
+  position: absolute; top: calc(100% + 12px); right: 0; width: 340px; z-index: 30;
+  background: rgba(255, 255, 255, 0.97); border: 1px solid var(--p3-line); border-radius: 24px;
+  box-shadow: 0 18px 50px rgba(30, 40, 70, 0.18); padding: 20px 22px;
+}
+.p3-syspop h4 { margin: 0; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+.p3-syspop h4 small { color: #1a8a5a; font-weight: 600; font-size: 12px; }
+.p3-metric { margin-top: 16px; font-size: 13px; color: var(--p3-mute); }
+.p3-metric > div:first-child { display: flex; justify-content: space-between; color: var(--p3-ink); font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+.p3-bar { height: 8px; border-radius: 99px; background: #e9edf3; overflow: hidden; }
+.p3-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #0a64e8, #4aa3ff); transition: width 0.4s; }
+.p3-spark { margin-top: 6px; height: 34px; width: 100%; display: block; }
+.p3-sysdev { margin-top: 16px; padding-top: 14px; border-top: 1px solid #eceff4; font-size: 12.5px; color: var(--p3-mute); line-height: 1.7; }
+
+/* Main slot */
+.p3-main { min-height: 0; display: flex; flex-direction: column; }
+
+/* Footer */
+.p3-foot { display: flex; align-items: center; gap: 22px; padding: 0 26px; font-size: 14px; font-weight: 600; }
+.p3-foot .it { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p3-foot .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--p3-ok); }
+.p3-foot .dot.busy { background: var(--p3-blue); }
+.p3-foot .dot.bad { background: var(--p3-bad); }
+.p3-foot .sp { flex: 1; }
+.p3-foot .log { display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.8); padding: 8px 16px; border-radius: 99px; color: var(--p3-blue); font-weight: 600; font-size: 14px; }
+.p3-foot .ver { color: #8a93a3; font-weight: 500; }
+
+/* Toast */
+.p3-toast {
+  position: absolute; left: 50%; top: 84px; transform: translateX(-50%); z-index: 50;
+  background: rgba(20, 24, 36, 0.92); color: #fff; padding: 11px 20px; border-radius: 99px;
+  font-size: 14px; font-weight: 500; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+.p3-toast.bad { background: rgba(190, 40, 48, 0.95); }
+
+/* ---- Theme switch (sun / moon) ---- */
+.p3-theme { position: relative; display: inline-flex; align-items: center; padding: 4px; gap: 2px; border-radius: 99px; background: rgba(255, 255, 255, 0.6); border: 1px solid rgba(255, 255, 255, 0.85); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+.p3-theme .knob { position: absolute; top: 4px; left: 4px; width: 34px; height: 34px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(30, 40, 70, 0.25), inset 0 0 0 1px rgba(10, 100, 232, 0.12); transition: transform 0.25s cubic-bezier(0.3, 0.8, 0.3, 1); }
+.p3-theme.dark .knob { transform: translateX(36px); }
+.p3-app .p3-theme button { position: relative; z-index: 1; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #8a93a3; transition: color 0.2s; }
+.p3-app .p3-theme button.on { color: #f59e0b; }
+.p3-app .p3-theme button.on:last-child { color: #0a64e8; }
+.p3-app .p3-theme button:not(.on):hover { color: var(--p3-ink); }
+
+/* ---- Night mode: the whole app (every screen, popup and window inside it) is flipped light -> dark,
+   text dark -> light. Photos, maps, 3D views and rasters are flipped back (exactly) so they keep their real colours,
+   and so do solid coloured buttons / highlights (blue, green, red) so their white text stays readable. ---- */
+html[data-p3theme="dark"], html[data-p3theme="dark"] body, html[data-p3theme="dark"] #root { background: #0d1117; }
+.p3-app.dark { filter: invert(1) hue-rotate(180deg); }
+.p3-app.dark img, .p3-app.dark video, .p3-app.dark canvas, .p3-app.dark svg image, .p3-app.dark .p3-hero,
+.p3-app.dark .ck.on,
+.p3-app.dark .nb,
+.p3-app.dark .nb.bl,
+.p3-app.dark .np-top-steps li.active span,
+.p3-app.dark .np-top-steps li.done span,
+.p3-app.dark .np-workflow-step.active .np-workflow-number,
+.p3-app.dark .np-workflow-step.done .np-workflow-number,
+.p3-app.dark .p3-acts .open,
+.p3-app.dark .p3-co-save,
+.p3-app.dark .p3-co-seg button.on,
+.p3-app.dark .p3-gm .emp .acts button.pri,
+.p3-app.dark .p3-gm-ft button.go,
+.p3-app.dark .p3-gm-tb button.pri,
+.p3-app.dark .p3-gp .p3-gp-next.pri,
+.p3-app.dark .p3-gp .p3-gp-pick,
+.p3-app.dark .p3-gp-ht .sg button.on,
+.p3-app.dark .p3-gx .hd button.nx,
+.p3-app.dark .p3-pills > button.on,
+.p3-app.dark .p3-pk .bt.p,
+.p3-app.dark .p3-pk-detail .act .dl,
+.p3-app.dark .p3-pk-head .modes button.on,
+.p3-app.dark .p3-pk-left .bb2,
+.p3-app.dark .p3-pk-set .ft .sv,
+.p3-app.dark .p3-pk-soon button,
+.p3-app.dark .p3-po .b.p,
+.p3-app.dark .p3-po .mn .nw button,
+.p3-app.dark .p3-po .tabs button.on,
+.p3-app.dark .p3-pr-ly .cb.on,
+.p3-app.dark .p3-q-ft .go,
+.p3-app.dark .p3-rp .btn.p,
+.p3-app.dark .p3-rp .ob button.p,
+.p3-app.dark .p3-rp .tabs button.on,
+.p3-app.dark .p3-rp .tb .chips button.on,
+.p3-app.dark .p3-rp-side .btn.p,
+.p3-app.dark .p3-rs-fl.addg,
+.p3-app.dark .p3-rs-hb button.pri,
+.p3-app.dark .p3-rv-tools button.on,
+.p3-app.dark .p3-rv-vol .go,
+.p3-app.dark .p3-tj-danger,
+.p3-app.dark :is(.p3-gp, .p3-gx) .big .zm button.on,
+.p3-app.dark :is(.p3-gp, .p3-gx) .seg button.on,
+.p3-app.dark .p3-bar i,
+.p3-app.dark .p3-btn.danger,
+.p3-app.dark .p3-btn.go,
+.p3-app.dark .p3-btn.primary,
+.p3-app.dark .p3-co-res i,
+.p3-app.dark .p3-co-res.bad i,
+.p3-app.dark .p3-co-save,
+.p3-app.dark .p3-co-seg button.on,
+.p3-app.dark .p3-co-tile .rd i,
+.p3-app.dark .p3-co-wr i,
+.p3-app.dark .p3-foot .dot,
+.p3-app.dark .p3-foot .dot.bad,
+.p3-app.dark .p3-foot .dot.busy,
+.p3-app.dark .p3-gl .gi i.done,
+.p3-app.dark .p3-gl .gi i.partial,
+.p3-app.dark .p3-gl-pill b,
+.p3-app.dark .p3-gp .mt .bar i,
+.p3-app.dark .p3-gp .mt.ok .bar i,
+.p3-app.dark .p3-gp .rp,
+.p3-app.dark .p3-gp-prog .bar i,
+.p3-app.dark .p3-hero,
+.p3-app.dark .p3-logo i,
+.p3-app.dark .p3-nav button.on,
+.p3-app.dark .p3-pk-left .dd button.on .oi,
+.p3-app.dark .p3-pk-left .sh > i,
+.p3-app.dark .p3-pk-left .sh > i.dn,
+.p3-app.dark .p3-pk-util .bt.p,
+.p3-app.dark .p3-pk-win .bd.p,
+.p3-app.dark .p3-pk-win .bp,
+.p3-app.dark .p3-pk-win .p3-pk-detail .act .dl,
+.p3-app.dark .p3-pk-win .pg i,
+.p3-app.dark .p3-pk-win .stp button.dn i,
+.p3-app.dark .p3-pk-win .stp button.on i,
+.p3-app.dark .p3-pk-win .wl,
+.p3-app.dark .p3-po .adv input:checked + .tg,
+.p3-app.dark .p3-po .chp.on .cb,
+.p3-app.dark .p3-po input:checked + .cb,
+.p3-app.dark .p3-pr .bar2 i,
+.p3-app.dark .p3-pr .gn.act,
+.p3-app.dark .p3-pr .gn.done,
+.p3-app.dark .p3-pr .gn.failed,
+.p3-app.dark .p3-pr .pb i,
+.p3-app.dark .p3-pr .st.done u,
+.p3-app.dark .p3-pr .st.failed u,
+.p3-app.dark .p3-pr .st.skipped u,
+.p3-app.dark .p3-pr-fl .dotp,
+.p3-app.dark .p3-pr-lay .p3-po-btn .ic,
+.p3-app.dark .p3-pr-match .hud u,
+.p3-app.dark .p3-pr-rsz:focus-visible i,
+.p3-app.dark .p3-pr-rsz:hover i,
+.p3-app.dark .p3-q-c .lv i.f,
+.p3-app.dark .p3-q-c .tag,
+.p3-app.dark .p3-q-o.on .cb,
+.p3-app.dark .p3-rp .bar2 .b i,
+.p3-app.dark .p3-rp .cols div,
+.p3-app.dark .p3-rp .cols div.w,
+.p3-app.dark .p3-rp-side .bar2 .b i,
+.p3-app.dark .p3-rp-side .issue u,
+.p3-app.dark .p3-rp-side .issue u.g,
+.p3-app.dark .p3-rp-side .issue u.i,
+.p3-app.dark .p3-rs-sum .tm .r i,
+.p3-app.dark .p3-rv-leg .ramp,
+.p3-app.dark .p3-tj-dlg .p3-tj-danger,
+.p3-app.dark .p3-tj-seg button.on,
+.p3-app.dark .rcard .rb i,
+.p3-app.dark .rcard.gd .h span,
+.p3-app.dark .scene-hud-dot,
+.p3-app.dark .scene-hud.live .scene-hud-dot,
+.p3-app.dark .scene-marker-dot,
+.p3-app.dark .sh .bar i,
+.p3-app.dark .sh .bar.bad i,
+.p3-app.dark .sh .bar.warn i,
+.p3-app.dark :is(.p3-gp, .p3-gx) .big .hn.ok { filter: invert(1) hue-rotate(180deg); }
+/* Inside the hero (already flipped back as a whole) nothing is flipped a second time. */
+.p3-app.dark .p3-hero * { filter: none !important; }
+
+/* p3-map-true-colour: maps must keep real satellite/street colours in night mode.
+   One counter-filter on the whole Leaflet container (tiles + canvas + markers),
+   so nothing inside is filtered twice or composited separately. */
+.p3-app.dark .leaflet-container { filter: invert(1) hue-rotate(180deg); }
+.p3-app.dark .leaflet-container img,
+.p3-app.dark .leaflet-container canvas,
+.p3-app.dark .leaflet-container svg image { filter: none; }
+/* Pop-up dimmers: drawn light before the flip so they come out dark. */
+.p3-app.dark .p3-scrim, .p3-app.dark .p3-q-scrim, .p3-app.dark .p3-po-scrim, .p3-app.dark .p3-tj-scrim,
+.p3-app.dark .p3-modal-backdrop, .p3-app.dark .p3-report-backdrop, .p3-app.dark .wizard-overlay { background: rgba(228, 234, 246, 0.5); }
+.p3-app.dark .p3-tj-scrim.dark { background: rgba(245, 247, 252, 0.88); }
+
+/* p3-layers-white: Layers panel text is white in night mode (colours are pre-inverted by the app-wide filter). */
+.p3-app.dark .p3-pr-lay .p3-pr-ly { color: #000; }
+.p3-app.dark .p3-pr-lay .p3-pr-ly.dis { color: #1c1c1c; }
+.p3-app.dark .p3-pr-lay .p3-pr-ly .chev { color: #1c1c1c; }
+.p3-app.dark .p3-pr-lay h2 small,
+.p3-app.dark .p3-pr-lay .hint { color: #3a3f48; }
+
+/* Mandatory update check */
+.p3-update-banner {
+  position: absolute; left: 50%; top: 84px; transform: translateX(-50%); z-index: 60;
+  display: flex; align-items: center; gap: 14px;
+  background: rgba(20, 24, 36, 0.92); color: #fff; padding: 10px 18px; border-radius: 99px;
+  font-size: 13px; font-weight: 500; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+.p3-update-banner a { color: #7db4ff; font-weight: 700; text-decoration: none; }
+.p3-update-banner button { color: rgba(255, 255, 255, 0.6); font-size: 18px; line-height: 1; padding: 0 2px; }
+.p3-update-banner button:hover { color: #fff; }
+
+.p3-update-block {
+  position: fixed; inset: 0; z-index: 999;
+  display: grid; place-items: center;
+  background: rgba(10, 14, 24, 0.72);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.p3-update-card { max-width: 420px; padding: 32px; text-align: center; }
+.p3-update-card h2 { margin: 0 0 12px; font-size: 20px; color: var(--p3-bad); }
+.p3-update-card p { margin: 0 0 16px; color: var(--p3-ink); font-size: 14px; line-height: 1.5; }
+.p3-update-card .p3-update-notes { color: var(--p3-mute); font-size: 13px; }
+.p3-update-btn {
+  display: inline-block; background: var(--p3-blue); color: #fff; font-weight: 700;
+  padding: 12px 24px; border-radius: 99px; text-decoration: none; font-size: 14px;
+}
+
+/* ---- Login / approval screen ---- */
+.p3-auth {
+  position: fixed; inset: 0; z-index: 998; display: grid; place-items: center; place-items: safe center; overflow-y: auto;
+  background: rgba(232, 237, 245, 0.92);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.p3-auth-card { width: min(440px, calc(100% - 48px)); padding: 30px 32px 26px; }
+.p3-auth-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; margin-bottom: 18px; }
+.p3-auth-brand img { width: 26px; height: 26px; border-radius: 7px; display: block; }
+.p3-auth-card h2 { margin: 0 0 6px; font-size: 22px; color: var(--p3-ink); }
+.p3-auth-sub { margin: 0 0 18px; color: var(--p3-mute); font-size: 14px; line-height: 1.5; }
+.p3-auth-stack { display: grid; gap: 10px; }
+.p3-app .p3-auth-btn {
+  display: flex; align-items: center; justify-content: center; width: 100%;
+  padding: 12px 18px; border-radius: 99px; font-size: 14px; font-weight: 700;
+  background: var(--p3-blue); color: #fff;
+}
+.p3-app .p3-auth-btn.alt { background: rgba(255, 255, 255, 0.85); color: var(--p3-ink); border: 1px solid var(--p3-line); }
+.p3-app .p3-auth-btn:disabled { opacity: 0.55; cursor: default; }
+.p3-auth-or { display: flex; align-items: center; gap: 10px; color: var(--p3-mute); font-size: 12px; margin: 14px 0; }
+.p3-auth-or::before, .p3-auth-or::after { content: ""; flex: 1; height: 1px; background: var(--p3-line); }
+.p3-auth-field {
+  width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--p3-line);
+  background: rgba(255, 255, 255, 0.9); color: var(--p3-ink); font: inherit; font-size: 14px;
+}
+.p3-auth-field:focus { outline: 2px solid var(--p3-blue); outline-offset: 0; }
+textarea.p3-auth-field { resize: vertical; min-height: 96px; }
+.p3-auth-choice { display: grid; gap: 10px; }
+.p3-app .p3-auth-choice-btn {
+  display: grid; align-content: start; gap: 4px; text-align: left; padding: 12px 14px; border-radius: 14px; cursor: pointer;
+  border: 1.5px solid var(--p3-line); background: rgba(255, 255, 255, 0.85); color: var(--p3-ink);
+}
+.p3-app .p3-auth-choice-btn b { font-size: 14px; }
+.p3-app .p3-auth-choice-btn span { font-size: 12px; font-weight: 400; line-height: 1.4; color: var(--p3-mute); }
+.p3-app .p3-auth-choice-btn .p3-auth-perk { display: flex; gap: 7px; color: var(--p3-ink); }
+.p3-app .p3-auth-choice-btn .p3-auth-perk::before { content: "\2713"; color: var(--p3-blue); font-weight: 700; }
+.p3-app .p3-auth-choice-btn .p3-auth-perk:nth-of-type(2) { margin-top: 4px; }
+.p3-app .p3-auth-choice-btn.on { border-color: var(--p3-blue); background: rgba(10, 100, 232, 0.08); box-shadow: 0 0 0 1px var(--p3-blue) inset; }
+textarea.p3-auth-field.p3-auth-note { min-height: 64px; }
+.p3-auth-links { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-size: 13px; color: var(--p3-mute); }
+.p3-app .p3-auth-link { color: var(--p3-blue); font-weight: 600; font-size: 13px; padding: 4px 2px; }
+.p3-app .p3-auth-link:disabled { opacity: 0.5; cursor: default; }
+.p3-auth-err { margin: 12px 0 0; color: var(--p3-bad); font-size: 13px; line-height: 1.45; }
+.p3-auth-info { margin: 16px 0 0; padding: 10px 12px; border-radius: 12px; background: rgba(10, 100, 232, 0.06); color: var(--p3-ink); font-size: 12.5px; line-height: 1.55; }
+.p3-auth-icon { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 12px; background: rgba(10, 100, 232, 0.1); color: var(--p3-blue); }
+.p3-auth-icon.bad { background: rgba(210, 58, 64, 0.1); color: var(--p3-bad); }
+.p3-auth-wait { display: flex; gap: 14px; align-items: center; font-size: 14px; line-height: 1.5; margin-bottom: 14px; color: var(--p3-ink); }
+.p3-auth-spin { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--p3-line); border-top-color: var(--p3-blue); animation: p3-auth-spin 0.9s linear infinite; flex: none; }
+@keyframes p3-auth-spin { to { transform: rotate(360deg); } }
+.p3-foot .p3-acct { max-width: none; overflow: visible; gap: 8px; flex: none; }
+.p3-foot .p3-acct-txt { max-width: 330px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p3-app .p3-acct-out { flex: none; display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; padding: 7px 14px; border-radius: 99px; background: #e5262d; color: #fff; font-weight: 700; font-size: 12.5px; white-space: nowrap; box-shadow: 0 3px 10px rgba(229, 38, 45, 0.35); cursor: pointer; }
+.p3-app .p3-acct-out:hover { background: #cf1f26; }
+.p3-app.dark .p3-acct-out { filter: invert(1) hue-rotate(180deg); }
+
+/* p3-output-pics: the output pictures (Processing quality dialog, Results list) are CSS backgrounds,
+   not <img>, so the night-mode flip inverted them into dark negatives. Flip them back like photos. */
+.p3-app.dark .p3-q-o .pic,
+.p3-app.dark .p3-rs-it .th:not(.ic) { filter: invert(1) hue-rotate(180deg); }
+.p3-app.dark .p3-q-o:not(.on) .pic { filter: invert(1) hue-rotate(180deg) grayscale(1); }
+.p3-app.dark .p3-rs-it.off .th:not(.ic) { filter: invert(1) hue-rotate(180deg) grayscale(1); }
+
+.p3-auth-field.p3-auth-code { text-align: center; font-size: 22px; letter-spacing: 0.35em; font-weight: 700; }
+
+/* Terms / Privacy pop-up */
+.p3-legal-back { position: fixed; inset: 0; z-index: 2000; background: rgba(10, 16, 30, 0.55); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.p3-legal { width: min(760px, 100%); max-height: min(86vh, 760px); display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: #ffffff; color: #1b2438; }
+.p3-legal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px 0 14px; border-bottom: 1px solid #e3e8f2; }
+.p3-legal-tabs { display: flex; gap: 4px; }
+.p3-legal-tabs button { border: 0; background: transparent; padding: 10px 14px; font-size: 13px; font-weight: 600; color: #5b6784; cursor: pointer; border-bottom: 2px solid transparent; }
+.p3-legal-tabs button.on { color: #1f5bff; border-bottom-color: #1f5bff; }
+.p3-legal-x { border: 0; background: transparent; color: #5b6784; cursor: pointer; padding: 6px; border-radius: 8px; }
+.p3-legal-x:hover { background: #eef1f8; }
+.p3-legal-body { padding: 18px 24px 26px 24px; overflow-y: auto; font-size: 13.5px; line-height: 1.65; }
+.p3-legal-body h2 { margin: 0 0 4px 0; font-size: 20px; }
+.p3-legal-body h3 { margin: 22px 0 6px 0; font-size: 14.5px; }
+.p3-legal-body p { margin: 0 0 9px 0; color: #34405c; }
+.p3-legal-body ul { margin: 0 0 9px 18px; padding: 0; color: #34405c; }
+.p3-legal-meta { font-size: 12px; color: #7a86a3; margin-bottom: 14px; }
+.p3-auth-agree { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; line-height: 1.5; color: #46526e; text-align: left; }
+.p3-auth-agree input { margin-top: 3px; flex: none; width: 16px; height: 16px; }
+
+/* BETA tag above the GPS-PPK button */
+.p3-app .p3-hasbeta { position: relative; overflow: visible; }
+.p3-app .p3-beta { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); font-size: 9px; font-weight: 800; letter-spacing: 0.8px; line-height: 1.3; color: #fff; background: #e5262d; padding: 1.5px 7px; border-radius: 99px; box-shadow: 0 2px 6px rgba(229, 38, 45, 0.4); pointer-events: none; z-index: 2; }
+.p3-app.dark .p3-beta { filter: invert(1) hue-rotate(180deg); }
+
+/* Footer Help pop-up */
+.p3-help { width: min(460px, 100%); }
+.p3-help-title { display: inline-flex; align-items: center; gap: 8px; padding: 10px 6px; font-size: 14px; font-weight: 700; color: #1f5bff; }
+.p3-help-mail { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 6px 0 14px 0; padding: 12px 14px; border-radius: 12px; background: #eef3ff; color: #1b2438; font-size: 14px; }
+.p3-help-mail strong { word-break: break-all; }
+.p3-help-mail button { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; border: 0; padding: 6px 12px; border-radius: 99px; background: #1f5bff; color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; }

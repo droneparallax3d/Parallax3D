@@ -1,0 +1,345 @@
+/* Pearl step bar: wide glass bar, round nodes, labels below, long connectors. */
+html body .dash-shell.p3-pdf .p3-stepbar {
+  display: flex !important; align-items: flex-start !important; justify-content: space-between !important;
+  width: min(100%, 760px) !important; height: 76px !important; padding: 12px 28px 0 !important; box-sizing: border-box !important;
+  border-radius: 18px !important; background: rgba(250, 251, 253, 0.88) !important;
+}
+html body .dash-shell.p3-pdf .p3-stepbar .p3-step {
+  position: relative; flex: 1 1 0 !important; min-width: 0; width: auto !important; height: auto !important;
+  flex-direction: column !important; align-items: center !important; justify-content: flex-start !important; gap: 6px !important;
+  padding: 0 !important; background: transparent !important; border-radius: 0 !important; color: #8a92a0 !important; text-align: center;
+}
+html body .dash-shell.p3-pdf .p3-stepbar .p3-step > span {
+  width: 38px !important; height: 38px !important; border-radius: 50% !important; background: #eef0f4 !important;
+  color: #8a92a0 !important; position: relative; z-index: 2;
+}
+html body .dash-shell.p3-pdf .p3-stepbar .p3-step > span svg { width: 19px !important; height: 19px !important; }
+html body .dash-shell.p3-pdf .p3-stepbar .p3-step strong { font-size: 12px !important; height: auto !important; font-weight: 600 !important; color: inherit; }
+html body .dash-shell.p3-pdf .p3-stepbar .p3-step .p3-step-line {
+  position: absolute; top: 18px; right: calc(50% + 19px); left: calc(-50% + 19px); width: auto !important; height: 3px !important;
+  margin: 0 !important; border-radius: 2px; background: #dfe3ea; z-index: 1;
+}
+html body .dash-shell.p3-pdf .p3-stepbar .p3-step.completed { color: var(--pa-ok) !important; }
+html body .dash-shell.p3-pdf .p3-stepbar .p3-step.completed > span { background: var(--pa-ok) !important; color: #fff !important; }
+html body .dash-shell.p3-pdf .p3-stepbar .p3-step.completed .p3-step-line { background: var(--pa-ok) !important; }
+html body .dash-shell.p3-pdf .p3-stepbar .p3-step.running { color: var(--pa-acc) !important; background: transparent !important; padding: 0 !important; }
+html body .dash-shell.p3-pdf .p3-stepbar .p3-step.running > span {
+  background: var(--pa-acc) !important; color: #fff !important; box-shadow: 0 0 0 5px rgba(10, 102, 232, 0.18);
+}
+html body .dash-shell.p3-pdf .p3-stepbar .p3-step.running .p3-step-line { background: var(--pa-ok) !important; }
+html body .dash-shell.p3-pdf .p3-stepbar .p3-step.running + .p3-step .p3-step-line { background: linear-gradient(90deg, var(--pa-acc), #dfe3ea) !important; }
+html body .dash-shell.p3-pdf .p3-stepbar .p3-step.failed { color: var(--pa-bad) !important; }
+html body .dash-shell.p3-pdf .p3-stepbar .p3-step.failed > span { background: var(--pa-bad) !important; color: #fff !important; }
+
+/* Stop progress button: red outline, red fill grows with real progress */
+html body .dash-shell.p3-pdf .p3-pipe-side .p3-stop.p3-stop-prog { position: relative; overflow: hidden; }
+html body .dash-shell.p3-pdf .p3-stop-prog .p3-stop-fill { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(210, 58, 64, 0.16); transition: width .6s ease; }
+html body .dash-shell.p3-pdf .p3-stop-prog .p3-stop-label { position: relative; display: inline-flex; align-items: center; gap: 8px; }
+html body .p3-confirm .dash-primary.p3-danger { background: var(--pa-bad) !important; box-shadow: 0 8px 20px rgba(210, 58, 64, 0.32) !important; }
+
+/* Trajectory | Ray cloud toggle (top-left of the map) */
+html body .dash-shell.p3-pdf .p3-viewtoggle {
+  position: absolute; top: 96px; left: 16px; z-index: 35; display: inline-flex; padding: 4px; gap: 2px; border-radius: 999px;
+  background: rgba(250, 251, 253, 0.9); backdrop-filter: blur(16px); box-shadow: 0 4px 16px rgba(25, 40, 75, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.75);
+}
+html body .dash-shell.p3-pdf .p3-viewtoggle button {
+  height: 32px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--pa-ink-2); font: inherit; font-size: 13px; font-weight: 620; cursor: pointer;
+}
+html body .dash-shell.p3-pdf .p3-viewtoggle button.on { background: var(--pa-acc); color: #fff; box-shadow: 0 3px 10px rgba(10, 102, 232, 0.32); }
+
+/* Processing complete (Pearl p4): compact centred card */
+html body .p3-done.p3-done2 { width: 460px; padding: 30px 28px 20px; text-align: center; background: rgba(250, 251, 253, 0.97); }
+html body .p3-done2 .p3-done-ico { width: 64px; height: 64px; border-radius: 20px; margin: 0 auto 14px; background: linear-gradient(145deg, #1f9d6c, #17845A); color: #fff; box-shadow: 0 0 0 8px rgba(23, 132, 90, 0.14), 0 10px 24px rgba(23, 132, 90, 0.35); }
+html body .p3-done2 .p3-done-ico svg { width: 30px; height: 30px; }
+html body .p3-done2 h2 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+html body .p3-done2 .p3-done-sub { margin: 6px 0 18px; font-size: 13.5px; color: var(--pa-mut); }
+html body .p3-done2 .p3-done-sub b { color: var(--pa-ink); font-weight: 650; }
+html body .p3-done2 .p3-done-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 14px; }
+html body .p3-done2 .p3-done-stats > div { padding: 12px 8px; border-radius: 16px; }
+html body .p3-done2 .p3-done-stats small { margin: 0 0 4px; font-size: 12px; color: var(--pa-mut); }
+html body .p3-done2 .p3-done-stats b { font-size: 18px; }
+html body .p3-done2 .p3-done-warn { display: flex; align-items: center; justify-content: space-between; margin: 0 0 16px; padding: 11px 14px; border-radius: 12px; background: #fff6e5; box-shadow: inset 0 0 0 1px #f3deb0; color: #8a5a00; font-size: 13px; font-weight: 600; }
+html body .p3-done2 .p3-done-warn button { border: 0; background: transparent; color: var(--pa-acc); font: inherit; font-weight: 650; cursor: pointer; }
+html body .p3-done2 .p3-done-open { text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pa-mut); margin-bottom: 10px; }
+html body .p3-done2 .p3-done-tiles { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 20px; }
+html body .p3-done2 .p3-done-tiles button { border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; font: inherit; }
+html body .p3-done2 .p3-done-tiles button:disabled { opacity: 0.4; cursor: default; }
+html body .p3-done2 .p3-done-tiles span { position: relative; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: #fff; color: var(--pa-acc); box-shadow: 0 2px 8px rgba(25, 40, 75, 0.1), 0 0 0 1px var(--pa-ring); }
+html body .p3-done2 .p3-done-tiles span > svg { width: 21px; height: 21px; }
+html body .p3-done2 .p3-done-tiles span i { position: absolute; top: -5px; right: -5px; width: 16px; height: 16px; border-radius: 50%; background: var(--pa-ok); color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff; }
+html body .p3-done2 .p3-done-tiles span i svg { width: 10px; height: 10px; stroke-width: 3.4; }
+html body .p3-done2 .p3-done-tiles em { font-style: normal; font-size: 10.5px; font-weight: 560; color: var(--pa-ink-2); white-space: nowrap; }
+html body .p3-done2 .p3-done-tiles button:not(:disabled):hover span { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(25, 40, 75, 0.16), 0 0 0 1px var(--pa-acc); }
+html body .p3-done2 .p3-done-actions { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; }
+html body .p3-done2 .p3-done-actions button { height: 48px; border-radius: 999px !important; border: 0 !important; font: inherit; font-weight: 650; font-size: 15px; cursor: pointer; }
+html body .p3-done2 .p3-done-actions .dash-primary { background: linear-gradient(90deg, #0a66e8, #2a9df0) !important; color: #fff !important; box-shadow: 0 10px 24px rgba(10, 102, 232, 0.32) !important; }
+html body .p3-done2 .p3-done-actions .dash-secondary { background: #fff !important; color: var(--pa-ink) !important; box-shadow: 0 0 0 1px var(--pa-ring-strong) !important; }
+html body .p3-done2 .p3-done-close { margin-top: 12px; border: 0; background: transparent; color: var(--pa-mut); font: inherit; font-size: 13px; cursor: pointer; }
+
+/* ---- Results page (Pearl p5/p7) ---------------------------------------- */
+html body .dash-shell.p3-pdf .p3-results-top { display: none !important; }
+html body .dash-shell.p3-pdf .p3-results-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 16px; align-content: start; }
+html body .dash-shell.p3-pdf .p3-rcard { grid-column: span 2; padding: 10px 10px 12px; border-radius: 26px; }
+html body .dash-shell.p3-pdf .p3-rcard-ortho { grid-column: span 6; }
+html body .dash-shell.p3-pdf .p3-rcard-dense { grid-column: span 4; }
+html body .dash-shell.p3-pdf .p3-rcard-ortho .p3-rcard-img,
+html body .dash-shell.p3-pdf .p3-rcard-dense .p3-rcard-img { height: 300px; }
+html body .dash-shell.p3-pdf .p3-rcard:not(.p3-rcard-ortho):not(.p3-rcard-dense) .p3-rcard-img { height: 260px; }
+html body .dash-shell.p3-pdf .p3-rcard-img { border-radius: 18px; }
+html body .dash-shell.p3-pdf .p3-rcard-ok { position: absolute; top: 10px; right: 10px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--pa-ok); color: #fff; box-shadow: 0 0 0 2.5px #fff; }
+html body .dash-shell.p3-pdf .p3-rcard-ok svg { width: 12px; height: 12px; stroke-width: 3.2; }
+html body .dash-shell.p3-pdf .p3-rcard-primary { position: absolute; top: 10px; left: 10px; padding: 4px 11px; border-radius: 999px; background: var(--pa-acc); color: #fff; font-size: 11.5px; font-weight: 650; }
+/* title above meta, round buttons at the right */
+html body .dash-shell.p3-pdf .p3-rcard { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 8px; }
+html body .dash-shell.p3-pdf .p3-rcard-img { grid-column: 1 / -1; }
+html body .dash-shell.p3-pdf .p3-rcard-head { grid-column: 1; grid-row: 2; padding: 14px 6px 0; }
+html body .dash-shell.p3-pdf .p3-rcard-head > svg, html body .dash-shell.p3-pdf .p3-rcard-head > i { display: none; }
+html body .dash-shell.p3-pdf .p3-rcard-head .p3-rcard-go { display: none; }
+html body .dash-shell.p3-pdf .p3-rcard-foot { grid-column: 1; grid-row: 3; padding: 0 6px; }
+html body .dash-shell.p3-pdf .p3-rcard-foot .p3-round { position: absolute; }
+html body .dash-shell.p3-pdf .p3-rcard { position: relative; }
+html body .dash-shell.p3-pdf .p3-rcard-foot .p3-round { right: 14px; bottom: 14px; width: 32px; height: 32px; }
+html body .dash-shell.p3-pdf .p3-rcard-foot .p3-rcard-folder { display: none; }
+/* report placeholder */
+html body .dash-shell.p3-pdf .p3-rcard-paper { position: relative; width: 62%; height: 72%; border-radius: 8px; background: #fff; box-shadow: 0 6px 18px rgba(25, 40, 75, 0.12); display: flex; flex-direction: column; gap: 9px; padding: 16px 14px; box-sizing: border-box; }
+html body .dash-shell.p3-pdf .p3-rcard-img > span.p3-rcard-paper { width: 62%; height: 72%; border-radius: 8px; background: #fff; color: inherit; display: flex; }
+html body .dash-shell.p3-pdf .p3-rcard-paper b { display: block; width: 40%; height: 6px; border-radius: 3px; background: var(--pa-acc); }
+html body .dash-shell.p3-pdf .p3-rcard-paper u { display: block; height: 4px; border-radius: 2px; background: #d9dee6; text-decoration: none; }
+html body .dash-shell.p3-pdf .p3-rcard-paper u:nth-child(3) { width: 80%; }
+html body .dash-shell.p3-pdf .p3-rcard-paper u:nth-child(5) { width: 60%; }
+/* panel buttons */
+html body .dash-shell.p3-pdf .p3-rside-actions { display: grid; gap: 8px; margin: 4px 0 22px; }
+html body .dash-shell.p3-pdf .p3-rside-actions button { height: 46px; border-radius: 999px !important; border: 0 !important; font: inherit; font-weight: 650; font-size: 14.5px; cursor: pointer; }
+html body .dash-shell.p3-pdf .p3-rside-actions button:disabled { opacity: 0.5; cursor: default; }
+html body .dash-shell.p3-pdf .p3-rside-actions .dash-primary { background: linear-gradient(90deg, #0a66e8, #2a9df0) !important; color: #fff !important; box-shadow: 0 10px 22px rgba(10, 102, 232, 0.3) !important; }
+html body .dash-shell.p3-pdf .p3-rside-actions .dash-secondary { background: #fff !important; color: var(--pa-ink) !important; box-shadow: 0 0 0 1px var(--pa-ring-strong) !important; }
+
+/* ---- Results menu (Pearl p7): one column, green dots ---------------------- */
+html body .dash-shell.p3-pdf .p3-mega { width: 300px !important; padding: 14px 12px 12px !important; }
+html body .dash-shell.p3-pdf .p3-mega::before { content: "RESULTS"; display: block; padding: 0 8px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--pa-mut); }
+html body .dash-shell.p3-pdf .p3-mega-overview, html body .dash-shell.p3-pdf .p3-mega-item { height: 50px !important; gap: 12px !important; }
+html body .dash-shell.p3-pdf .p3-mega-grid { grid-template-columns: 1fr !important; gap: 2px !important; margin-top: 2px; }
+html body .dash-shell.p3-pdf .p3-mega-overview small, html body .dash-shell.p3-pdf .p3-mega-item small { display: block !important; font-size: 11.5px; font-weight: 500; color: var(--pa-mut) !important; margin-top: 1px; }
+html body .dash-shell.p3-pdf .p3-mega-overview span, html body .dash-shell.p3-pdf .p3-mega-item span { display: flex; flex-direction: column; flex: 1; text-align: left; min-width: 0; }
+html body .dash-shell.p3-pdf .p3-mega-overview > svg { width: 36px; height: 36px; padding: 9px; box-sizing: border-box; border-radius: 12px; background: rgba(21, 26, 34, 0.05); }
+html body .dash-shell.p3-pdf .p3-mega-item.active > svg { background: var(--pa-acc); color: #fff !important; }
+html body .dash-shell.p3-pdf .p3-mega-item.active strong { color: var(--pa-acc) !important; }
+html body .dash-shell.p3-pdf .p3-mega-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pa-ok); flex: none; margin-right: 4px; }
+html body .dash-shell.p3-pdf .p3-mega-overview em { margin-left: auto; }
+
+/* ---- Viewer header (Pearl p8-p14): Results back, title, Next, Open folder ---- */
+html body .dash-shell.p3-pdf { --pv-shift: 72px; }
+html body .dash-shell.p3-pdf .p3-vhead {
+  position: fixed; z-index: 45; top: 92px; left: var(--pdf-side); right: calc(var(--pdf-side) + var(--pdf-right) + 20px); height: 56px; box-sizing: border-box;
+  display: flex; align-items: center; gap: 12px; padding: 0 8px 0 8px; border-radius: 28px;
+  background: rgba(250, 251, 253, 0.9); backdrop-filter: blur(20px); box-shadow: 0 6px 20px rgba(25, 40, 75, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.75);
+}
+html body .dash-shell.p3-pdf .p3-vhead button { border: 0; font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: 999px; font-weight: 620; font-size: 14px; }
+html body .dash-shell.p3-pdf .p3-vhead button svg { width: 16px; height: 16px; }
+html body .dash-shell.p3-pdf .p3-vhead-back { background: #fff; color: var(--pa-ink); box-shadow: 0 0 0 1px var(--pa-ring-strong); }
+html body .dash-shell.p3-pdf .p3-vhead-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(10, 102, 232, 0.12); color: var(--pa-acc); }
+html body .dash-shell.p3-pdf .p3-vhead-ico svg { width: 20px; height: 20px; }
+html body .dash-shell.p3-pdf .p3-vhead-title { display: flex; flex-direction: column; min-width: 0; }
+html body .dash-shell.p3-pdf .p3-vhead-title b { font-size: 16px; font-weight: 650; color: var(--pa-ink); line-height: 1.15; }
+html body .dash-shell.p3-pdf .p3-vhead-title small { font-size: 12px; color: var(--pa-mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .dash-shell.p3-pdf .p3-vhead-spacer { flex: 1; }
+html body .dash-shell.p3-pdf .p3-vhead-next { background: transparent; color: var(--pa-ink-2); }
+html body .dash-shell.p3-pdf .p3-vhead-next:hover { background: rgba(10, 102, 232, 0.08); color: var(--pa-acc); }
+html body .dash-shell.p3-pdf .p3-vhead-folder { background: var(--pa-acc); color: #fff; box-shadow: 0 6px 16px rgba(10, 102, 232, 0.3); }
+/* existing floating chrome moves below the header */
+html body .dash-shell.p3-pdf .dash-model3d-layers,
+html body .dash-shell.p3-pdf .p3-vtitle-pill,
+html body .dash-shell.p3-pdf .dash-model3d-layers.p3-vtitle { top: calc(92px + var(--pv-shift)) !important; }
+html body .dash-shell.p3-pdf .p3-vtools { top: calc(96px + var(--pv-shift)); }
+html body .dash-shell.p3-pdf .p3-vrail,
+html body .dash-shell.p3-pdf .dash-model3d-canvas .scene-viewcube-toolbar { top: calc(164px + var(--pv-shift)) !important; }
+
+/* ---- Orthomosaic window (Pearl p10) ------------------------------------- */
+html body .dash-shell.p3-pdf.p3-scr-orthomosaic .p3-vtitle,
+html body .dash-shell.p3-pdf.p3-scr-orthomosaic .p3-vtools { display: none !important; }
+html body .dash-shell.p3-pdf .p3-vside-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 14px; }
+html body .dash-shell.p3-pdf .p3-vside-head small { display: block; font-size: 12px; color: var(--pa-mut); }
+html body .dash-shell.p3-pdf .p3-vside-head h2 { margin: 0 !important; font-size: 20px !important; font-weight: 700 !important; letter-spacing: -0.3px; }
+html body .dash-shell.p3-pdf .p3-ortho-side .p3-rside-tiles { margin-bottom: 18px; }
+html body .dash-shell.p3-pdf .p3-ortho-side .p3-rside-tiles b { font-size: 19px; }
+html body .dash-shell.p3-pdf .p3-switches { display: flex; flex-direction: column; margin-bottom: 10px; }
+html body .dash-shell.p3-pdf .p3-switches label { position: relative; display: flex; align-items: center; gap: 12px; height: 40px; font-size: 14.5px; font-weight: 520; color: var(--pa-ink); cursor: pointer; }
+html body .dash-shell.p3-pdf .p3-switches label.off { opacity: 0.45; cursor: default; }
+html body .dash-shell.p3-pdf .p3-switches label svg { width: 17px; height: 17px; color: var(--pa-ink-2); }
+html body .dash-shell.p3-pdf .p3-switches label span { flex: 1; }
+html body .dash-shell.p3-pdf .p3-switches input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: inherit; }
+html body .dash-shell.p3-pdf .p3-switches i { position: relative; width: 42px; height: 24px; border-radius: 999px; background: rgba(21, 26, 34, 0.14); transition: background .15s; flex: none; }
+html body .dash-shell.p3-pdf .p3-switches i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); transition: transform .15s; }
+html body .dash-shell.p3-pdf .p3-switches input:checked ~ i { background: var(--pa-acc); }
+html body .dash-shell.p3-pdf .p3-switches input:checked ~ i::after { transform: translateX(18px); }
+html body .dash-shell.p3-pdf .p3-export-primary { margin-top: auto; height: 48px; border: 0; border-radius: 999px; background: linear-gradient(90deg, #0a66e8, #2a9df0); color: #fff; font: inherit; font-weight: 650; font-size: 15px; cursor: pointer; box-shadow: 0 10px 22px rgba(10, 102, 232, 0.3); }
+html body .dash-shell.p3-pdf .p3-export-primary:disabled { opacity: 0.5; cursor: default; }
+
+/* ---- Point cloud window (Pearl p8): light canvas, hide the old title pill ---- */
+html body .dash-shell.p3-pdf.p3-scr-model_3d .dash-model3d-layers.p3-vtitle { display: none !important; }
+html body .dash-shell.p3-pdf.p3-scr-model_3d .dash-model3d-card { background: radial-gradient(1200px 800px at 50% 40%, #f6f8fb, #e4e9f0) !important; }
+html body .dash-shell.p3-pdf.p3-scr-model_3d .p3-ortho-side .p3-rside-tiles { margin-bottom: 18px; }
+
+/* ---- DSM / DTM window (Pearl p9/p11) ------------------------------------- */
+html body .dash-shell.p3-pdf.p3-scr-dsm_dem .p3-vtools { display: none !important; }
+html body .dash-shell.p3-pdf.p3-scr-dsm_dem .p3-legendchip { left: auto; right: calc(var(--pdf-side) + var(--pdf-right) + 20px); bottom: 158px; }
+
+/* ---- Report window (Pearl p14) ------------------------------------------- */
+html body .p3-report-backdrop.p3-report-backdrop-win { position: fixed; inset: 80px 0 76px 0; z-index: 2000; background: #e9edf2 !important; backdrop-filter: none !important; display: block; padding: 0; }
+html body .p3-report-win { position: fixed; top: 92px; left: 24px; right: 24px; bottom: 84px; display: flex; flex-direction: column; gap: 14px; font-family: var(--pa-font); color: var(--pa-ink); }
+html body .p3-report-win .p3-vhead { position: relative; top: auto; left: auto; right: auto; flex: none; z-index: 2; background: rgba(250, 251, 253, 0.96); display: flex; align-items: center; gap: 12px; height: 56px; box-sizing: border-box; padding: 0 8px; border-radius: 28px; box-shadow: 0 6px 20px rgba(25, 40, 75, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.75); }
+html body .p3-report-win .p3-vhead button { border: 0; font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: 999px; font-weight: 620; font-size: 14px; }
+html body .p3-report-win .p3-vhead button svg { width: 16px; height: 16px; }
+html body .p3-report-win .p3-vhead-back { background: #fff; color: var(--pa-ink); box-shadow: 0 0 0 1px var(--pa-ring-strong); }
+html body .p3-report-win .p3-vhead-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(10, 102, 232, 0.12); color: var(--pa-acc); }
+html body .p3-report-win .p3-vhead-ico svg { width: 20px; height: 20px; }
+html body .p3-report-win .p3-vhead-title { display: flex; flex-direction: column; min-width: 0; }
+html body .p3-report-win .p3-vhead-title b { font-size: 16px; font-weight: 650; line-height: 1.15; }
+html body .p3-report-win .p3-vhead-title small { font-size: 12px; color: var(--pa-mut); }
+html body .p3-report-win .p3-vhead-spacer { flex: 1; }
+html body .p3-report-win .p3-vhead-next { background: transparent; color: var(--pa-ink-2); }
+html body .p3-report-win .p3-vhead-folder { background: var(--pa-acc); color: #fff; box-shadow: 0 6px 16px rgba(10, 102, 232, 0.3); }
+html body .p3-rep-body { flex: 1; min-height: 0; display: flex; gap: 16px; }
+html body .p3-rep-paper { flex: 1; min-width: 0; display: flex; justify-content: center; border-radius: 26px; background: rgba(228, 233, 240, 0.9); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7); padding: 16px; overflow: hidden; }
+html body .p3-rep-paper iframe { width: min(100%, 860px); height: 100%; border: 0; border-radius: 6px; background: #fff; box-shadow: 0 14px 40px rgba(25, 40, 75, 0.2); }
+html body .p3-rep-paper .dash-report-empty { align-self: center; }
+html body .p3-rep-side { width: 300px; flex: none; box-sizing: border-box; padding: 20px 18px; border-radius: 26px; background: rgba(250, 251, 253, 0.94); box-shadow: 0 8px 24px rgba(25, 40, 75, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.8); display: flex; flex-direction: column; gap: 10px; align-self: flex-start; }
+html body .p3-rep-side .p3-vside-head { margin-bottom: 4px; }
+html body .p3-rep-check { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--pa-ring); }
+html body .p3-rep-check > span { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; flex: none; color: #fff; background: var(--pa-ok); }
+html body .p3-rep-check.warn > span { background: #e8a50f; }
+html body .p3-rep-check > span svg { width: 14px; height: 14px; stroke-width: 3; }
+html body .p3-rep-check b { display: block; font-size: 14px; font-weight: 620; }
+html body .p3-rep-check small { font-size: 12px; color: var(--pa-mut); }
+html body .p3-rep-open { height: 46px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--pa-ring-strong); font: inherit; font-weight: 620; font-size: 14.5px; color: var(--pa-ink); display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+html body .p3-rep-open:disabled { opacity: 0.45; cursor: default; }
+html body .p3-rep-open svg { width: 16px; height: 16px; }
+
+/* ---- Contours window (Pearl p13) ----------------------------------------- */
+html body .dash-shell.p3-pdf.p3-scr-contours .dash-model3d-layers.p3-vtitle { display: none !important; }
+html body .dash-shell.p3-pdf .p3-contside .p3-rside-tiles b { font-size: 19px; }
+
+/* ==== Pipeline screen = Pearl design p1: full-width step bar, floating folder card, map tools ==== */
+/* numbered top nav */
+html body .dash-shell.p3-pdf .p3-nav-n {
+  font-style: normal; width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center; flex: none;
+  font-size: 11px; font-weight: 650; background: rgba(21, 26, 34, 0.08); color: var(--pa-ink-2); margin-right: 2px;
+}
+html body .dash-shell.p3-pdf .p3-topnav-item.active .p3-nav-n { background: var(--pa-acc); color: #fff; }
+
+/* step bar */
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline .dash-processing-screen > .dash-pipeline-stepper.p3-stepbar {
+  position: fixed !important; top: 94px !important; left: var(--pdf-side) !important; right: calc(var(--pdf-side) + var(--pdf-right) + 20px) !important;
+  width: auto !important; max-width: none !important; height: 126px !important; padding: 14px 40px 0 !important; border-radius: 30px !important;
+  background: rgba(250, 251, 253, 0.9) !important; backdrop-filter: blur(22px);
+  box-shadow: 0 10px 30px rgba(25, 40, 75, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.75) !important; z-index: 30 !important;
+}
+html body .dash-shell.p3-pdf.p3-pipe-live.p3-scr-processing_pipeline { --pdf-right: 0px !important; }
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline .p3-stepbar .p3-step { gap: 10px !important; }
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline .p3-stepbar .p3-step > span,
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline .p3-stepbar .p3-step.running > span,
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline .p3-stepbar .p3-step.pending > span {
+  width: 70px !important; height: 70px !important; border-radius: 20px !important; display: grid !important; place-items: center;
+  background: #fff !important; color: #6b7280 !important; box-shadow: 0 6px 18px rgba(25, 40, 75, 0.1), 0 0 0 1px rgba(21, 26, 34, 0.05) !important;
+}
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline .p3-stepbar .p3-step > span svg { width: 30px !important; height: 30px !important; }
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline .p3-stepbar .p3-step.completed > span {
+  background: linear-gradient(145deg, #1f9d6c, #17845A) !important; color: #fff !important; box-shadow: 0 8px 20px rgba(23, 132, 90, 0.32) !important;
+}
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline .p3-stepbar .p3-step.completed > span svg { width: 34px !important; height: 34px !important; stroke-width: 2.6; }
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline .p3-stepbar .p3-step.running > span {
+  background: linear-gradient(145deg, #2a8df5, #0a66e8) !important; color: #fff !important;
+  box-shadow: 0 0 0 7px rgba(10, 102, 232, 0.16), 0 10px 24px rgba(10, 102, 232, 0.4) !important;
+}
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline .p3-stepbar .p3-step.failed > span {
+  background: linear-gradient(145deg, #e5545a, #d23a40) !important; color: #fff !important; box-shadow: 0 8px 20px rgba(210, 58, 64, 0.32) !important;
+}
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline .p3-stepbar .p3-step strong { font-size: 14px !important; font-weight: 620 !important; height: auto !important; }
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline .p3-stepbar .p3-step .p3-step-line {
+  top: 31px !important; height: 8px !important; border-radius: 4px !important; background: #e2e6ed; overflow: hidden;
+  left: calc(-50% + 35px + 22px) !important; right: calc(50% + 35px + 22px) !important;
+}
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline .p3-stepbar .p3-step.completed .p3-step-line,
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline .p3-stepbar .p3-step.running .p3-step-line,
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline .p3-stepbar .p3-step.failed .p3-step-line { background: linear-gradient(90deg, #17845A, #0a66e8) !important; }
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline .p3-stepbar .p3-step.running + .p3-step .p3-step-line,
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline .p3-stepbar .p3-step.failed + .p3-step .p3-step-line { background: #e2e6ed !important; }
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline .p3-step-line b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: linear-gradient(90deg, #17845A, #0a66e8); transition: width .6s ease; }
+
+/* Trajectory | Ray cloud toggle: centred under the step bar */
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline .p3-viewtoggle { top: 244px !important; left: calc(50% - 90px) !important; }
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline:not(.p3-pipe-live) .p3-viewtoggle { left: calc((100% - 0px) / 2 - 90px) !important; }
+
+/* left tool rail */
+html body .dash-shell.p3-pdf .p3-maptools {
+  position: absolute; left: var(--pdf-side); top: 244px; z-index: 35; display: flex; flex-direction: column; gap: 6px; padding: 6px; border-radius: 22px;
+  background: rgba(250, 251, 253, 0.92); backdrop-filter: blur(16px); box-shadow: 0 6px 20px rgba(25, 40, 75, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.75);
+}
+html body .dash-shell.p3-pdf .p3-maptools button { width: 40px; height: 40px; border: 0; border-radius: 16px; display: grid; place-items: center; background: transparent; color: var(--pa-ink-2); cursor: pointer; }
+html body .dash-shell.p3-pdf .p3-maptools button svg { width: 19px; height: 19px; }
+html body .dash-shell.p3-pdf .p3-maptools button:hover { background: rgba(10, 102, 232, 0.1); color: var(--pa-acc); }
+
+/* bottom-left chips */
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline .dash-map-footer.p3-mapchip {
+  height: 50px; gap: 6px; padding: 0 8px !important; border-radius: 26px !important; bottom: 92px !important;
+}
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline .p3-mapchip span { padding: 7px 14px; border-radius: 999px; background: rgba(21, 26, 34, 0.05); font-size: 13.5px; font-weight: 560; }
+html body .dash-shell.p3-pdf.p3-scr-processing_pipeline .p3-mapchip span b { font-weight: 700; margin-left: 2px; }
+html body .dash-shell.p3-pdf .p3-map-hint { position: fixed; left: 50%; bottom: 100px; transform: translateX(-50%); z-index: 30; font-size: 11.5px; color: rgba(21, 26, 34, 0.62); text-shadow: 0 0 6px rgba(255, 255, 255, 0.8); pointer-events: none; }
+
+/* live state: right panel becomes a floating "Project folder" card over the full-bleed map */
+html body .dash-shell.p3-pdf.p3-pipe-live .dash-right {
+  position: fixed !important; top: 244px; right: var(--pdf-side); width: 304px; height: auto !important; max-height: calc(100vh - 340px); z-index: 25;
+  overflow: visible !important; background: rgba(250, 251, 253, 0.94) !important; border-radius: 26px !important;
+}
+html body .dash-shell.p3-pdf.p3-pipe-live .dash-right > section { padding: 18px 18px 16px !important; height: auto !important; }
+html body .dash-shell.p3-pdf.p3-pipe-live .p3-pipe-side { height: auto !important; padding: 0 !important; overflow: visible !important; }
+html body .dash-shell.p3-pdf.p3-pipe-live .p3-pipe-side .p3-side-head,
+html body .dash-shell.p3-pdf.p3-pipe-live .p3-pipe-side .p3-ring,
+html body .dash-shell.p3-pdf.p3-pipe-live .p3-pipe-side .p3-time3,
+html body .dash-shell.p3-pdf.p3-pipe-live .p3-pipe-side .p3-stagelist,
+html body .dash-shell.p3-pdf.p3-pipe-live .p3-pipe-side .p3-side-fill { display: none !important; }
+html body .dash-shell.p3-pdf .p3-livecard-info { display: none; }
+html body .dash-shell.p3-pdf.p3-pipe-live .p3-livecard-info { display: block; margin-bottom: 14px; }
+html body .dash-shell.p3-pdf .p3-livecard-info small { display: block; font-size: 11.5px; color: var(--pa-mut); }
+html body .dash-shell.p3-pdf .p3-livecard-info > strong { display: block; margin-top: 2px; font-size: 21px; font-weight: 700; letter-spacing: -0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .dash-shell.p3-pdf .p3-livecard-info > em { display: block; font-style: normal; font-size: 11.5px; color: var(--pa-mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .dash-shell.p3-pdf .p3-livecard-times { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(21, 26, 34, 0.08); }
+html body .dash-shell.p3-pdf .p3-livecard-times b { display: block; margin-top: 2px; font-size: 22px; font-weight: 700; letter-spacing: -0.4px; }
+/* Stop processing: red fill grows with real progress, white label over the fill */
+html body .dash-shell.p3-pdf.p3-pipe-live .p3-pipe-side .p3-stop.p3-stop-prog {
+  position: relative; overflow: hidden; height: 52px !important; padding: 0 !important; background: rgba(210, 58, 64, 0.06) !important;
+  box-shadow: inset 0 0 0 1.5px rgba(210, 58, 64, 0.35) !important; display: block !important;
+}
+html body .dash-shell.p3-pdf.p3-pipe-live .p3-stop-prog .p3-stop-fill { background: var(--pa-bad) !important; }
+html body .dash-shell.p3-pdf.p3-pipe-live .p3-stop-prog .p3-stop-label {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; color: var(--pa-bad); font-size: 15px;
+}
+html body .dash-shell.p3-pdf.p3-pipe-live .p3-stop-prog .p3-stop-label b { font-weight: 650; }
+html body .dash-shell.p3-pdf.p3-pipe-live .p3-stop-prog .p3-stop-label em { font-style: normal; font-weight: 650; font-size: 14px; }
+html body .dash-shell.p3-pdf.p3-pipe-live .p3-stop-prog .p3-stop-label.on { color: #fff; }
+html body .dash-shell.p3-pdf.p3-pipe-live .p3-stop-prog .p3-stop-label {
+  left: 0 !important; right: 0 !important; top: 0 !important; bottom: 0 !important; width: 100% !important; height: 100% !important;
+  box-sizing: border-box; white-space: nowrap; margin: 0 !important;
+}
+html body .dash-shell.p3-pdf.p3-pipe-live .p3-stop-prog .p3-stop-label b,
+html body .dash-shell.p3-pdf.p3-pipe-live .p3-stop-prog .p3-stop-label em { display: inline-block !important; white-space: nowrap; width: auto !important; height: auto !important; }
+html body .dash-shell.p3-pdf.p3-pipe-live .p3-stop-prog .p3-stop-label,
+html body .dash-shell.p3-pdf.p3-pipe-live .p3-stop-prog .p3-stop-label b,
+html body .dash-shell.p3-pdf.p3-pipe-live .p3-stop-prog .p3-stop-label em { background: transparent !important; box-shadow: none !important; }
+
+/* ---- Results overview: grid fills the screen, side panel is a compact card (Pearl p8) ---- */
+html body .dash-shell.p3-pdf.p3-scr-results_outputs .p3-results-grid {
+  height: calc(100vh - 176px); grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr); align-content: stretch;
+}
+html body .dash-shell.p3-pdf.p3-scr-results_outputs .p3-rcard { grid-template-rows: minmax(0, 1fr) auto auto; min-height: 0; }
+html body .dash-shell.p3-pdf.p3-scr-results_outputs .p3-rcard .p3-rcard-img,
+html body .dash-shell.p3-pdf.p3-scr-results_outputs .p3-rcard-ortho .p3-rcard-img,
+html body .dash-shell.p3-pdf.p3-scr-results_outputs .p3-rcard-dense .p3-rcard-img,
+html body .dash-shell.p3-pdf.p3-scr-results_outputs .p3-rcard:not(.p3-rcard-ortho):not(.p3-rcard-dense) .p3-rcard-img { height: auto !important; min-height: 0; }
+html body .dash-shell.p3-pdf.p3-scr-results_outputs .p3-rcard .p3-rcard-img img { width: 100%; height: 100%; object-fit: cover; }
+html body .dash-shell.p3-pdf.p3-scr-results_outputs .dash-right { align-self: start; height: auto !important; max-height: none; overflow: visible; }
+html body .dash-shell.p3-pdf.p3-scr-results_outputs .p3-rside > .p3-rside-cap,
+html body .dash-shell.p3-pdf.p3-scr-results_outputs .p3-rside > dl:nth-of-type(2) { display: none !important; }
+html body .dash-shell.p3-pdf.p3-scr-results_outputs .p3-rside > dl:nth-of-type(1) > div:not(:first-child) { display: none !important; }
+html body .dash-shell.p3-pdf.p3-scr-results_outputs .p3-rside > dl:nth-of-type(1) { margin: 6px 0 14px; }

@@ -1,0 +1,41 @@
+.p3-admin { margin: 0 auto; width: min(1180px, 100%); padding: 22px 26px 18px; display: flex; flex-direction: column; gap: 14px; max-height: 100%; overflow: hidden; }
+.p3-admin-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.p3-admin-head h2 { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 20px; }
+.p3-admin-tools { display: flex; align-items: center; gap: 10px; }
+.p3-admin-search { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; background: rgba(255,255,255,.8); border: 1px solid var(--p3-line); color: var(--p3-mute); }
+.p3-admin-search input { border: 0; outline: 0; background: transparent; font-size: 14px; width: 210px; color: var(--p3-ink); }
+.p3-admin-refresh { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 99px; background: rgba(255,255,255,.8); border: 1px solid var(--p3-line); color: var(--p3-blue); font-weight: 600; font-size: 14px; }
+.p3-admin-refresh .spin { animation: p3-admin-spin 1s linear infinite; }
+@keyframes p3-admin-spin { to { transform: rotate(360deg); } }
+.p3-admin-filters { display: flex; gap: 8px; }
+.p3-admin-filters button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 99px; background: rgba(255,255,255,.6); border: 1px solid var(--p3-line); color: var(--p3-mute); font-weight: 600; font-size: 14px; }
+.p3-admin-filters button.on { background: var(--p3-blue); border-color: var(--p3-blue); color: #fff; }
+.p3-admin-dot { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--p3-bad); color: #fff; font-size: 12px; line-height: 20px; text-align: center; }
+.p3-admin-err { padding: 10px 14px; border-radius: 12px; background: rgba(210,58,64,.1); color: var(--p3-bad); font-size: 14px; }
+.p3-admin-table { overflow: auto; border-radius: 16px; border: 1px solid var(--p3-line); background: rgba(255,255,255,.55); min-height: 120px; }
+.p3-admin-row { display: grid; grid-template-columns: 2fr .95fr 1.5fr 1.05fr .8fr 1.05fr 1.4fr .95fr 1.5fr; gap: 10px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--p3-line); font-size: 13.5px; }
+.p3-admin-row:last-child { border-bottom: 0; }
+.p3-admin-row.hd { position: sticky; top: 0; z-index: 1; background: rgba(245,247,251,.97); font-weight: 700; color: var(--p3-mute); font-size: 12.5px; text-transform: uppercase; letter-spacing: .03em; }
+.p3-admin-row.pending { background: rgba(10,100,232,.06); }
+.p3-admin-row .em, .p3-admin-row .rq { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p3-admin-row .em i { color: var(--p3-mute); font-style: normal; }
+.p3-admin-row select { width: 100%; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--p3-line); background: #fff; font-size: 13px; color: var(--p3-ink); }
+.p3-admin-row select.st.pending { color: #b45309; }
+.p3-admin-row select.st.approved { color: #15803d; }
+.p3-admin-row select.st.revoked { color: var(--p3-bad); }
+.p3-admin-row .pcs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.p3-admin-pc { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 99px; background: rgba(210,58,64,.08); color: var(--p3-bad); font-size: 12px; }
+.p3-admin-pc:hover { background: rgba(210,58,64,.18); }
+.p3-admin-row .act { display: flex; gap: 6px; justify-content: flex-end; }
+.p3-admin-row .act button { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 99px; font-weight: 600; font-size: 13px; color: #fff; }
+.p3-admin-row .act .ok { background: #16a34a; }
+.p3-admin-row .act .no { background: var(--p3-bad); }
+.p3-admin-row button:disabled, .p3-admin-row select:disabled { opacity: .5; cursor: default; }
+.p3-admin-empty { padding: 28px; text-align: center; color: var(--p3-mute); }
+.p3-admin-note { margin: 0; color: var(--p3-mute); font-size: 12.5px; line-height: 1.5; }
+.p3-app.dark .p3-admin-row.hd { background: rgba(30,34,44,.97); }
+.p3-app.dark .p3-admin-row select, .p3-app.dark .p3-admin-search, .p3-app.dark .p3-admin-refresh { background: rgba(255,255,255,.08); color: var(--p3-ink); }
+.p3-app.dark .p3-admin-table { background: rgba(255,255,255,.04); }
+.p3-admin-img { width: 100%; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--p3-line); background: #fff; font-size: 13px; color: var(--p3-ink); }
+.p3-admin-img:disabled { opacity: .5; }
+.p3-app.dark .p3-admin-img { background: rgba(255,255,255,.08); color: var(--p3-ink); }

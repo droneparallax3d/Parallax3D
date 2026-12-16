@@ -1,0 +1,23 @@
+[Antenna Height]
+Tripod=0
+Base (For Non-if base station)=0
+[Degree Decimal]
+Latitude=0
+Longitude=0
+Altitude=0
+[Degrees Minutes Seconds]
+Latitude_Degrees=0
+Latitude_Minutes=0
+Latitude_Seconds=0.000
+Longitude_Degrees=0
+Longitude_Minutes=0
+Longitude_Seconds=0.000
+Altitude=0.000
+[UTM]
+Easting=0.000
+Northing=0.000
+Zone=0
+Hemisphere=S
+Altitude=0.000
+[Project]
+ProjectID=0

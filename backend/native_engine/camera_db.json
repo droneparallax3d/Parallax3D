@@ -1,0 +1,1001 @@
+{
+ "Apple|iPhone 17 Pro Max|5712x4284": {
+  "camera": "Apple|iPhone 17 Pro Max|5712x4284",
+  "datasets": [
+   "mccabe"
+  ],
+  "usable": [
+   "mccabe"
+  ],
+  "spec_focal": null,
+  "per_dataset": [
+   {
+    "dataset": "mccabe",
+    "round": "round 2",
+    "how": "first try (40 photos)",
+    "focal": 0.69309,
+    "k1": 0.03614,
+    "k2": -0.04018,
+    "p1": 0.001456,
+    "p2": 0.002177,
+    "reproj": 0.7425,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": null
+   }
+  ],
+  "focal": 0.69309,
+  "k1": 0.03614,
+  "k2": -0.04018,
+  "p1": 0.001456,
+  "p2": 0.002177,
+  "focal_spread_pct": 0.0,
+  "confidence": "LOW (single dataset)"
+ },
+ "Autel Robotics|XT705|5472x3648": {
+  "camera": "Autel Robotics|XT705|5472x3648",
+  "datasets": [
+   "helenenschacht"
+  ],
+  "usable": [
+   "helenenschacht"
+  ],
+  "spec_focal": null,
+  "per_dataset": [
+   {
+    "dataset": "helenenschacht",
+    "round": "round 1",
+    "how": "first try (40 photos)",
+    "focal": 0.77012,
+    "k1": 0.02041,
+    "k2": -0.01114,
+    "p1": 0.000222,
+    "p2": 0.000357,
+    "reproj": 0.457,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": null
+   }
+  ],
+  "focal": 0.77012,
+  "k1": 0.02041,
+  "k2": -0.01114,
+  "p1": 0.000222,
+  "p2": 0.000357,
+  "focal_spread_pct": 0.0,
+  "confidence": "LOW (single dataset)"
+ },
+ "Canon|Canon DIGITAL IXUS 120 IS|4000x3000": {
+  "camera": "Canon|Canon DIGITAL IXUS 120 IS|4000x3000",
+  "datasets": [
+   "cadastre"
+  ],
+  "usable": [
+   "cadastre"
+  ],
+  "spec_focal": null,
+  "per_dataset": [
+   {
+    "dataset": "cadastre",
+    "round": "round 2",
+    "how": "first try (40 photos)",
+    "focal": 0.83585,
+    "k1": -0.06355,
+    "k2": 0.0264,
+    "p1": -0.001587,
+    "p2": 0.001008,
+    "reproj": 0.4346,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": null
+   }
+  ],
+  "focal": 0.83585,
+  "k1": -0.06355,
+  "k2": 0.0264,
+  "p1": -0.001587,
+  "p2": 0.001008,
+  "focal_spread_pct": 0.0,
+  "confidence": "LOW (single dataset)"
+ },
+ "Canon|Canon EOS DIGITAL REBEL XSi|4272x2848": {
+  "camera": "Canon|Canon EOS DIGITAL REBEL XSi|4272x2848",
+  "datasets": [
+   "copr"
+  ],
+  "usable": [
+   "copr"
+  ],
+  "spec_focal": 1.35135,
+  "per_dataset": [
+   {
+    "dataset": "copr",
+    "round": "round 1",
+    "how": "first try (40 photos)",
+    "focal": 1.3326,
+    "k1": -0.15544,
+    "k2": 0.1265,
+    "p1": 0.000238,
+    "p2": 0.000413,
+    "reproj": 0.2052,
+    "registered_pct": 92.5,
+    "usable": true,
+    "spec_focal": 1.35135
+   }
+  ],
+  "focal": 1.3326,
+  "k1": -0.15544,
+  "k2": 0.1265,
+  "p1": 0.000238,
+  "p2": 0.000413,
+  "focal_spread_pct": 0.0,
+  "confidence": "LOW (single dataset)"
+ },
+ "Canon|Canon PowerShot A3300 IS|4608x3456": {
+  "camera": "Canon|Canon PowerShot A3300 IS|4608x3456",
+  "datasets": [
+   "boruszyn"
+  ],
+  "usable": [
+   "boruszyn"
+  ],
+  "spec_focal": 0.81169,
+  "per_dataset": [
+   {
+    "dataset": "boruszyn",
+    "round": "round 1",
+    "how": "first try (40 photos)",
+    "focal": 0.81731,
+    "k1": -0.04599,
+    "k2": 0.01922,
+    "p1": -0.002099,
+    "p2": 0.00117,
+    "reproj": 0.6241,
+    "registered_pct": 97.5,
+    "usable": true,
+    "spec_focal": 0.81169
+   }
+  ],
+  "focal": 0.81731,
+  "k1": -0.04599,
+  "k2": 0.01922,
+  "p1": -0.002099,
+  "p2": 0.00117,
+  "focal_spread_pct": 0.0,
+  "confidence": "LOW (single dataset)"
+ },
+ "Canon|Canon PowerShot ELPH 130 IS|4608x3456": {
+  "camera": "Canon|Canon PowerShot ELPH 130 IS|4608x3456",
+  "datasets": [
+   "langley"
+  ],
+  "usable": [
+   "langley"
+  ],
+  "spec_focal": 0.81169,
+  "per_dataset": [
+   {
+    "dataset": "langley",
+    "round": "round 1",
+    "how": "1e_relaxed_registration",
+    "focal": 0.81832,
+    "k1": -0.03569,
+    "k2": 0.00115,
+    "p1": 0.006552,
+    "p2": -0.000654,
+    "reproj": 0.7223,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": 0.81169
+   }
+  ],
+  "focal": 0.81832,
+  "k1": -0.03569,
+  "k2": 0.00115,
+  "p1": 0.006552,
+  "p2": -0.000654,
+  "focal_spread_pct": 0.0,
+  "confidence": "LOW (single dataset)"
+ },
+ "Canon|Canon PowerShot ELPH 300 HS|3600x2700": {
+  "camera": "Canon|Canon PowerShot ELPH 300 HS|3600x2700",
+  "datasets": [
+   "seneca"
+  ],
+  "usable": [
+   "seneca"
+  ],
+  "spec_focal": 0.69805,
+  "per_dataset": [
+   {
+    "dataset": "seneca",
+    "round": "round 1",
+    "how": "first try (40 photos)",
+    "focal": 0.70443,
+    "k1": -0.03481,
+    "k2": 0.01309,
+    "p1": -0.001987,
+    "p2": 0.000639,
+    "reproj": 0.3451,
+    "registered_pct": 95.0,
+    "usable": true,
+    "spec_focal": 0.69805
+   }
+  ],
+  "focal": 0.70443,
+  "k1": -0.03481,
+  "k2": 0.01309,
+  "p1": -0.001987,
+  "p2": 0.000639,
+  "focal_spread_pct": 0.0,
+  "confidence": "LOW (single dataset)"
+ },
+ "Canon|Canon PowerShot S100|4000x3000": {
+  "camera": "Canon|Canon PowerShot S100|4000x3000",
+  "datasets": [
+   "lewis"
+  ],
+  "usable": [
+   "lewis"
+  ],
+  "spec_focal": 0.69057,
+  "per_dataset": [
+   {
+    "dataset": "lewis",
+    "round": "round 1",
+    "how": "first try (40 photos)",
+    "focal": 0.72424,
+    "k1": -0.05199,
+    "k2": 0.01798,
+    "p1": -0.002247,
+    "p2": 0.000687,
+    "reproj": 0.496,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": 0.69057
+   }
+  ],
+  "focal": 0.72424,
+  "k1": -0.05199,
+  "k2": 0.01798,
+  "p1": -0.002247,
+  "p2": 0.000687,
+  "focal_spread_pct": 0.0,
+  "confidence": "LOW (single dataset)"
+ },
+ "Canon|Canon PowerShot S110|4048x3048": {
+  "camera": "Canon|Canon PowerShot S110|4048x3048",
+  "datasets": [
+   "bellus",
+   "rv_nir"
+  ],
+  "usable": [
+   "bellus",
+   "rv_nir"
+  ],
+  "spec_focal": 0.69057,
+  "per_dataset": [
+   {
+    "dataset": "bellus",
+    "round": "round 1",
+    "how": "1e_relaxed_registration",
+    "focal": 0.72254,
+    "k1": -0.25843,
+    "k2": 0.06244,
+    "p1": 0.000863,
+    "p2": 0.000936,
+    "reproj": 0.6524,
+    "registered_pct": 96.2,
+    "usable": true,
+    "spec_focal": 0.69057
+   },
+   {
+    "dataset": "rv_nir",
+    "round": "round 2",
+    "how": "1e_relaxed_registration",
+    "focal": 0.69893,
+    "k1": -0.24829,
+    "k2": 0.05745,
+    "p1": -0.000657,
+    "p2": 0.000353,
+    "reproj": 0.5419,
+    "registered_pct": 90.0,
+    "usable": true,
+    "spec_focal": 0.69057
+   }
+  ],
+  "focal": 0.71074,
+  "k1": -0.25336,
+  "k2": 0.05994,
+  "p1": 0.000103,
+  "p2": 0.000644,
+  "focal_spread_pct": 3.32,
+  "confidence": "MEDIUM"
+ },
+ "Canon|Canon PowerShot SX260 HS|4000x3000": {
+  "camera": "Canon|Canon PowerShot SX260 HS|4000x3000",
+  "datasets": [
+   "caliterra"
+  ],
+  "usable": [
+   "caliterra"
+  ],
+  "spec_focal": 0.73052,
+  "per_dataset": [
+   {
+    "dataset": "caliterra",
+    "round": "round 1",
+    "how": "first try (40 photos)",
+    "focal": 0.75501,
+    "k1": -0.01632,
+    "k2": 0.00252,
+    "p1": 0.001583,
+    "p2": 0.004555,
+    "reproj": 0.4322,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": 0.73052
+   }
+  ],
+  "focal": 0.75501,
+  "k1": -0.01632,
+  "k2": 0.00252,
+  "p1": 0.001583,
+  "p2": 0.004555,
+  "focal_spread_pct": 0.0,
+  "confidence": "LOW (single dataset)"
+ },
+ "DJI|FC300C|4000x3000": {
+  "camera": "DJI|FC300C|4000x3000",
+  "datasets": [
+   "mygla",
+   "sance",
+   "wietrznia"
+  ],
+  "usable": [
+   "wietrznia"
+  ],
+  "spec_focal": 0.57211,
+  "per_dataset": [
+   {
+    "dataset": "mygla",
+    "round": "round 1",
+    "how": "first try (40 photos)",
+    "focal": 0.68038,
+    "k1": -0.11448,
+    "k2": 0.08313,
+    "p1": -0.00195,
+    "p2": 0.003538,
+    "reproj": 0.4467,
+    "registered_pct": 89.7,
+    "usable": false,
+    "spec_focal": 0.57211
+   },
+   {
+    "dataset": "sance",
+    "round": "round 1",
+    "how": "first try (40 photos)",
+    "focal": 0.69763,
+    "k1": -0.12654,
+    "k2": 0.10459,
+    "p1": -0.001548,
+    "p2": 0.002331,
+    "reproj": 0.7786,
+    "registered_pct": 100.0,
+    "usable": false,
+    "spec_focal": 0.57211
+   },
+   {
+    "dataset": "wietrznia",
+    "round": "round 1",
+    "how": "fixed: focal from drone height",
+    "focal": 0.59621,
+    "k1": -0.11033,
+    "k2": 0.05219,
+    "p1": -0.001053,
+    "p2": 0.000934,
+    "reproj": 0.8748,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": 0.57211
+   }
+  ],
+  "height_corrected_check": [
+   {
+    "dataset": "wietrznia",
+    "focal": 0.59621
+   }
+  ],
+  "focal": 0.59621,
+  "k1": -0.11033,
+  "k2": 0.05219,
+  "p1": -0.001053,
+  "p2": 0.000934,
+  "focal_spread_pct": 0.0,
+  "confidence": "LOW (from drone height only)"
+ },
+ "DJI|FC300S|4000x2250": {
+  "camera": "DJI|FC300S|4000x2250",
+  "datasets": [
+   "brighton_beach"
+  ],
+  "usable": [
+   "brighton_beach"
+  ],
+  "spec_focal": 0.58604,
+  "per_dataset": [
+   {
+    "dataset": "brighton_beach",
+    "round": "round 1",
+    "how": "fixed: focal from drone height",
+    "focal": 0.64316,
+    "k1": 0.0099,
+    "k2": 0.02407,
+    "p1": -0.00254,
+    "p2": 0.001655,
+    "reproj": 0.354,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": 0.58604
+   }
+  ],
+  "height_corrected_check": [
+   {
+    "dataset": "brighton_beach",
+    "focal": 0.64316
+   }
+  ],
+  "focal": 0.64316,
+  "k1": 0.0099,
+  "k2": 0.02407,
+  "p1": -0.00254,
+  "p2": 0.001655,
+  "focal_spread_pct": 0.0,
+  "confidence": "LOW (from drone height only)"
+ },
+ "DJI|FC300S|4000x3000": {
+  "camera": "DJI|FC300S|4000x3000",
+  "datasets": [
+   "sheffield_park_3",
+   "sheffield_park_2",
+   "sheffield_park_1",
+   "sand_key",
+   "sheffield_cross"
+  ],
+  "usable": [
+   "sheffield_park_3",
+   "sheffield_park_2",
+   "sheffield_park_1",
+   "sand_key",
+   "sheffield_cross"
+  ],
+  "spec_focal": 0.58604,
+  "per_dataset": [
+   {
+    "dataset": "sheffield_park_3",
+    "round": "round 1",
+    "how": "fixed: focal from drone height",
+    "focal": 0.57969,
+    "k1": -0.02309,
+    "k2": 0.01481,
+    "p1": 0.000439,
+    "p2": 0.00063,
+    "reproj": 0.7667,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": 0.58604
+   },
+   {
+    "dataset": "sheffield_park_2",
+    "round": "round 1",
+    "how": "fixed: focal from drone height",
+    "focal": 0.62272,
+    "k1": 5e-05,
+    "k2": 0.0213,
+    "p1": 0.000289,
+    "p2": -0.001102,
+    "reproj": 0.7947,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": 0.58604
+   },
+   {
+    "dataset": "sheffield_park_1",
+    "round": "round 1",
+    "how": "fixed: focal from drone height",
+    "focal": 0.61148,
+    "k1": -0.01378,
+    "k2": 0.01953,
+    "p1": 0.000185,
+    "p2": -0.000869,
+    "reproj": 0.7669,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": 0.58604
+   },
+   {
+    "dataset": "sand_key",
+    "round": "round 1",
+    "how": "fixed: more photos",
+    "focal": 0.58701,
+    "k1": -0.01233,
+    "k2": 0.01513,
+    "p1": -0.000362,
+    "p2": -0.003411,
+    "reproj": 0.4698,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": 0.58604
+   },
+   {
+    "dataset": "sheffield_cross",
+    "round": "round 1",
+    "how": "fixed: more photos",
+    "focal": 0.59378,
+    "k1": -0.01581,
+    "k2": 0.01468,
+    "p1": 0.002083,
+    "p2": -0.003103,
+    "reproj": 0.506,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": 0.58604
+   }
+  ],
+  "height_corrected_check": [
+   {
+    "dataset": "sheffield_park_3",
+    "focal": 0.57969
+   },
+   {
+    "dataset": "sheffield_park_2",
+    "focal": 0.62272
+   },
+   {
+    "dataset": "sheffield_park_1",
+    "focal": 0.61148
+   }
+  ],
+  "height_corrected_agree_pct": 5.5,
+  "focal": 0.5904,
+  "k1": -0.01407,
+  "k2": 0.0149,
+  "p1": 0.000861,
+  "p2": -0.003257,
+  "focal_spread_pct": 1.15,
+  "confidence": "HIGH"
+ },
+ "DJI|FC300X|2400x1800": {
+  "camera": "DJI|FC300X|2400x1800",
+  "datasets": [
+   "natori"
+  ],
+  "usable": [
+   "natori"
+  ],
+  "spec_focal": 0.58226,
+  "per_dataset": [
+   {
+    "dataset": "natori",
+    "round": "round 2",
+    "how": "fixed: focal from drone height",
+    "focal": 0.57735,
+    "k1": -0.03748,
+    "k2": 0.0148,
+    "p1": 0.001594,
+    "p2": 0.00039,
+    "reproj": 0.3183,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": 0.58226
+   }
+  ],
+  "height_corrected_check": [
+   {
+    "dataset": "natori",
+    "focal": 0.57735
+   }
+  ],
+  "focal": 0.57735,
+  "k1": -0.03748,
+  "k2": 0.0148,
+  "p1": 0.001594,
+  "p2": 0.00039,
+  "focal_spread_pct": 0.0,
+  "confidence": "LOW (from drone height only)"
+ },
+ "DJI|FC300X|4000x3000": {
+  "camera": "DJI|FC300X|4000x3000",
+  "datasets": [
+   "toledo"
+  ],
+  "usable": [
+   "toledo"
+  ],
+  "spec_focal": 0.58226,
+  "per_dataset": [
+   {
+    "dataset": "toledo",
+    "round": "round 1",
+    "how": "first try (40 photos)",
+    "focal": 0.59491,
+    "k1": -0.01931,
+    "k2": 0.01758,
+    "p1": 0.000871,
+    "p2": -0.000417,
+    "reproj": 0.4713,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": 0.58226
+   }
+  ],
+  "focal": 0.59491,
+  "k1": -0.01931,
+  "k2": 0.01758,
+  "p1": 0.000871,
+  "p2": -0.000417,
+  "focal_spread_pct": 0.0,
+  "confidence": "LOW (single dataset)"
+ },
+ "GoPro|HERO4 Black|4000x3000|fisheye": {
+  "camera": "GoPro|HERO4 Black|4000x3000|fisheye",
+  "datasets": [
+   "obriens",
+   "oldorchard"
+  ],
+  "usable": [
+   "obriens",
+   "oldorchard"
+  ],
+  "spec_focal": 0.48622,
+  "per_dataset": [
+   {
+    "dataset": "obriens",
+    "round": "round 2",
+    "how": "fixed: more photos",
+    "focal": 0.53417,
+    "k1": 0.21637,
+    "k2": 0.33034,
+    "p1": -0.493804,
+    "p2": 0.654096,
+    "reproj": 0.4486,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": 0.48622
+   },
+   {
+    "dataset": "oldorchard",
+    "round": "round 2",
+    "how": "fixed: more photos",
+    "focal": 0.49687,
+    "k1": 0.23837,
+    "k2": 0.35222,
+    "p1": -0.520597,
+    "p2": 0.641857,
+    "reproj": 0.5571,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": 0.48622
+   }
+  ],
+  "focal": 0.51552,
+  "k1": 0.22737,
+  "k2": 0.34128,
+  "p1": -0.5072,
+  "p2": 0.647976,
+  "focal_spread_pct": 7.24,
+  "confidence": "LOW (datasets disagree)"
+ },
+ "NIKON CORPORATION|NIKON 1 J4|5232x3488": {
+  "camera": "NIKON CORPORATION|NIKON 1 J4|5232x3488",
+  "datasets": [
+   "apt"
+  ],
+  "usable": [
+   "apt"
+  ],
+  "spec_focal": 0.75758,
+  "per_dataset": [
+   {
+    "dataset": "apt",
+    "round": "round 2",
+    "how": "first try (40 photos)",
+    "focal": 0.79714,
+    "k1": -0.08132,
+    "k2": 0.00052,
+    "p1": -0.00079,
+    "p2": -0.001417,
+    "reproj": 0.6462,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": 0.75758
+   }
+  ],
+  "focal": 0.79714,
+  "k1": -0.08132,
+  "k2": 0.00052,
+  "p1": -0.00079,
+  "p2": -0.001417,
+  "focal_spread_pct": 0.0,
+  "confidence": "LOW (single dataset)"
+ },
+ "NIKON CORPORATION|NIKON D3200|3008x2000": {
+  "camera": "NIKON CORPORATION|NIKON D3200|3008x2000",
+  "datasets": [
+   "banana"
+  ],
+  "usable": [
+   "banana"
+  ],
+  "spec_focal": 1.72414,
+  "per_dataset": [
+   {
+    "dataset": "banana",
+    "round": "round 2",
+    "how": "1d_more_detail",
+    "focal": 1.73288,
+    "k1": -0.00677,
+    "k2": 0.15275,
+    "p1": 0.001486,
+    "p2": -0.000456,
+    "reproj": 0.4494,
+    "registered_pct": 93.8,
+    "usable": true,
+    "spec_focal": 1.72414
+   }
+  ],
+  "focal": 1.73288,
+  "k1": -0.00677,
+  "k2": 0.15275,
+  "p1": 0.001486,
+  "p2": -0.000456,
+  "focal_spread_pct": 0.0,
+  "confidence": "LOW (single dataset)"
+ },
+ "SONY|DSC-HX5V|3648x2736": {
+  "camera": "SONY|DSC-HX5V|3648x2736",
+  "datasets": [
+   "benchmark"
+  ],
+  "usable": [
+   "benchmark"
+  ],
+  "spec_focal": 0.69626,
+  "per_dataset": [
+   {
+    "dataset": "benchmark",
+    "round": "round 2",
+    "how": "first try (40 photos)",
+    "focal": 0.70979,
+    "k1": 0.00215,
+    "k2": -0.00354,
+    "p1": 0.000364,
+    "p2": 0.000212,
+    "reproj": 0.2909,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": 0.69626
+   }
+  ],
+  "focal": 0.70979,
+  "k1": 0.00215,
+  "k2": -0.00354,
+  "p1": 0.000364,
+  "p2": 0.000212,
+  "focal_spread_pct": 0.0,
+  "confidence": "LOW (single dataset)"
+ },
+ "SONY|DSC-WX220|4896x3672": {
+  "camera": "SONY|DSC-WX220|4896x3672",
+  "datasets": [
+   "aukerman",
+   "waterbury",
+   "zoo"
+  ],
+  "usable": [
+   "aukerman",
+   "waterbury",
+   "zoo"
+  ],
+  "spec_focal": 0.7224,
+  "per_dataset": [
+   {
+    "dataset": "aukerman",
+    "round": "round 1",
+    "how": "first try (40 photos)",
+    "focal": 0.74002,
+    "k1": 0.00268,
+    "k2": -0.00687,
+    "p1": -0.001437,
+    "p2": 0.003378,
+    "reproj": 0.6472,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": 0.7224
+   },
+   {
+    "dataset": "waterbury",
+    "round": "round 1",
+    "how": "1e_relaxed_registration",
+    "focal": 0.75413,
+    "k1": 0.00651,
+    "k2": -0.00847,
+    "p1": 0.003543,
+    "p2": 0.001034,
+    "reproj": 0.6931,
+    "registered_pct": 98.0,
+    "usable": true,
+    "spec_focal": 0.7224
+   },
+   {
+    "dataset": "zoo",
+    "round": "round 1",
+    "how": "first try (40 photos)",
+    "focal": 0.72027,
+    "k1": -0.00712,
+    "k2": -0.00506,
+    "p1": -0.001273,
+    "p2": 0.002875,
+    "reproj": 0.5788,
+    "registered_pct": 97.5,
+    "usable": true,
+    "spec_focal": 0.7224
+   }
+  ],
+  "focal": 0.74002,
+  "k1": 0.00268,
+  "k2": -0.00687,
+  "p1": -0.001273,
+  "p2": 0.002875,
+  "focal_spread_pct": 4.58,
+  "confidence": "MEDIUM"
+ },
+ "SONY|ILCE-5100|6000x4000": {
+  "camera": "SONY|ILCE-5100|6000x4000",
+  "datasets": [
+   "Dhyan (your run, Balanced, 4 Nov)",
+   "Drone_workshop (your run, 155 photos)"
+  ],
+  "usable": [
+   "Dhyan (your run, Balanced, 4 Nov)",
+   "Drone_workshop (your run, 155 photos)"
+  ],
+  "spec_focal": 0.68085,
+  "per_dataset": [
+   {
+    "dataset": "Dhyan (your run, Balanced, 4 Nov)",
+    "round": "own",
+    "how": "your own Parallax3D run",
+    "focal": 0.6746,
+    "k1": -0.0687,
+    "k2": 0.0947,
+    "p1": 0.0008,
+    "p2": 0.002,
+    "reproj": 0.54,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": 0.68085
+   },
+   {
+    "dataset": "Drone_workshop (your run, 155 photos)",
+    "round": "own",
+    "how": "your own Parallax3D run",
+    "focal": 0.6745,
+    "k1": -0.0681,
+    "k2": 0.0947,
+    "p1": 0.0007,
+    "p2": 0.0023,
+    "reproj": null,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": 0.68085
+   }
+  ],
+  "focal": 0.67455,
+  "k1": -0.0684,
+  "k2": 0.0947,
+  "p1": 0.00075,
+  "p2": 0.00215,
+  "focal_spread_pct": 0.01,
+  "confidence": "HIGH"
+ },
+ "SONY|NEX-5|4592x3056": {
+  "camera": "SONY|NEX-5|4592x3056",
+  "datasets": [
+   "building"
+  ],
+  "usable": [
+   "building"
+  ],
+  "spec_focal": 0.68376,
+  "per_dataset": [
+   {
+    "dataset": "building",
+    "round": "round 2",
+    "how": "first try (40 photos)",
+    "focal": 0.66995,
+    "k1": -0.0632,
+    "k2": 0.08966,
+    "p1": 0.001056,
+    "p2": 0.002792,
+    "reproj": 0.4144,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": 0.68376
+   }
+  ],
+  "focal": 0.66995,
+  "k1": -0.0632,
+  "k2": 0.08966,
+  "p1": 0.001056,
+  "p2": 0.002792,
+  "focal_spread_pct": 0.0,
+  "confidence": "LOW (single dataset)"
+ },
+ "senseFly|S.O.D.A.|5472x3648": {
+  "camera": "senseFly|S.O.D.A.|5472x3648",
+  "datasets": [
+   "soda_k"
+  ],
+  "usable": [
+   "soda_k"
+  ],
+  "spec_focal": 0.8011,
+  "per_dataset": [
+   {
+    "dataset": "soda_k",
+    "round": "Parallax3D run (Balanced, 7 Dec 2026)",
+    "how": "full dataset, 197 photos",
+    "focal": 0.8245,
+    "k1": -0.18745,
+    "k2": 0.04092,
+    "p1": -0.00229,
+    "p2": -0.00054,
+    "reproj": 0.4132,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": 0.8011
+   }
+  ],
+  "focal": 0.8245,
+  "k1": -0.18745,
+  "k2": 0.04092,
+  "p1": -0.00229,
+  "p2": -0.00054,
+  "focal_spread_pct": 0.0,
+  "confidence": "LOW (single dataset)"
+ },
+ "senseFly|senseFly Aeria X|6000x4000": {
+  "camera": "senseFly|senseFly Aeria X|6000x4000",
+  "datasets": [
+   "Village (your run, 100 photos, 2000 px)"
+  ],
+  "usable": [
+   "Village (your run, 100 photos, 2000 px)"
+  ],
+  "spec_focal": null,
+  "per_dataset": [
+   {
+    "dataset": "Village (your run, 100 photos, 2000 px)",
+    "round": "own",
+    "how": "your own Parallax3D run",
+    "focal": 0.80958,
+    "k1": -0.03983,
+    "k2": 0.07241,
+    "p1": -0.00034,
+    "p2": 0.00053,
+    "reproj": 0.4774,
+    "registered_pct": 100.0,
+    "usable": true,
+    "spec_focal": null
+   }
+  ],
+  "focal": 0.80958,
+  "k1": -0.03983,
+  "k2": 0.07241,
+  "p1": -0.00034,
+  "p2": 0.00053,
+  "focal_spread_pct": 0.0,
+  "confidence": "LOW (single dataset)"
+ }
+}

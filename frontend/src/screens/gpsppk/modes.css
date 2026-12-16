@@ -1,0 +1,29 @@
+/* GPS-PPK modes (Kinematic / Static / Stop & Go / Convert) and the History list. Uses gpsppk.css for the rest. */
+.p3-pk-left .p3-pk-msub { margin: -8px 0 10px; font: 500 13px Inter, sans-serif; color: #6b7383; line-height: 1.45; }
+.p3-pk-left .card .p3-pk-msub { margin: 6px 0 0; }
+.p3-pk-left .p3-pk-navrow { display: flex; gap: 14px; margin-top: 8px; }
+.p3-app .p3-pk-left .p3-pk-navrow .lnk { margin-left: 0; font-size: 13px; text-decoration: none; }
+.p3-pk-left .p3-pk-note { margin-left: auto; font: 600 12px Inter, sans-serif; color: #6b7383; }
+.p3-pk-left .p3-pk-pts { max-height: 260px; overflow-y: auto; }
+.p3-pk-left .p3-pk-pts span { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+.p3-pk-left .p3-pk-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; display: inline-block; }
+.p3-pk-left .p3-pk-check { display: flex; align-items: center; gap: 8px; margin-top: 8px; font: 600 13.5px Inter, sans-serif; color: #151a22; cursor: pointer; }
+.p3-pk-left .p3-pk-check input { accent-color: var(--p3-blue); width: 15px; height: 15px; }
+.p3-app .p3-pk .stk .run .lnk { margin-left: 8px; font-size: 13px; }
+
+.p3-pk-hwrap { position: relative; }
+.p3-pk-hist {
+  position: fixed; z-index: 1000; width: 380px; max-height: 420px; overflow-y: auto; background: #fff; border: 1px solid #e3e8ef;
+  border-radius: 16px; box-shadow: 0 18px 40px rgba(20, 30, 50, 0.18); padding: 8px;
+}
+.p3-pk-hist .hh { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 8px; font: 800 14px Inter, sans-serif; color: #151a22; }
+body .p3-pk-hist .hh button { border: 0; background: none; color: var(--p3-blue, #0a64e8); font: 700 13px Inter, sans-serif; cursor: pointer; padding: 0; height: auto; box-shadow: none; }
+.p3-pk-hist .he { padding: 18px 8px; text-align: center; font: 500 13.5px Inter, sans-serif; color: #6b7383; }
+body .p3-pk-hist button.hr {
+  width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; border: 0; border-radius: 12px; background: transparent;
+  padding: 8px 10px; cursor: pointer; color: #151a22; height: auto; box-shadow: none;
+}
+body .p3-pk-hist button.hr:hover { background: #eef5ff; }
+.p3-pk-hist .hr b { font: 700 13.5px Inter, sans-serif; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p3-pk-hist .hr i { font: 500 12.5px Inter, sans-serif; color: #6b7383; font-style: normal; }
+.p3-pk-hist .hr .m { font: 700 11.5px Inter, sans-serif; color: var(--p3-blue, #0a64e8); text-transform: uppercase; letter-spacing: 0.3px; }

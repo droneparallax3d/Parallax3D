@@ -1,0 +1,6 @@
+# Libraries for the native engine that the backend venv does not include.
+# Install with: tools\fetch_third_party.py --only native
+pycolmap==4.2.1
+laspy==2.7.0
+lazrs==0.8.2
+fast-simplification==0.2.0
