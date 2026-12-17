@@ -7,6 +7,7 @@ Turn overlapping drone photos into point clouds, 3D models, DSM / DTM, orthomosa
 
 <p align="center">
   <a href="https://github.com/droneparallax3d/Parallax3D/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/droneparallax3d/Parallax3D"></a>
+  <a href="https://droneparallax3d.github.io/Parallax3D/"><img alt="Website" src="https://img.shields.io/badge/website-droneparallax3d.github.io%2FParallax3D-0a47e6"></a>
   <a href="LICENSE"><img alt="License: AGPL-3.0-or-later" src="https://img.shields.io/badge/license-AGPL--3.0--or--later-blue"></a>
   <img alt="Platform: Windows 10/11 64-bit" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20(64--bit)-lightgrey">
 </p>
@@ -21,7 +22,7 @@ Turn overlapping drone photos into point clouds, 3D models, DSM / DTM, orthomosa
 
 <p align="center">
   <b><a href="https://github.com/droneparallax3d/Parallax3D/releases/latest/download/Parallax3D_v1.1.0.exe">Parallax3D_v1.1.0.exe</a></b> · Windows 10 / 11 (64-bit) · about 860 MB<br>
-  <a href="https://github.com/droneparallax3d/Parallax3D/releases/latest/download/Parallax3D_User_Manual_v1.1.0.pdf">User manual (PDF)</a> · <a href="https://github.com/droneparallax3d/Parallax3D/releases/latest">All downloads</a>
+  <a href="https://github.com/droneparallax3d/Parallax3D/releases/latest/download/Parallax3D_User_Manual_v1.1.0.pdf">User manual (PDF)</a> · <a href="https://github.com/droneparallax3d/Parallax3D/releases/latest">All downloads</a> · <a href="https://droneparallax3d.github.io/Parallax3D/">Website</a>
 </p>
 
 <p align="center"><sub>Download, run the installer, open Parallax3D and create your account. You do not need the source code below to use the app.</sub></p>
