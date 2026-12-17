@@ -204,3 +204,10 @@ a.man:hover{color:#fff;background:#1a68d4}
 a.man:active{transform:translateY(2px);box-shadow:none}
 a.man:focus-visible{outline:3px solid #075acc;outline-offset:3px}
 .hero aside{margin-top:14px}
+
+/* polish */
+a.man{background:transparent;color:#075acc;border:1.5px solid #075acc;box-shadow:none}
+a.man:hover{background:#eaf2ff;color:#075acc}
+.hero .ss{margin:8px 0 0;font-size:13px;line-height:1.4;max-width:none;color:#4b5d78}
+.steps>div:nth-child(n){--accent:#155acb;--tint:#d9e9ff}
+.foot a:not(.brand){color:#075acc}
