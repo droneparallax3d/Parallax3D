@@ -35,6 +35,7 @@
   .sub { text-align:center; color:var(--grey); margin:0 0 34px; }
   .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
   .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .next { grid-template-columns:repeat(2,minmax(0,340px)); justify-content:center; text-align:center; }
   .card h3 { margin:0 0 6px; font-size:16px; }
   .card p { margin:0; color:var(--grey); font-size:14.5px; }
   .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; counter-reset:s; }
@@ -125,7 +126,7 @@
   <div class="wrap">
     <h2>Coming next</h2>
     <p class="sub">We are still building. These tools are planned.</p>
-    <div class="grid">
+    <div class="grid next">
       <div class="card"><h3>LiDAR data processing</h3><p>Tools to process LiDAR point clouds. Planned.</p></div>
       <div class="card"><h3>Thermal data processing</h3><p>Tools to process thermal drone images. Planned.</p></div>
     </div>
@@ -173,8 +174,7 @@
   <div class="wrap cols">
     <div>
       <b>Parallax3D Team, IIT Roorkee</b><br>
-      Parallax3D is free and open-source software under the GNU AGPL-3.0, built on OpenDroneMap and other open-source projects.<br>
-      Parallax3D is not an official product of OpenDroneMap.
+      Parallax3D is free and open-source software under the GNU AGPL-3.0, built on OpenDroneMap and other open-source projects.
     </div>
     <div>
       <a href="https://github.com/droneparallax3d/Parallax3D">Source code</a>
