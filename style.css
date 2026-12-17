@@ -190,6 +190,6 @@ footer a:hover{text-decoration:underline}
 }
 
 /* sign-up note */
-.note{display:flex;align-items:flex-start;gap:10px;max-width:460px;margin:18px 0 0;padding:12px 14px;background:#FFF1CC;color:#5A3A00;border:1px solid #F2D58A;border-left:4px solid #F5A524;border-radius:10px;font-size:14.5px;line-height:1.5}
-.note svg{flex:none;width:20px;height:20px;margin-top:1px}
-.note b{font-weight:700}
+.note{display:flex;align-items:flex-start;gap:10px;max-width:460px;margin:18px 0 0;padding:12px 14px;background:#FFF1CC;color:#4A2A10;border:1px solid #F2D58A;border-left:4px solid #F5A524;border-radius:10px;font-size:13px;line-height:1.5}
+.note svg{flex:none;width:17px;height:17px;margin-top:1px}
+.note b{font-weight:700;color:#3A1F0A}
