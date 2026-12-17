@@ -11,6 +11,23 @@ Turn overlapping drone photos into point clouds, 3D models, DSM / DTM, orthomosa
   <img alt="Platform: Windows 10/11 64-bit" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20(64--bit)-lightgrey">
 </p>
 
+<br>
+
+<p align="center">
+  <a href="https://github.com/droneparallax3d/Parallax3D/releases/latest/download/Parallax3D_v1.1.0.exe">
+    <img src="https://img.shields.io/badge/%E2%AC%87%20Download%20for%20Windows-Parallax3D%20v1.1.0-0a47e6?style=for-the-badge&logo=windows&logoColor=white" height="64" alt="Download Parallax3D for Windows">
+  </a>
+</p>
+
+<p align="center">
+  <b><a href="https://github.com/droneparallax3d/Parallax3D/releases/latest/download/Parallax3D_v1.1.0.exe">Parallax3D_v1.1.0.exe</a></b> · Windows 10 / 11 (64-bit) · about 860 MB<br>
+  <a href="https://github.com/droneparallax3d/Parallax3D/releases/latest/download/Parallax3D_User_Manual_v1.1.0.pdf">User manual (PDF)</a> · <a href="https://github.com/droneparallax3d/Parallax3D/releases/latest">All downloads</a>
+</p>
+
+<p align="center"><sub>Download, run the installer, open Parallax3D and create your account. You do not need the source code below to use the app.</sub></p>
+
+<br>
+
 <p align="center">Developed by the <b>Parallax3D Team, IIT Roorkee</b>.</p>
 
 ---
