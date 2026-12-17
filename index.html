@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallax3D · Drone photogrammetry for Windows</title>
+<meta name="description" content="Parallax3D turns drone photos into point clouds, 3D models, DSM / DTM, orthomosaics and contours on your own Windows PC. Free download. By the Parallax3D Team, IIT Roorkee.">
+<link rel="icon" href="img/favicon.png">
+<style>
+  :root { --blue:#0a47e6; --ink:#0b0f17; --grey:#5b6270; --line:#e3e6eb; --soft:#f5f7fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color:var(--ink); line-height:1.55; background:#fff; }
+  a { color:var(--blue); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+  header.top { display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:650; font-size:18px; color:var(--ink); }
+  .brand img { width:30px; height:30px; }
+  .top nav a { margin-left:22px; color:var(--grey); font-size:15px; }
+  .hero { text-align:center; padding:56px 0 36px; background:linear-gradient(180deg,#eef3ff 0%,#fff 100%); }
+  .hero img.logo { width:84px; height:84px; }
+  .hero h1 { font-size:46px; margin:14px 0 6px; letter-spacing:-0.5px; }
+  .hero p.tag { font-size:19px; color:var(--grey); max-width:640px; margin:0 auto 30px; }
+  .dl { display:inline-flex; align-items:center; gap:14px; background:var(--blue); color:#fff; padding:20px 38px; border-radius:14px;
+        font-size:22px; font-weight:650; box-shadow:0 10px 30px rgba(10,71,230,.28); }
+  .dl:hover { text-decoration:none; background:#0839b8; }
+  .dl svg { width:28px; height:28px; }
+  .meta { margin-top:14px; color:var(--grey); font-size:14px; }
+  .meta a { margin:0 6px; }
+  .shot { margin:36px auto 0; max-width:960px; border-radius:14px; overflow:hidden; border:1px solid var(--line); box-shadow:0 20px 50px rgba(11,15,23,.12); }
+  .shot img { display:block; width:100%; height:auto; }
+  section { padding:56px 0; }
+  section.alt { background:var(--soft); }
+  h2 { font-size:28px; margin:0 0 8px; text-align:center; }
+  .sub { text-align:center; color:var(--grey); margin:0 0 34px; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .card h3 { margin:0 0 6px; font-size:16px; }
+  .card p { margin:0; color:var(--grey); font-size:14.5px; }
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; counter-reset:s; }
+  .steps div { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .steps div::before { counter-increment:s; content:counter(s); display:inline-flex; width:30px; height:30px; border-radius:50%;
+        background:var(--blue); color:#fff; font-weight:650; align-items:center; justify-content:center; margin-bottom:10px; }
+  .steps b { display:block; margin-bottom:4px; }
+  .steps span { color:var(--grey); font-size:14.5px; }
+  .gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .gallery figure { margin:0; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#fff; }
+  .gallery img { width:100%; display:block; }
+  .gallery figcaption { padding:10px 12px; font-size:14px; color:var(--grey); }
+  table.req { width:100%; max-width:760px; margin:0 auto; border-collapse:collapse; font-size:15px; }
+  table.req td { padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.req td:first-child { width:34%; font-weight:600; }
+  .cta { text-align:center; }
+  footer { border-top:1px solid var(--line); padding:30px 0 40px; color:var(--grey); font-size:14px; }
+  footer .cols { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+  footer a { margin-right:16px; }
+  @media (max-width:820px) {
+    .grid, .gallery { grid-template-columns:1fr; } .steps { grid-template-columns:1fr 1fr; }
+    .hero h1 { font-size:36px; } .dl { font-size:19px; padding:17px 28px; } .top nav { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="img/logo.png" alt="">Parallax3D</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#requirements">Requirements</a>
+      <a href="https://github.com/droneparallax3d/Parallax3D/releases/latest/download/Parallax3D_User_Manual_v1.1.0.pdf">Manual</a>
+      <a href="https://github.com/droneparallax3d/Parallax3D">Source code</a>
+    </nav>
+  </header>
+</div>
+
+<div class="hero">
+  <div class="wrap">
+    <img class="logo" src="img/logo.png" alt="Parallax3D logo">
+    <h1>Parallax3D</h1>
+    <p class="tag">Drone photogrammetry for Windows. Turn your drone photos into point clouds, 3D models, DSM / DTM, orthomosaics and contours, on your own PC.</p>
+
+    <a class="dl" href="https://github.com/droneparallax3d/Parallax3D/releases/latest/download/Parallax3D_v1.1.0.exe">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      Download for Windows
+    </a>
+    <div class="meta">
+      Version 1.1.0 · Windows 10 / 11 (64-bit) · about 860 MB<br>
+      <a href="https://github.com/droneparallax3d/Parallax3D/releases/latest/download/Parallax3D_User_Manual_v1.1.0.pdf">User manual (PDF)</a> ·
+      <a href="https://github.com/droneparallax3d/Parallax3D/releases/latest">All downloads and release notes</a>
+    </div>
+
+    <div class="shot"><img src="img/dashboard.jpg" alt="Parallax3D dashboard"></div>
+  </div>
+</div>
+
+<section id="get-started">
+  <div class="wrap">
+    <h2>Get started in four steps</h2>
+    <p class="sub">No programming and no source code needed.</p>
+    <div class="steps">
+      <div><b>Download</b><span>Get the installer with the button above.</span></div>
+      <div><b>Install</b><span>Run the file. If Windows asks, choose "More info" and "Run anyway".</span></div>
+      <div><b>Create your account</b><span>Open Parallax3D, sign up and wait for approval (usually within 24 hours).</span></div>
+      <div><b>Process your photos</b><span>Create a project, add a photo folder, pick a preset and start.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="alt">
+  <div class="wrap">
+    <h2>What you get</h2>
+    <p class="sub">Survey-ready outputs, processed entirely on your computer. Photos are never uploaded.</p>
+    <div class="grid">
+      <div class="card"><h3>Point cloud and 3D model</h3><p>Dense point cloud (LAZ, PLY) and textured 3D mesh (OBJ, PLY).</p></div>
+      <div class="card"><h3>DSM, DTM and orthomosaic</h3><p>Elevation models and orthomosaic as GeoTIFF, plus KMZ and contours.</p></div>
+      <div class="card"><h3>Quality report</h3><p>PDF with calibration, reprojection error, GSD, and GPS and GCP residuals.</p></div>
+      <div class="card"><h3>GNSS PPK geotagging</h3><p>Geotag photos from base and rover logs, with camera event matching.</p></div>
+      <div class="card"><h3>Ground control points</h3><p>Import GCPs, mark them on photos with a quality meter, and reprocess.</p></div>
+      <div class="card"><h3>Uses your hardware</h3><p>Picks CPU or GPU automatically, with four quality presets from quick check to ultra.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>See it in action</h2>
+    <p class="sub">From flight path to finished map.</p>
+    <div class="gallery">
+      <figure><img src="img/trajectory.jpg" alt="Flight path and photo positions"><figcaption>Check photo positions on the map</figcaption></figure>
+      <figure><img src="img/processing.jpg" alt="Solved cameras and tie points in 3D"><figcaption>Watch the reconstruction step by step</figcaption></figure>
+      <figure><img src="img/results.jpg" alt="Orthomosaic and results summary"><figcaption>View and export the results</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="requirements" class="alt">
+  <div class="wrap">
+    <h2>System requirements</h2>
+    <p class="sub">More CPU cores and RAM make every step faster.</p>
+    <table class="req">
+      <tr><td>Operating system</td><td>Windows 10 or 11, 64-bit</td></tr>
+      <tr><td>Memory</td><td>More RAM is better; higher quality presets need much more</td></tr>
+      <tr><td>Graphics</td><td>Optional. An NVIDIA GPU speeds up processing; Intel and AMD graphics are also supported for some steps</td></tr>
+      <tr><td>Photos</td><td>JPG or TIFF with about 75 % forward and 60 % side overlap</td></tr>
+      <tr><td>Internet</td><td>For sign-in and updates only; processing runs offline</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Ready to map?</h2>
+    <p class="sub">Free to download. Questions? Write to <a href="mailto:droneparallax3d@gmail.com">droneparallax3d@gmail.com</a>.</p>
+    <a class="dl" href="https://github.com/droneparallax3d/Parallax3D/releases/latest/download/Parallax3D_v1.1.0.exe">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      Download for Windows
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <b>Parallax3D Team, IIT Roorkee</b><br>
+      Parallax3D is free and open-source software under the GNU AGPL-3.0, built on OpenDroneMap and other open-source projects.<br>
+      Parallax3D is not an official product of OpenDroneMap.
+    </div>
+    <div>
+      <a href="https://github.com/droneparallax3d/Parallax3D">Source code</a>
+      <a href="https://github.com/droneparallax3d/Parallax3D/blob/main/LICENSE">License</a>
+      <a href="https://github.com/droneparallax3d/Parallax3D/blob/main/licenses/THIRD_PARTY_NOTICES.txt">Credits</a>
+      <a href="mailto:droneparallax3d@gmail.com">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
