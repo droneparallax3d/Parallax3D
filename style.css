@@ -210,4 +210,4 @@ a.man{background:transparent;color:#075acc;border:1.5px solid #075acc;box-shadow
 a.man:hover{background:#eaf2ff;color:#075acc}
 .hero .ss{margin:8px 0 0;font-size:13px;line-height:1.4;max-width:none;color:#4b5d78}
 .steps>div:nth-child(n){--accent:#155acb;--tint:#d9e9ff}
-.foot a:not(.brand){color:#075acc}
+footer .foot a:not(.brand){color:#075acc!important}
