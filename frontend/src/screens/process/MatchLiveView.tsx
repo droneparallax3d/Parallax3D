@@ -109,7 +109,7 @@ export default function MatchLiveView({ projectPath, datasetName, photos, active
       g.setLineDash(dash); g.strokeStyle = color; g.lineWidth = width; g.globalAlpha = alpha;
       segs(d.pairs, pick); g.stroke(); g.globalAlpha = 1;
     };
-    const kind = (p: number[]) => (p[2] === 0 ? "failed" : p[3] > 0 && p[2] / p[3] >= 0.7 ? "strong" : "weak");
+    const kind = (p: number[]) => (p[2] === 0 ? "failed" : p[3] > 0 && p[2] / p[3] >= 0.9 ? "strong" : "weak");
     stroke(GREEN, 0.8, 0.7, [], (p) => kind(p) === "strong");
     stroke(AMBER, 1.1, 0.95, [], (p) => kind(p) === "weak");
     stroke(RED, 1.1, 0.95, [4, 4], (p) => kind(p) === "failed");

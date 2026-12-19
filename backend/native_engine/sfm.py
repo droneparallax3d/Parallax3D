@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import cv2
 
-from .common import free_ram_gb, log, warn, Stage, write_json, imread_raw, imwrite, cpu_count, list_images, cuda_colmap
+from .common import log, warn, Stage, write_json, imread_raw, imwrite, cpu_count, list_images, cuda_colmap
 from .camera import make_cam, scaled, angle_axis
 from . import geo
 
@@ -33,30 +33,16 @@ def _gpu_exact_matching(pycolmap, db, pairs, pair_file, mo):
     mode = (os.environ.get('PARALLAX3D_GENERAL_ENGINE_MODE') or 'auto').strip().lower()
     if mode == 'cpu' or os.environ.get('PARALLAX3D_GPU_MATCH', '1').strip().lower() in ('0', 'off', 'false', 'no'):
         return False, ''
-    # NVIDIA: Numba CUDA (gpu_match). Any other GPU (Intel, AMD), or NVIDIA without Numba: OpenCL
-    # (gpu_match_cl). Both give exactly the CPU reference numbers or are not used.
+    try:
+        from . import gpu_match
+    except Exception as exc:  # noqa: BLE001
+        return False, 'GPU matcher not loaded: %s' % exc
+    if not gpu_match._HAVE_NUMBA:
+        return False, 'Numba CUDA is not installed' if _nvidia_present() else ''
+    if not gpu_match.available():
+        return False, 'CUDA not usable from Python' if _nvidia_present() else ''
     if not pairs:
         return False, ''
-    reasons = []
-    backends = []
-    try:
-        from . import gpu_match as _cuda_be
-        if _cuda_be._HAVE_NUMBA and _cuda_be.available():
-            backends.append(('CUDA', _cuda_be))
-        elif _nvidia_present():
-            reasons.append('CUDA: ' + ('Numba CUDA is not installed' if not _cuda_be._HAVE_NUMBA else 'not usable from Python'))
-    except Exception as exc:  # noqa: BLE001
-        reasons.append('CUDA matcher not loaded: %s' % exc)
-    try:
-        from . import gpu_match_cl as _cl_be
-        if _cl_be.available():
-            backends.append(('OpenCL ' + _cl_be.device_name(), _cl_be))
-        else:
-            reasons.append('OpenCL: no OpenCL GPU found' if _cl_be._HAVE_CL else 'OpenCL: pyopencl is not installed')
-    except Exception as exc:  # noqa: BLE001
-        reasons.append('OpenCL matcher not loaded: %s' % exc)
-    if not backends:
-        return False, '; '.join(reasons)
     t0 = time.time()
     con = sqlite3.connect(db)
     try:
@@ -65,17 +51,9 @@ def _gpu_exact_matching(pycolmap, db, pairs, pair_file, mo):
         def desc(name):
             r, c, d = con.execute('select rows, cols, data from descriptors where image_id=?', (ids[name],)).fetchone()
             return np.frombuffer(d, np.uint8).reshape(r, c) if r else np.zeros((0, 128), np.uint8)
-        gpu_match = None
-        why = ''
-        for be_name, be in backends:
-            ok, w = be.self_check(desc(pairs[0][0]), desc(pairs[0][1]))
-            if ok:
-                gpu_match = be
-                break
-            why = (why + '; ' if why else '') + '%s: %s' % (be_name, w)
-        if gpu_match is None:
+        ok, why = gpu_match.self_check(desc(pairs[0][0]), desc(pairs[0][1]))
+        if not ok:
             return False, why
-        log('GPU matching on %s' % be_name)
         cache = OrderedDict()
 
         def dev(name):
@@ -92,7 +70,6 @@ def _gpu_exact_matching(pycolmap, db, pairs, pair_file, mo):
         sift = mo.sift
         nm = 0
         step = max(50, len(pairs) // 10)
-        t_commit = time.time()          # save finished pairs about once a second, so the live view sees them one by one
         for k, (a, b) in enumerate(pairs):
             (ga, na), (gb, nb) = dev(a), dev(b)
             if na and nb:
@@ -107,9 +84,6 @@ def _gpu_exact_matching(pycolmap, db, pairs, pair_file, mo):
             con.execute('insert or replace into matches (pair_id, rows, cols, data) values (?, ?, ?, ?)',
                         (i1 * 2147483647 + i2, int(len(m)), 2, m.tobytes()))
             nm += len(m)
-            if time.time() - t_commit >= 1.0:
-                con.commit()
-                t_commit = time.time()
             if (k + 1) % step == 0 and k + 1 < len(pairs):
                 con.commit()
                 el = time.time() - t0
@@ -168,58 +142,6 @@ def _keypoint_count(db, names):
     finally:
         con.close()
     return sum(1 for n in names if (rows.get(n) or 0) > 0)
-
-
-class _KeypointFeed:
-    """Live 'Found N points ... (photo)' log lines while the keypoints are being found.
-
-    COLMAP saves each photo's keypoints into its database as soon as that photo is done, but
-    the engine used to print the per-photo lines only after the whole extraction finished, so
-    the screen could not show progress. This watcher reads (never writes) the database about
-    once a second and logs one line for each photo that has just been saved. Nothing about the
-    extraction changes. The lines after the extraction skip the photos already logged here.
-    """
-
-    def __init__(self, db):
-        self.db = db
-        self.logged = set()
-        self._stop = False
-        self._t0 = time.time()
-        self.thread = None
-
-    def start(self):
-        import threading
-        self.thread = threading.Thread(target=self._run, daemon=True)
-        self.thread.start()
-        return self
-
-    def stop(self):
-        self._stop = True
-        if self.thread is not None:
-            self.thread.join(timeout=3)
-
-    def _poll(self):
-        if not os.path.exists(self.db):
-            return
-        con = sqlite3.connect(self.db, timeout=0.5)
-        try:
-            rows = con.execute('select images.name, keypoints.rows from images join keypoints '
-                               'on images.image_id = keypoints.image_id').fetchall()
-        finally:
-            con.close()
-        for name, nk in rows:
-            if name in self.logged or not nk:
-                continue
-            self.logged.add(name)
-            log('Found %d points in %.2fs (%s)' % (nk, (time.time() - self._t0) / max(1, len(self.logged)), name))
-
-    def _run(self):
-        while not self._stop:
-            try:
-                self._poll()
-            except Exception:
-                pass
-            time.sleep(1.0)
 
 
 class _CameraFeed:
@@ -445,95 +367,68 @@ def _find_lanes(names, pos, turn_deg=40.0, jump=3.0, min_len=3):
 
 
 def _lane_pairs(names, pos, forward=2, nearest=2, ahead=1, info=None):
-    """Photo pairs in flight order, starting at the first photo (S) and ending at the last (E).
-    names: capture order. Returns the pairs in the order they are matched, or None when no lines are found.
-
-    * along a line: each photo with the next `forward` photos;
-    * turns (short pieces between two lines): end of the line before <-> the turn photos <-> start of the next line;
-    * next line (side by side): every photo with the photo straight across and the one AHEAD in that line's own
-      flight direction (one diagonal only), only where the two lines overlap (no pair beyond 1.5x the line gap);
-    * bridge between blocks: line ends that face each other (not consecutive in flight order) get one link each,
-      no long diagonals;
-    * a photo that is still alone gets its 3 nearest photos."""
-    pieces = _find_lanes(names, pos, min_len=1)[0]
-    lens = [len(q) for q in pieces if len(q) >= 3]
-    if len(lens) < 2:
-        return None
-    thr = max(3.0, 0.5 * float(np.median(lens)) + 0.01)
-    full = [k for k, q in enumerate(pieces) if len(q) >= thr]
-    if len(full) < 2:
+    """names: capture order. Returns sorted unique pairs, or None when no lanes are found."""
+    lanes, rest = _find_lanes(names, pos)
+    if len(lanes) < 2:
         return None
     P = {n: np.array(pos[n][:2], float) for n in names}
-    dist = lambda a, b: float(np.linalg.norm(P[a] - P[b]))
-    # usual distance between neighbouring lines (25th percentile of each pair: photos past the end do not count)
-    per = []
-    for k1, k2 in zip(full, full[1:]):
-        d = [min(dist(n, m) for m in pieces[k2]) for n in pieces[k1]]
-        per.append(float(np.percentile(d, 25)))
-    gap = float(np.median(per))
-    reach = 1.5 * gap
-    pairs, seen = [], set()
-    deg = {n: 0 for n in names}
+    # main flight direction (lanes are flown both ways: direction sign ignored) and lane order across it
+    dirs = []
+    for l in lanes:
+        d = P[l[-1]] - P[l[0]]
+        if np.linalg.norm(d) > 0:
+            d = d / np.linalg.norm(d)
+            dirs.append(d if d[0] >= 0 or (d[0] == 0 and d[1] >= 0) else -d)
+    main = np.mean(dirs, 0)
+    main /= np.linalg.norm(main)
+    # walk like reading the map: every line from the top (north) down, lines from left (west) to right
+    if main[1] > 0 or (main[1] == 0 and main[0] < 0):
+        main = -main
+    across = np.array([-main[1], main[0]])
+    if across[0] < 0 or (across[0] == 0 and across[1] < 0):
+        across = -across
+    order = sorted(range(len(lanes)), key=lambda k: float(np.mean([P[n] @ across for n in lanes[k]])))
+    lanes = [sorted(lanes[k], key=lambda n: float(P[n] @ main)) for k in order]
+    pairs = []                     # in walking order: lane by lane, photo by photo (as in the GIF)
+    seen = set()
 
     def add(a, b):
         if a != b:
-            key = tuple(sorted((a, b)))
-            if key not in seen:
-                seen.add(key)
-                pairs.append(key)
-                deg[a] += 1
-                deg[b] += 1
-    taken = {}
-    for k, q in enumerate(pieces):
-        for i, n in enumerate(q):                                   # along the line / along the turn
-            for j in range(i + 1, min(len(q), i + 1 + forward)):
-                add(n, q[j])
-        if k + 1 < len(pieces):
-            r = pieces[k + 1]
-            if k not in full or k + 1 not in full:                  # turn: end of one piece <-> start of the next
-                for a in q[-3:]:
-                    for b in r[:3]:
-                        if dist(a, b) <= 2.0 * reach:               # not across the whole field
-                            add(a, b)
-            elif dist(q[-1], r[0]) <= 2.0 * reach:                  # direct transfer between two lines
-                add(q[-1], r[0])
-        if k in full:                                               # lines side by side (next in flight order or not)
-            for k2 in full:
-                if k2 <= k:
-                    continue
-                r = pieces[k2]
-                for n in q:
-                    d = [dist(n, m) for m in r]
-                    j = int(np.argmin(d))
-                    if d[j] <= reach and taken.get(r[j], 0) < 6:     # a crossing line must not fan out from one photo
-                        taken[r[j]] = taken.get(r[j], 0) + 1
-                        add(n, r[j])
-                        if j + 1 < len(r):
-                            add(n, r[j + 1])
-    # bridge: facing ends of lines that are not consecutive in flight order (other block)
-    ends = [(q[0], pos_k) for pos_k, k in enumerate(full) for q in [pieces[k]]] + \
-           [(pieces[k][-1], pos_k) for pos_k, k in enumerate(full)]
-    cand = sorted((dist(a, b), a, b, ia, ib) for a, ia in ends for b, ib in ends if a < b and abs(ia - ib) >= 2)
-    used = set()
-    for d, a, b, ia, ib in cand:
-        if d > 1.2 * gap or a in used or b in used:
-            continue
-        used |= {a, b}
-        qa, qb = pieces[full[ia]], pieces[full[ib]]
-        add(a, b)
-        add(qa[qa.index(a) - 1] if qa.index(a) > 0 else qa[1], b)
-        add(a, qb[qb.index(b) - 1] if qb.index(b) > 0 else qb[1])
-    # photos still (almost) alone: their 3 nearest photos
-    alone = 0
-    for n in names:
-        if deg[n] < 2:
-            alone += 1
-            d = sorted((dist(n, m), m) for m in names if m != n)
-            for _, m in d[:3]:
-                add(n, m)
+            p = tuple(sorted((a, b)))
+            if p not in seen:
+                seen.add(p)
+                pairs.append(p)
+    for li, lane in enumerate(lanes):
+        nxt = lanes[li + 1] if li + 1 < len(lanes) else None
+        for i, n in enumerate(lane):
+            for j in range(i + 1, min(len(lane), i + 1 + forward)):          # forward on the same lane
+                add(n, lane[j])
+            if nxt is None:
+                continue
+            # walking direction on this line (downwards on the map)
+            a = lane[min(i + 1, len(lane) - 1)]
+            b = lane[max(i - 1, 0)]
+            t = P[a] - P[b]
+            t = t / np.linalg.norm(t) if np.linalg.norm(t) > 0 else main
+            d = np.array([np.linalg.norm(P[m] - P[n]) for m in nxt])
+            near = list(np.argsort(d)[:nearest])
+            for k in near:
+                add(n, nxt[k])
+            # "+1 ahead": the closest next-lane photo further along this photo's direction than the nearest ones
+            lim = max(float((P[nxt[k]] - P[n]) @ t) for k in near)
+            cand = [k for k in range(len(nxt)) if k not in near and float((P[nxt[k]] - P[n]) @ t) > lim]
+            cand.sort(key=lambda k: d[k])
+            for k in cand[:ahead]:
+                add(n, nxt[k])
+    # photos outside the lanes (turns, single shots): their 5 nearest photos
+    if rest:
+        allP = np.array([P[n] for n in names])
+        for n in rest:
+            d = np.linalg.norm(allP - P[n], axis=1)
+            for j in np.argsort(d)[1:6]:
+                add(n, names[j])
     if info is not None:
-        info.update(lanes=len(full), lane_sizes=[len(pieces[k]) for k in full],
-                    extra=sum(len(q) for k, q in enumerate(pieces) if k not in full) + alone)
+        info.update(lanes=len(lanes), lane_sizes=[len(l) for l in lanes], extra=len(rest))
     return pairs
 
 
@@ -1578,7 +1473,7 @@ def run(paths, P, quality_name):
         pass
     threads = cpu_count()
     t0 = time.time()
-    names = paths.photo_names()
+    names = list_images(paths.images)
     if len(names) < 3:
         raise RuntimeError('Native engine: at least 3 photos are needed, found %d in %s' % (len(names), paths.images))
     log('Loading images: %d photos in %s' % (len(names), paths.images))
@@ -1662,7 +1557,6 @@ def run(paths, P, quality_name):
             eo.max_image_size = int(long_side)
         eo.num_threads = threads
         cu = cuda_colmap()                      # C1: NVIDIA GPU + CUDA COLMAP, or None (CPU)
-        kp_feed = _KeypointFeed(db).start()
         while True:
             try:
                 camera_start = {}     # start values per camera, so the report measures change from the real start
@@ -1726,14 +1620,11 @@ def run(paths, P, quality_name):
                 break
             except _CpuRestart:
                 continue
-        kp_feed.stop()
         con = sqlite3.connect(db)
         rows = con.execute('select images.name, keypoints.rows from images join keypoints on images.image_id = keypoints.image_id').fetchall()
         con.close()
         dt = (time.time() - t0) / max(1, len(rows))
         for name, nk in rows:
-            if name in kp_feed.logged:
-                continue
             log('Found %d points in %.2fs (%s)' % (nk, dt, name))
 
         # ---- pairs + matching ----
@@ -1751,9 +1642,9 @@ def run(paths, P, quality_name):
                 order = _time_order(pnames, _capture_times(paths.images, pnames))
                 pairs = _lane_pairs(order, pos, info=linfo)
                 if pairs:
-                    log('Photo pairs by flight lines: %d lines, %d pairs (from the first photo: next 2 on the line, turns, '
-                        'straight across + 1 ahead on the next line, block bridges)%s' % (linfo['lanes'], len(pairs),
-                                                ', %d turn/off-line photos' % linfo['extra'] if linfo['extra'] else ''))
+                    log('Photo pairs by flight lines: %d lines, %d pairs (next 2 on the line + 2 nearest and 1 ahead '
+                        'on the next line)%s' % (linfo['lanes'], len(pairs),
+                                                ', %d photos off the lines get their 5 nearest' % linfo['extra'] if linfo['extra'] else ''))
             if not pairs:
                 pairs = _spatial_pairs(pnames, pos) if len(pnames) == len(names) else _all_pairs(names, seq=20)
         pair_file = os.path.join(sfm_dir, 'pairs.txt')
@@ -1795,27 +1686,12 @@ def run(paths, P, quality_name):
             matched_exact, why = _gpu_exact_matching(pycolmap, db, pairs, pair_file, mo)
             if not matched_exact and why:
                 log('GPU matching not used (%s) - matching on the CPU (keeps every keypoint)' % why)
-        matched_cpu_workers = False
-        if not matched_gpu and not matched_exact and len(pairs) >= 4 and threads >= 2 \
-                and os.environ.get('PARALLAX3D_CPU_MATCH', '1').strip().lower() not in ('0', 'off', 'false', 'no'):
-            # no usable GPU: the pairs are matched in worker processes (one FLANN matcher each), then COLMAP's
-            # geometric verification - same idea as the OpenSfM matching workers (about 10x on many cores)
-            try:
-                from . import cpu_match
-                tm = time.time()
-                cpu_match.match_pairs(db, pairs, float(mo.sift.max_ratio), float(mo.sift.max_distance),
-                                      bool(mo.sift.cross_check), threads, free_ram_gb(), log)
-                pycolmap.verify_matches(db, pair_file, pycolmap.TwoViewGeometryOptions())
-                log('Matching: %d pairs in %.0f s on the CPU (worker processes + geometric verification)' % (len(pairs), time.time() - tm))
-                matched_cpu_workers = True
-            except Exception as exc:  # noqa: BLE001
-                warn('CPU matching workers failed (%s: %s) - matching with COLMAP instead' % (type(exc).__name__, str(exc)[:200]))
-        if not matched_gpu and not matched_exact and not matched_cpu_workers:
+        if not matched_gpu and not matched_exact:
             tm = time.time()
             pycolmap.match_image_pairs(db, matching_options=mo, pairing_options=po)
             log('Matching: %d pairs in %.0f s on the CPU (%d threads)' % (len(pairs), time.time() - tm, threads))
         cuda_info = None if cu is None else dict(gpu=cu['gpu'], version=cu['version'], keypoints='gpu',
-                                                  matching='gpu' if matched_gpu else ('gpu-exact' if matched_exact else ('cpu-workers' if matched_cpu_workers else 'cpu')))
+                                                  matching='gpu' if matched_gpu else ('gpu-exact' if matched_exact else 'cpu'))
         con = sqlite3.connect(db)
         idn = dict(con.execute('select image_id, name from images').fetchall())
         tvg = con.execute('select pair_id, rows from two_view_geometries').fetchall()

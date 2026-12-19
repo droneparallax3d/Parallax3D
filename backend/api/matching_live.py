@@ -11,7 +11,7 @@ in-memory list of the pairs in the order they first appeared, so the screen can 
 
 Pair kinds (same rule as stats/image_pair_matches.csv):
   failed  no verified matches
-  strong  verified / raw match ratio >= 0.7
+  strong  verified / raw match ratio >= 0.9
   weak    anything else with verified matches
 """
 
@@ -109,7 +109,7 @@ def read(project_path: str, dataset_name: str, cursor: int = 0, epoch: int = 0) 
                 nraw = nv
                 kind = "failed" if nv == 0 else "strong"
             else:
-                kind = "failed" if nv == 0 else ("strong" if nraw and nv / float(nraw) >= 0.7 else "weak")
+                kind = "failed" if nv == 0 else ("strong" if nraw and nv / float(nraw) >= 0.9 else "weak")
             c["seen"].add(pid)
             c["order"].append([index[a], index[b], nv, nraw])
             c["counts"][kind] += 1
