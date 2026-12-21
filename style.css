@@ -211,3 +211,26 @@ a.man:hover{background:#eaf2ff;color:#075acc}
 .hero .ss{margin:8px 0 0;font-size:13px;line-height:1.4;max-width:none;color:#4b5d78}
 .steps>div:nth-child(n){--accent:#155acb;--tint:#d9e9ff}
 footer .foot a:not(.brand){color:#075acc!important}
+
+/* Live insights logos */
+.stats a{display:flex;align-items:center;gap:18px}
+.stats .ic{position:relative;width:60px;height:60px;flex:none;display:grid;place-items:center;--c:#075acc;--g:#35c8ff}
+.stats .s1{--c:#e8a100;--g:#ffd24a}.stats .s2{--c:#075acc;--g:#35c8ff}.stats .s3{--c:#7a3fe0;--g:#ff7ad9}.stats .s4{--c:#0f9d7a;--g:#9be84f}
+.stats .ic:before{content:"";position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle,var(--g),var(--c));opacity:.18;filter:blur(8px);transition:opacity .25s,transform .25s}
+.stats a:hover .ic:before{opacity:.45;transform:scale(1.25)}
+.stats .ic svg{position:relative;width:50px;height:50px;overflow:visible}
+.stats .ic .line{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.stats .ic .fill{opacity:0;transition:opacity .6s .9s}
+#insights.in .ic .line{animation:insdraw 1.1s cubic-bezier(.3,.7,.2,1) forwards}
+#insights.in .ic .fill{opacity:.16}
+@keyframes insdraw{to{stroke-dashoffset:0}}
+.stats a:hover{text-decoration:none}
+.stats a:hover .s1 svg{animation:insspin .7s ease}
+.stats a:hover .s2 svg{animation:insdrop .8s ease}
+.stats a:hover .s3 svg{animation:insflip .7s ease}
+.stats a:hover .s4 svg{animation:insbranch .8s ease}
+@keyframes insspin{50%{transform:rotate(25deg) scale(1.18)}}
+@keyframes insdrop{30%{transform:translateY(-6px)}60%{transform:translateY(5px)}}
+@keyframes insflip{50%{transform:perspective(200px) rotateY(35deg)}}
+@keyframes insbranch{40%{transform:scale(1.15) rotate(-6deg)}}
+@media(prefers-reduced-motion:reduce){.stats .ic .line{animation:none!important;stroke-dashoffset:0}.stats .ic .fill{transition:none;opacity:.16}.stats a:hover .ic svg{animation:none}.stats .ic:before{transition:none}}
