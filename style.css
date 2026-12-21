@@ -234,3 +234,5 @@ footer .foot a:not(.brand){color:#075acc!important}
 @keyframes insflip{50%{transform:perspective(200px) rotateY(35deg)}}
 @keyframes insbranch{40%{transform:scale(1.15) rotate(-6deg)}}
 @media(prefers-reduced-motion:reduce){.stats .ic .line{animation:none!important;stroke-dashoffset:0}.stats .ic .fill{transition:none;opacity:.16}.stats a:hover .ic svg{animation:none}.stats .ic:before{transition:none}}
+
+.sup{margin:10px 0 0;font-size:15px;color:#51668a}.sup a{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px}

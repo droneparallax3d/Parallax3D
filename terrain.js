@@ -59,11 +59,11 @@ async function refresh(){
     const [repo,downloads]=await Promise.all([get(''),totals()])
     const values=[repo.stargazers_count,...downloads,repo.forks_count]
     document.querySelectorAll('.stats strong').forEach((el,i)=>el.textContent=values[i].toLocaleString())
-    $('#stamp').textContent='GitHub · Updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})
+    $('#stamp').textContent='Updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})
     $('#stamp').className='fresh'
   }catch{
     $('#stamp').className=''
-    $('#stamp').textContent=$('#stamp').textContent.replace('Updated','Last updated')
+    $('#stamp').textContent=/^Updated/.test($('#stamp').textContent)?$('#stamp').textContent.replace('Updated','Last updated'):'Live data unavailable right now'
   }
 }
 refresh()
